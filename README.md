@@ -52,7 +52,7 @@ mxf/
     robotwin/                  SAPIEN 采样、MotrixSim 场景、逐步记录与策略
     robodojo/                  Isaac 场景、USD 导入、布局、材质与原任务奖励
   runtime/                     环境构建、子进程、资源限制和策略通信
-resources/robodojo/materials/   已烘焙的材质及其来源校验记录
+resources/                     RoboCasa 资产来源说明、RoboDojo 烘焙材质与校验记录
 tests/                         场景、控制、评分、离线构建和路径可迁移性回归
 results/                       历史评测成绩与按基准归档的物理诊断
 upstream/                      按提交重建的第三方源码

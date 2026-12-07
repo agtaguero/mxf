@@ -327,9 +327,16 @@ class Installer:
             for prefix in read_lock("robocasa/archive-groups.json", self.root).values()
         )
         for path, size, checksum in casa_files:
-            if not path.startswith(prefixes) and not verified(
-                self.root / "assets/robocasa" / path, size, checksum
-            ):
+            if path.startswith(prefixes):
+                continue
+            target = project_file(Path("assets/robocasa") / path, self.root)
+            if verified(target, size, checksum):
+                continue
+            bundled = project_file(Path("resources/robocasa") / path, self.root)
+            if verified(bundled, size, checksum):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(bundled, target)
+            else:
                 self.issues.append(f"assets/robocasa/{path} ({size} bytes)")
         for benchmark in BENCHMARKS:
             print(f"Verifying {benchmark} resources", flush=True)

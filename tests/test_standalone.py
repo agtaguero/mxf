@@ -10,13 +10,25 @@ import zipfile
 
 from mxf.bootstrap import fetch, unpack
 from mxf.paths import ROOT, project_file, relative_metadata
-from mxf.resources import BENCHMARKS, Missing, read_lock
+from mxf.resources import BENCHMARKS, Missing, read_lock, verified
 from mxf.runtime.install import relocate_launchers
 from mxf.runtime.mjcf import bundle_xml
 from mxf.runtime.runner import paired
 
 
 class StandaloneBuild(unittest.TestCase):
+    def test_every_robocasa_asset_has_a_cloneable_source(self):
+        groups = tuple(
+            v + "/" for v in read_lock("robocasa/archive-groups.json").values()
+        )
+        git_files = read_lock("git-assets.json.gz")["upstream/robocasa"]
+        for path, size, checksum in read_lock("robocasa/assets.json.gz"):
+            if path.startswith(groups) or "robocasa/models/assets/" + path in git_files:
+                continue
+            self.assertTrue(
+                verified(ROOT / "resources/robocasa" / path, size, checksum), path
+            )
+
     def test_installed_entry_points_follow_a_moved_environment(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
