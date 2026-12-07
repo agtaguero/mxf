@@ -19,6 +19,8 @@ bash bootstrap.sh
 
 这个命令准备四个基准、兼容各引擎的 Python 环境，以及策略对应的权重。直接下载的文件支持断点续传。Git 源固定到提交，权重与资产按内容校验。RoboDojo 的三个训练种子分别锁定。仅权重约 70 GiB，另需资产、运行环境和解包空间。
 
+安装器也会准备 MotrixSim 离屏渲染所需的 CUDA 运行库，以及 RoboDojo 使用的两个 Isaac Sim Kit 扩展。首次启动 Isaac Sim 时按 NVIDIA 的提示确认许可。RoboDojo 发布版的相机支架引用了未随资产发布的 `Image_0.png`，场景导出会在 `scene.unresolved.json` 中记录这项缺失。
+
 已有本工程的资源时，可以在断网状态核验。这个入口也会检查环境中的包版本，并生成可随仓库搬动的规划器配置。缺项写入 `.runtime/missing.txt`，进程返回非零。
 
 ```bash
@@ -34,8 +36,8 @@ bash bootstrap.sh --offline
 ```bash
 python3 -m mxf compare libero --suite libero_spatial --task 0 --episodes 1
 python3 -m mxf compare robocasa --task OpenDrawer --split pretrain --seed 7
-python3 -m mxf compare robotwin --task handover_block --configuration clean --seed 100000 --mode replay
-python3 -m mxf compare robodojo --task stack_bowls --seed 0 --layout 0 --mode preview
+python3 -m mxf compare robotwin --task handover_block --configuration clean --seed 100000 --mode policy
+python3 -m mxf compare robodojo --task stack_bowls --seed 0 --layout 0 --mode policy
 ```
 
 `comparison.json` 记录配对标识和该模式的结果。闭环模式下两侧分别渲染观测、调用策略和推进物理。预览模式核对初态，不产生成功率。LIBERO 的 `--max-steps` 可以缩短工程检查，正式评测使用默认套件时限。RoboTwin 专家拒绝的种子和 RoboDojo 原生稳定性检查剔除的布局会显式报出。
@@ -54,7 +56,7 @@ mxf/
   runtime/                     环境构建、子进程、资源限制和策略通信
 resources/                     RoboCasa 资产来源说明、RoboDojo 烘焙材质与校验记录
 tests/                         场景、控制、评分、离线构建和路径可迁移性回归
-results/                       历史评测成绩与按基准归档的物理诊断
+results/                       已发布的 LIBERO 配对成绩和跨基准历史验收摘要
 upstream/                      按提交重建的第三方源码
 assets/                        按发布清单重建的场景与机器人资产
 weights/                       本工程使用的策略权重和分词器

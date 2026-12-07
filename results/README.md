@@ -2,6 +2,6 @@
 
 `libero-pi05/` 保存已发布的 2,000 个配对回合、四个套件成绩和验证记录。原生参考的来源提交保留在当时的报告中。
 
-`robocasa/history/`、`robotwin/history/`、`robodojo/history/` 保存迁移前的基准专项诊断，机器相关的文件位置已转换为相对位置。跨基准历史验收覆盖 519 个配置，10 个配置通过当时的全部检查，总体验收结论为未通过。逐基准计数见 [历史验收摘要](historical-acceptance.json)。
+迁移前的跨基准验收覆盖 519 个配置，10 个配置通过当时的全部检查，总体验收结论为未通过。逐基准计数见 [历史验收摘要](historical-acceptance.json)。如需复查原始专项诊断，可在 Git 提交 `24501f4` 的 `results/{robocasa,robotwin,robodojo}/history/` 中查看。
 
 新运行写入调用方选择的输出目录。工程自检、双引擎初态预览和缩短时限的闭环检查均单独记录。
