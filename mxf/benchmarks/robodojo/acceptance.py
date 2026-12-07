@@ -920,7 +920,7 @@ def verify_attempt(manifest_path, source, queues, horizons, scene_directory=None
     for entry in manifest["runs"]:
         file = attempt / entry["path"]
         require(file.resolve().is_relative_to(attempt.resolve()) and sha(file) == entry["sha256"] and
-                load(file) == entry["result"], "Modified platform artifact")
+                load(file) == entry["result"], "Benchmark result differs from the manifest")
     scene_directory = scene_directory or attempt / "scene"
     native = load(scene_directory / "native.json")
     if "native_state_sha256" in result:

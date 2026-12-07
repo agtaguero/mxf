@@ -147,7 +147,7 @@ def report_text(result, output):
         lines.extend(["当前为进行中的证据审计。汇总成功率在全部配对完成后生成。", ""])
     lines.extend([
         f"引擎版本为 MuJoCo {report['mujoco_version']} 和 MotrixSim {report['motrixsim_version']}。"
-        "两侧复用 sim platform 的 π0.5 LIBERO 模型，使用相同提示词、官方保存初态、柜子和灶台位姿。",
+        "两侧使用相同的 π0.5 LIBERO 权重、提示词、官方保存初态、柜子和灶台位姿。",
         f"已从 LIBERO 原始任务目录复核 {result['reference_evidence']['checked_states']} 个初态"
         f"（源码 `{result['reference_evidence']['libero_commit']}`）。",
         "评测以 20 Hz 运行，前 10 步预热，每 5 个评分动作重新推理，"

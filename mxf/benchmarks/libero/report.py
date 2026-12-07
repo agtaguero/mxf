@@ -365,7 +365,7 @@ def main():
         "# MotrixSim 社区版 π0.5 LIBERO 40×50 评测",
         "",
         f"MotrixSim 完成 2,000 个闭环回合，成功 {summary['successes']}/2,000（{summary['successes'] / 20:.2f}%）。"
-        f"平台归档的同权重 MuJoCo 参考为 {summary['reference_successes']}/2,000（{summary['reference_successes'] / 20:.2f}%）。",
+        f"同一组初态和权重下，MuJoCo 成功 {summary['reference_successes']}/2,000（{summary['reference_successes'] / 20:.2f}%）。",
         "",
         "| 套件 | 每回合动作上限 | MotrixSim | MuJoCo 参考 | 成功率差 |",
         "|---|---:|---:|---:|---:|",
@@ -378,10 +378,10 @@ def main():
     lines += [
         "",
         "四套件独立初始化，套件内依次执行任务 0–9 和初态 0–49。策略种子 7，环境种子 0。"
-        "每回合先开爪预热 10 步，随后每 5 步至多调用一次 π0.5。两路 256×256 RGB 输入由 MotrixSim 渲染，动作控制为 20 Hz，物理步长为 2 ms。每个控制步检查原生任务谓词，成功立即终止。",
+        "每回合先开爪预热 10 步，随后每 5 步至多调用一次 π0.5。每个引擎渲染自己的两路 256×256 RGB 输入，动作控制为 20 Hz，物理步长为 2 ms。每个控制步检查原生任务谓词，成功立即终止。",
         "",
         "参考来自提供的 2,000 个原生回合。逐回合配对核对初态，逐套件核对模型清单、指令和调用计数。"
-        "两引擎各自闭环运行，其动作与后续轨迹会分化。成绩适用于本次 MotrixSim 移植、模型和平台约定的评测协议。",
+        "两引擎各自闭环运行，其动作与后续轨迹会分化。结构化汇总记录了此次对照使用的协议、权重和原生结果标识。",
         "",
         "## 相同初态的结果分布",
         "",
@@ -408,7 +408,7 @@ def main():
             )
     lines += [
         "",
-        "[逐回合结果](episodes.jsonl) · [结构化汇总](results.json) · [物理和渲染验证记录](validation.md)",
+        "[逐回合结果](episodes.jsonl) · [结构化汇总](results.json) · [历史物理和渲染验证记录](validation.md)",
         "",
     ]
     records = ROOT / "results" / "libero-pi05"
