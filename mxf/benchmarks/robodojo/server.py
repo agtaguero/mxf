@@ -1,8 +1,10 @@
 """Serve the upstream RoboDojo checkpoint from this checkout on loopback."""
+import asyncio
 import json
 import os
 from pathlib import Path
 import sys
+from urllib.parse import urlsplit
 from mxf.resources import file_digest, read_lock, verify_weights
 from mxf.paths import project_file
 
@@ -39,6 +41,30 @@ def bind_local_inputs(root: Path) -> Path:
     return fixed
 
 
+def run_server(config, ready_fd):
+    from client_server.ws.model_server import PolicyServer, PolicyServerConfig
+    from XPolicyLab.policy.Pi_05.model import Model
+
+    server = PolicyServer(Model(config), PolicyServerConfig(
+        host=config["host"], port=config["port"],
+        ws_ping_interval_s=config.get("ws_ping_interval_s", 20.0),
+        ws_ping_timeout_s=config.get("ws_ping_timeout_s", 20.0),
+    ))
+
+    async def run():
+        await server.start()
+        try:
+            # The upstream server owns the listener and reports the OS-assigned port.
+            if ready_fd is not None:
+                with os.fdopen(ready_fd, "wb") as notice:
+                    notice.write(urlsplit(server.url).port.to_bytes(2, "big"))
+            await server.serve_forever()
+        finally:
+            await server.stop()
+
+    asyncio.run(run())
+
+
 def serve(args, root: Path, source: Path) -> None:
     verify_weights("robodojo", root, training_seed=args.seed)
     setup_paths(root, source)
@@ -52,20 +78,20 @@ def serve(args, root: Path, source: Path) -> None:
     os.environ["XLA_PYTHON_CLIENT_PREALLOCATE"] = "false"
     os.environ["JAX_PLATFORMS"] = "cuda"
     import yaml
-    from setup_policy_server import main
 
     cfg = yaml.safe_load((source / "XPolicyLab/policy/Pi_05/deploy.yml").read_text())
     cfg.update({"model_path": str(checkpoint), "checkpoint_num": 59999, "bench_name": "RoboDojo",
                 "task_name": args.task, "seed": args.seed, "env_cfg_type": "arx_x5", "action_type": "joint",
                 "train_config_name": SPEC["checkpoints"][str(args.seed)]["train_config_name"],
-                "action_dim": 14, "host": "127.0.0.1", "port": args.port, "protocol": "ws"})
+                "action_dim": 14, "host": "127.0.0.1",
+                "port": cfg["port"] if args.port is None else args.port, "protocol": "ws"})
     print(json.dumps({"event": "starting_official_policy_server", "checkpoint": str(checkpoint.relative_to(root)),
                       "task": args.task, "checkpoint_seed": args.seed, "train_config_name": cfg["train_config_name"],
                       "inference_rng_initial_seed": getattr(args, "policy_seed", None) or 0,
-                      "episode_reset_rewinds_rng": False, "host": cfg["host"], "port": args.port}), flush=True)
+                      "episode_reset_rewinds_rng": False, "host": cfg["host"], "port": cfg["port"]}), flush=True)
     policy_seed = getattr(args, "policy_seed", None)
     if policy_seed is None:
-        main(cfg)
+        run_server(cfg, getattr(args, "ready_fd", None))
         return
     # The pinned factory initializes _rng internally. Set it once at construction,
     # before the WS server admits any observations. Episode reset clears history.
@@ -78,6 +104,6 @@ def serve(args, root: Path, source: Path) -> None:
         return policy
     policy_config.create_trained_policy = seeded_policy
     try:
-        main(cfg)
+        run_server(cfg, getattr(args, "ready_fd", None))
     finally:
         policy_config.create_trained_policy = original

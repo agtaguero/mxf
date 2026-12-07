@@ -15,6 +15,12 @@
     "name": "cuda_cudart-linux-x86_64-12.8.90-archive.tar.xz",
     "size": 1354240,
     "sha256": "8d566b5fe745c46842dc16945cf36686227536decd2302c372be86da37faca68",
+    "runtime_library": {
+      "member": "cuda_cudart-linux-x86_64-12.8.90-archive/lib/libcudart.so.12.8.90",
+      "soname": "libcudart.so.12",
+      "size": 728800,
+      "sha256": "c3a75b33af334a3486d197dbd1584a2985183ba4688d237a2be5f2f679329920"
+    },
     "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/linux-x86_64/cuda_cudart-linux-x86_64-12.8.90-archive.tar.xz"
   }
 ]

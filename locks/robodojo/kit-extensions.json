@@ -1,0 +1,20 @@
+[
+  {
+    "id": "isaacsim.asset.importer.urdf-2.4.31+107.3.3.lx64.r.cp311",
+    "archive": "isaacsim.asset.importer.urdf-2.4.31+107.3.3.lx64.r.cp311.zip",
+    "url": "https://d4i3qtqj3r0z5.cloudfront.net/isaacsim.asset.importer.urdf-2.4.31%2B107.3.3.lx64.r.cp311.zip",
+    "size": 17480710,
+    "sha256": "665cc13d48842ac6d0c203359819c1d5c767a1d920fb8a00179e147ec2fb5201",
+    "registry_metadata": "locks/robodojo/kit/isaacsim.asset.importer.urdf.toml",
+    "tree_sha256": "4a87f2abaee4b179d9d3f4dc6de225eb9dc09bdb05f3e3d44d6593de7fd78e60"
+  },
+  {
+    "id": "omni.kit.pip_archive-0.0.0+69cbf6ad.lx64.cp311",
+    "archive": "omni.kit.pip_archive-d38fa9ecd1fb6df4.zip",
+    "url": "https://d4i3qtqj3r0z5.cloudfront.net/omni.kit.pip_archive-d38fa9ecd1fb6df4.zip",
+    "size": 43517202,
+    "sha256": "3a0d0623be2349a2861f566dc8d5bdb5040c11b0977bb255c6d522b4be7bd682",
+    "registry_metadata": "locks/robodojo/kit/omni.kit.pip_archive.toml",
+    "tree_sha256": "b026d08f6d698d821d9443c7bcc98cae47f8648623a976357db37074e43489eb"
+  }
+]

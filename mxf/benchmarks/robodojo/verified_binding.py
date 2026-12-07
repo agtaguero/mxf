@@ -90,6 +90,7 @@ def main():
     p.add_argument("--checkpoint", type=Path)
     p.add_argument("--policy-seed", type=int, choices=(0, 1, 2))
     p.add_argument("--port", type=int)
+    p.add_argument("--ready-fd", type=int, help="Inherited descriptor for the bound WebSocket port")
     p.add_argument("--rng-trace", type=Path)
     args = p.parse_args()
     if args.operation == "bind":

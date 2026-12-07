@@ -238,7 +238,7 @@ def interpreter(installer, folder, version):
             if installer.offline:
                 raise Missing(f"Python {version} for environment {folder.name}")
             subprocess.run(
-                [uv(installer), "python", "install", version], env=env, check=True
+                [uv(installer), "python", "install", "--no-bin", version], env=env, check=True
             )
         shutil.copytree(prefix, folder, symlinks=True, dirs_exist_ok=True)
     if not python.exists():
@@ -332,6 +332,14 @@ def install_env(installer, name, spec):
         raise Missing(f"{name}: one or more pinned Python sources missing")
     pin_source_paths(installer.root, site, spec)
     relocate_launchers(folder / "bin", python)
+    if "motrixsim-core" in expected:
+        from .cuda import install_render_runtime
+
+        install_render_runtime(installer, site)
+    if name == "robodojo":
+        from mxf.benchmarks.robodojo.kit import install_extensions
+
+        install_extensions(installer)
     print(f"Verified environment {name} (Python {spec['python']})", flush=True)
 
 
@@ -341,18 +349,20 @@ def overlay(installer, name, spec):
     folder = installer.runtime / "overlays" / name
     python = installer.runtime / "envs" / spec["env"] / "bin/python"
     actual = versions(folder)
-    if all(actual.get(canonical(k)) == v for k, v in spec["packages"].items()):
-        relocate_launchers(folder / "bin", python)
-        return
-    if installer.offline:
-        raise Missing(f".runtime/overlays/{name}")
-    pip(
-        installer,
-        python,
-        ["--target", folder, *(k + "==" + v for k, v in spec["packages"].items())],
-        spec,
-    )
+    if any(actual.get(canonical(k)) != v for k, v in spec["packages"].items()):
+        if installer.offline:
+            raise Missing(f".runtime/overlays/{name}")
+        pip(
+            installer,
+            python,
+            ["--target", folder, *(k + "==" + v for k, v in spec["packages"].items())],
+            spec,
+        )
     relocate_launchers(folder / "bin", python)
+    if "motrixsim-core" in spec["packages"]:
+        from .cuda import install_render_runtime
+
+        install_render_runtime(installer, folder)
 
 
 def environments(installer):

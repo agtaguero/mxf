@@ -93,6 +93,19 @@ def unpack(archive, dest):
                     shutil.copyfileobj(src, dst, 2**20)
 
 
+def restore_archive(archive, folder, required, runtime):
+    with tempfile.TemporaryDirectory(dir=runtime) as tmp:
+        stage = Path(tmp)
+        unpack(archive, stage)
+        for dest, size, checksum in required:
+            relative = dest.relative_to(folder)
+            if not verified(stage / relative, size, checksum):
+                raise ValueError(f"Archive {archive.name} differs at {relative}")
+        for dest, _, _ in required:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            (stage / dest.relative_to(folder)).replace(dest)
+
+
 class Installer:
     def __init__(self, root, offline):
         self.root, self.offline = root, offline
@@ -261,26 +274,27 @@ class Installer:
             ]
         if not files:
             raise ValueError(f"Empty installed-file inventory for {name}")
-        if all(verified(path, size, h) for path, size, h in files):
+        required = [(path, size, h) for path, size, h in files if not verified(path, size, h)]
+        if not required:
             return
         path = self.downloads / name
-        fetch(row["url"], path, row.get("sha256"), row.get("size"), self.offline)
-        with tempfile.TemporaryDirectory(dir=self.runtime) as tmp:
-            stage = Path(tmp)
-            unpack(path, stage)
-            required = [
-                (dest, size, h)
-                for dest, size, h in files
-                if not verified(dest, size, h)
-            ]
-            for dest, size, h in required:
-                rel = dest.relative_to(folder)
-                candidate = stage / rel
-                if not verified(candidate, size, h):
-                    raise ValueError(f"Archive {name} differs at {rel}")
-            for dest, _, _ in required:
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                (stage / dest.relative_to(folder)).replace(dest)
+        # RoboCasa publishes hashes for the extracted files, so a cached ZIP
+        # must be opened before we can tell whether it needs to be fetched again.
+        cached = path.is_file()
+        while True:
+            fetch(row["url"], path, row.get("sha256"), row.get("size"), self.offline)
+            try:
+                restore_archive(path, folder, required, self.runtime)
+                break
+            except (zipfile.BadZipFile, tarfile.ReadError, EOFError, ValueError) as err:
+                if row.get("sha256"):
+                    raise
+                if self.offline:
+                    raise Missing(f"{path.relative_to(self.root)} (invalid cached archive)") from err
+                path.unlink()
+                if not cached:
+                    raise
+                cached = False
         stamp.parent.mkdir(parents=True, exist_ok=True)
         stamp.write_text(json.dumps({"sha256": file_digest(path)}))
 

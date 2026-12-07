@@ -151,6 +151,6 @@ def analyze(work, archive):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, default=Path("runs/plate-support"))
-    parser.add_argument("--archive", type=Path, default=Path("runs/contact-alignment"))
+    parser.add_argument("--archive", type=Path, required=True, help="Contact probe output containing tail-native and tail-inertia")
     args = parser.parse_args()
     analyze(args.work, args.archive)

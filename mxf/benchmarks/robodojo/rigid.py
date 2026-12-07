@@ -100,15 +100,17 @@ def replay_target(controller, reference, scene_directory, source):
 
 
 def launch_isaac(**settings):
-    """Expose extensions installed with this Kit runtime to the case's isolated data directory."""
+    """Use the pinned Kit extensions, including during fully offline episodes."""
+    from .kit import EXTENSIONS
+
+    os.environ.update(
+        XDG_DATA_HOME=str(ROOT / ".runtime/data"),
+        XDG_CONFIG_HOME=str(ROOT / ".runtime/config"),
+    )
     from isaaclab.app import AppLauncher
-    import sysconfig
     from unittest.mock import patch
 
-    version = ".".join(importlib.metadata.version("isaacsim").split(".")[:2])
-    root = Path(sysconfig.get_path("purelib")) / "isaacsim/kit/data/Kit/Isaac-Sim" / version / "exts"
-    folders = [p for p in sorted(root.glob("*")) if p.is_dir() and next(p.glob("*/config/extension.toml"), None)]
-    argv = [*sys.argv, *(arg for folder in folders for arg in ("--ext-folder", str(folder)))]
+    argv = [*sys.argv, "--ext-folder", str(ROOT / EXTENSIONS), "--/app/extensions/registryEnabled=false"]
     with patch.object(sys, "argv", argv):
         return AppLauncher(**settings)
 

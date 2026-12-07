@@ -210,7 +210,7 @@ def replay(engine, trace, t, layout):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("engine", choices=("native", "motrix", "halfstep"))
-    p.add_argument("--reference", type=Path, default=Path("runs/spatial-campaign-v2/spatial/mujoco"))
+    p.add_argument("--reference", type=Path, required=True, help="Native LIBERO run containing the exported scenes and states")
     p.add_argument("--work", type=Path, default=Path("runs/plate-support"))
     p.add_argument("--tasks", nargs="+", type=int, default=list(range(10)))
     p.add_argument("--states", nargs="+", type=int, default=list(range(0, 50, 10)))

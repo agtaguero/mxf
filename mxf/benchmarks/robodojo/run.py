@@ -1,9 +1,9 @@
 """Pair the official Isaac scene, task and checkpoint with their MotrixSim adapter."""
 
 from contextlib import contextmanager
-import socket
+import os
+import select
 import subprocess
-import time
 
 from mxf.paths import ROOT
 from mxf.resources import digest, read_lock
@@ -24,55 +24,40 @@ def configure(parser):
 
 
 @contextmanager
-def policy(args, folder):
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-    argv, env = command(
-        "policy-robodojo",
-        "mxf.benchmarks.robodojo.verified_binding",
-        "serve",
-        "--source",
-        ROOT / "upstream/robodojo",
-        "--project-root",
-        ROOT,
-        "--task",
-        args.task,
-        "--seed",
-        args.seed,
-        "--policy-seed",
-        args.seed,
-        "--checkpoint",
-        ROOT / f"weights/robodojo-seed{args.seed}",
-        "--port",
-        port,
-    )
+def policy(args, log_path):
+    read_fd, write_fd = os.pipe()
     with (
-        folder.open("x") as log,
-        subprocess.Popen(
-            argv, env=env, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT
-        ) as child,
+        os.fdopen(read_fd, "rb") as ready,
+        os.fdopen(write_fd, "wb") as notice,
+        log_path.open("x") as log,
     ):
-        try:
-            deadline = time.monotonic() + 1200
-            while time.monotonic() < deadline and child.poll() is None:
-                try:
-                    with socket.create_connection(("127.0.0.1", port), timeout=1):
-                        break
-                except OSError:
-                    time.sleep(0.25)
-            else:
-                raise RuntimeError(
-                    f"RoboDojo policy server failed to start. See {folder.name}"
-                )
-            yield port
-        finally:
-            child.terminate()
+        argv, env = command(
+            "policy-robodojo", "mxf.benchmarks.robodojo.verified_binding", "serve",
+            "--source", ROOT / "upstream/robodojo", "--project-root", ROOT,
+            "--task", args.task, "--seed", args.seed, "--policy-seed", args.seed,
+            "--checkpoint", ROOT / f"weights/robodojo-seed{args.seed}",
+            "--port", 0, "--ready-fd", notice.fileno(),
+        )
+        with subprocess.Popen(
+            argv, env=env, stdout=log, stderr=subprocess.STDOUT,
+            cwd=ROOT, pass_fds=(notice.fileno(),),
+        ) as child:
+            notice.close()
             try:
-                child.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                child.kill()
-                child.wait()
+                if not select.select([ready], [], [], 1200)[0]:
+                    raise TimeoutError(f"RoboDojo policy server startup timed out. See {log_path.name}")
+                raw = ready.read(2)
+                port = int.from_bytes(raw, "big")
+                if len(raw) != 2 or not port:
+                    raise RuntimeError(f"RoboDojo policy server exited before listening. See {log_path.name}")
+                yield port
+            finally:
+                child.terminate()
+                try:
+                    child.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait()
 
 
 def execute(args, folder):

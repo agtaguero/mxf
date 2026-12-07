@@ -7,6 +7,9 @@ scenes=${1:?Pass the prepared four-suite export root}
 output=${2:?Pass the output root}
 gpu=${3:?Pass the policy GPU index}
 shift 3
+if (( $# == 0 )); then
+    set -- libero_spatial libero_object libero_goal libero_10
+fi
 export WGPU_BACKEND=vulkan OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p "$output"

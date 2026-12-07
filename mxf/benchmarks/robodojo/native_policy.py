@@ -49,8 +49,11 @@ def evaluate(args):
 
         with planner_paths(source):
             env = create_eval_env(config, app)
-        env.save_dir = str(args.output / "official")
-        Path(env.save_dir).mkdir(exist_ok=True)
+        official = args.output / "official"
+        official.mkdir(exist_ok=True)
+        env.save_dir = os.path.relpath(official, source)
+        # The native scorer asks separately for its resume manifest and video directory.
+        env.resume_manifest_path = lambda: str(official / f"_resume_{env.run_id}.json")
         selected = Path(env.seed_manager.seed_info[args.layout]["scene_layout"])
         if file_digest(selected) != case["sha256"]:
             raise ValueError("Isaac selected a different official layout")
