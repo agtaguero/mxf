@@ -1,0 +1,661 @@
+{
+  "benchmark_id": "robotwin",
+  "source": {
+    "repository": "https://github.com/RoboTwin-Platform/RoboTwin.git",
+    "revision": "ea8b21121ebb3cd201ff5b3fe361944ac94eda3f",
+    "registry_sha256": "948931440aef34ba856c67a957aabfd75b798363bc6577af92353b602922507f",
+    "step_limits_sha256": "41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551"
+  },
+  "tasks": [
+    {
+      "id": "adjust_bottle",
+      "name": "adjust bottle",
+      "native_id": "adjust_bottle",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/adjust_bottle.py"
+    },
+    {
+      "id": "beat_block_hammer",
+      "name": "beat block hammer",
+      "native_id": "beat_block_hammer",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/beat_block_hammer.py"
+    },
+    {
+      "id": "blocks_ranking_rgb",
+      "name": "blocks ranking rgb",
+      "native_id": "blocks_ranking_rgb",
+      "suite": "bimanual",
+      "max_episode_steps": 1200,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": false,
+      "source_file": "envs/blocks_ranking_rgb.py"
+    },
+    {
+      "id": "blocks_ranking_size",
+      "name": "blocks ranking size",
+      "native_id": "blocks_ranking_size",
+      "suite": "bimanual",
+      "max_episode_steps": 1200,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": false,
+      "source_file": "envs/blocks_ranking_size.py"
+    },
+    {
+      "id": "click_alarmclock",
+      "name": "click alarmclock",
+      "native_id": "click_alarmclock",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/click_alarmclock.py"
+    },
+    {
+      "id": "click_bell",
+      "name": "click bell",
+      "native_id": "click_bell",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/click_bell.py"
+    },
+    {
+      "id": "dump_bin_bigbin",
+      "name": "dump bin bigbin",
+      "native_id": "dump_bin_bigbin",
+      "suite": "bimanual",
+      "max_episode_steps": 600,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/dump_bin_bigbin.py"
+    },
+    {
+      "id": "grab_roller",
+      "name": "grab roller",
+      "native_id": "grab_roller",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/grab_roller.py"
+    },
+    {
+      "id": "handover_block",
+      "name": "handover block",
+      "native_id": "handover_block",
+      "suite": "bimanual",
+      "max_episode_steps": 800,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": false,
+      "source_file": "envs/handover_block.py"
+    },
+    {
+      "id": "handover_mic",
+      "name": "handover mic",
+      "native_id": "handover_mic",
+      "suite": "bimanual",
+      "max_episode_steps": 600,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/handover_mic.py"
+    },
+    {
+      "id": "hanging_mug",
+      "name": "hanging mug",
+      "native_id": "hanging_mug",
+      "suite": "bimanual",
+      "max_episode_steps": 900,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/hanging_mug.py"
+    },
+    {
+      "id": "lift_pot",
+      "name": "lift pot",
+      "native_id": "lift_pot",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/lift_pot.py"
+    },
+    {
+      "id": "move_can_pot",
+      "name": "move can pot",
+      "native_id": "move_can_pot",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/move_can_pot.py"
+    },
+    {
+      "id": "move_pillbottle_pad",
+      "name": "move pillbottle pad",
+      "native_id": "move_pillbottle_pad",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/move_pillbottle_pad.py"
+    },
+    {
+      "id": "move_playingcard_away",
+      "name": "move playingcard away",
+      "native_id": "move_playingcard_away",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/move_playingcard_away.py"
+    },
+    {
+      "id": "move_stapler_pad",
+      "name": "move stapler pad",
+      "native_id": "move_stapler_pad",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/move_stapler_pad.py"
+    },
+    {
+      "id": "open_laptop",
+      "name": "open laptop",
+      "native_id": "open_laptop",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/open_laptop.py"
+    },
+    {
+      "id": "open_microwave",
+      "name": "open microwave",
+      "native_id": "open_microwave",
+      "suite": "bimanual",
+      "max_episode_steps": 1500,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/open_microwave.py"
+    },
+    {
+      "id": "pick_diverse_bottles",
+      "name": "pick diverse bottles",
+      "native_id": "pick_diverse_bottles",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/pick_diverse_bottles.py"
+    },
+    {
+      "id": "pick_dual_bottles",
+      "name": "pick dual bottles",
+      "native_id": "pick_dual_bottles",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/pick_dual_bottles.py"
+    },
+    {
+      "id": "place_a2b_left",
+      "name": "place a2b left",
+      "native_id": "place_a2b_left",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_a2b_left.py"
+    },
+    {
+      "id": "place_a2b_right",
+      "name": "place a2b right",
+      "native_id": "place_a2b_right",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_a2b_right.py"
+    },
+    {
+      "id": "place_bread_basket",
+      "name": "place bread basket",
+      "native_id": "place_bread_basket",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_bread_basket.py"
+    },
+    {
+      "id": "place_bread_skillet",
+      "name": "place bread skillet",
+      "native_id": "place_bread_skillet",
+      "suite": "bimanual",
+      "max_episode_steps": 500,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_bread_skillet.py"
+    },
+    {
+      "id": "place_burger_fries",
+      "name": "place burger fries",
+      "native_id": "place_burger_fries",
+      "suite": "bimanual",
+      "max_episode_steps": 500,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_burger_fries.py"
+    },
+    {
+      "id": "place_can_basket",
+      "name": "place can basket",
+      "native_id": "place_can_basket",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_can_basket.py"
+    },
+    {
+      "id": "place_cans_plasticbox",
+      "name": "place cans plasticbox",
+      "native_id": "place_cans_plasticbox",
+      "suite": "bimanual",
+      "max_episode_steps": 800,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_cans_plasticbox.py"
+    },
+    {
+      "id": "place_container_plate",
+      "name": "place container plate",
+      "native_id": "place_container_plate",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_container_plate.py"
+    },
+    {
+      "id": "place_dual_shoes",
+      "name": "place dual shoes",
+      "native_id": "place_dual_shoes",
+      "suite": "bimanual",
+      "max_episode_steps": 600,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_dual_shoes.py"
+    },
+    {
+      "id": "place_empty_cup",
+      "name": "place empty cup",
+      "native_id": "place_empty_cup",
+      "suite": "bimanual",
+      "max_episode_steps": 500,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_empty_cup.py"
+    },
+    {
+      "id": "place_fan",
+      "name": "place fan",
+      "native_id": "place_fan",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_fan.py"
+    },
+    {
+      "id": "place_mouse_pad",
+      "name": "place mouse pad",
+      "native_id": "place_mouse_pad",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_mouse_pad.py"
+    },
+    {
+      "id": "place_object_basket",
+      "name": "place object basket",
+      "native_id": "place_object_basket",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_object_basket.py"
+    },
+    {
+      "id": "place_object_scale",
+      "name": "place object scale",
+      "native_id": "place_object_scale",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_object_scale.py"
+    },
+    {
+      "id": "place_object_stand",
+      "name": "place object stand",
+      "native_id": "place_object_stand",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_object_stand.py"
+    },
+    {
+      "id": "place_phone_stand",
+      "name": "place phone stand",
+      "native_id": "place_phone_stand",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_phone_stand.py"
+    },
+    {
+      "id": "place_shoe",
+      "name": "place shoe",
+      "native_id": "place_shoe",
+      "suite": "bimanual",
+      "max_episode_steps": 500,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/place_shoe.py"
+    },
+    {
+      "id": "press_stapler",
+      "name": "press stapler",
+      "native_id": "press_stapler",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/press_stapler.py"
+    },
+    {
+      "id": "put_bottles_dustbin",
+      "name": "put bottles dustbin",
+      "native_id": "put_bottles_dustbin",
+      "suite": "bimanual",
+      "max_episode_steps": 1700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/put_bottles_dustbin.py"
+    },
+    {
+      "id": "put_object_cabinet",
+      "name": "put object cabinet",
+      "native_id": "put_object_cabinet",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/put_object_cabinet.py"
+    },
+    {
+      "id": "rotate_qrcode",
+      "name": "rotate qrcode",
+      "native_id": "rotate_qrcode",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/rotate_qrcode.py"
+    },
+    {
+      "id": "scan_object",
+      "name": "scan object",
+      "native_id": "scan_object",
+      "suite": "bimanual",
+      "max_episode_steps": 500,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/scan_object.py"
+    },
+    {
+      "id": "shake_bottle",
+      "name": "shake bottle",
+      "native_id": "shake_bottle",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/shake_bottle.py"
+    },
+    {
+      "id": "shake_bottle_horizontally",
+      "name": "shake bottle horizontally",
+      "native_id": "shake_bottle_horizontally",
+      "suite": "bimanual",
+      "max_episode_steps": 700,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/shake_bottle_horizontally.py"
+    },
+    {
+      "id": "stack_blocks_three",
+      "name": "stack blocks three",
+      "native_id": "stack_blocks_three",
+      "suite": "bimanual",
+      "max_episode_steps": 1200,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": false,
+      "source_file": "envs/stack_blocks_three.py"
+    },
+    {
+      "id": "stack_blocks_two",
+      "name": "stack blocks two",
+      "native_id": "stack_blocks_two",
+      "suite": "bimanual",
+      "max_episode_steps": 800,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": false,
+      "source_file": "envs/stack_blocks_two.py"
+    },
+    {
+      "id": "stack_bowls_three",
+      "name": "stack bowls three",
+      "native_id": "stack_bowls_three",
+      "suite": "bimanual",
+      "max_episode_steps": 1200,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/stack_bowls_three.py"
+    },
+    {
+      "id": "stack_bowls_two",
+      "name": "stack bowls two",
+      "native_id": "stack_bowls_two",
+      "suite": "bimanual",
+      "max_episode_steps": 900,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/stack_bowls_two.py"
+    },
+    {
+      "id": "stamp_seal",
+      "name": "stamp seal",
+      "native_id": "stamp_seal",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/stamp_seal.py"
+    },
+    {
+      "id": "turn_switch",
+      "name": "turn switch",
+      "native_id": "turn_switch",
+      "suite": "bimanual",
+      "max_episode_steps": 400,
+      "task_configs": [
+        "clean",
+        "randomized"
+      ],
+      "requires_object_assets": true,
+      "source_file": "envs/turn_switch.py"
+    }
+  ]
+}

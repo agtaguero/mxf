@@ -1,0 +1,4692 @@
+{
+  "benchmark_id": "robocasa",
+  "source": {
+    "repository": "https://github.com/robocasa/robocasa.git",
+    "revision": "2ce1aecdd76e29b52d32fdb160436c5a3e230b07",
+    "registry_sha256": "23e8e31bb56bae80de86c34eafadfe32dd1e1eba6608376152ba9fdda5532a4b",
+    "registration_sha256": "5be2bcb2be1639d30747ff6382e23611e6e3038721bca7d20ea97fa69d4e36f8"
+  },
+  "tasks": [
+    {
+      "id": "AdjustToasterOvenTemperature",
+      "name": "AdjustToasterOvenTemperature",
+      "native_id": "AdjustToasterOvenTemperature",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "AdjustWaterTemperature",
+      "name": "AdjustWaterTemperature",
+      "native_id": "AdjustWaterTemperature",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseBlenderLid",
+      "name": "CloseBlenderLid",
+      "native_id": "CloseBlenderLid",
+      "suite": "atomic",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseCabinet",
+      "name": "CloseCabinet",
+      "native_id": "CloseCabinet",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseDishwasher",
+      "name": "CloseDishwasher",
+      "native_id": "CloseDishwasher",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseDrawer",
+      "name": "CloseDrawer",
+      "native_id": "CloseDrawer",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseElectricKettleLid",
+      "name": "CloseElectricKettleLid",
+      "native_id": "CloseElectricKettleLid",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseFridge",
+      "name": "CloseFridge",
+      "native_id": "CloseFridge",
+      "suite": "atomic",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseFridgeDrawer",
+      "name": "CloseFridgeDrawer",
+      "native_id": "CloseFridgeDrawer",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseMicrowave",
+      "name": "CloseMicrowave",
+      "native_id": "CloseMicrowave",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseOven",
+      "name": "CloseOven",
+      "native_id": "CloseOven",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseStandMixerHead",
+      "name": "CloseStandMixerHead",
+      "native_id": "CloseStandMixerHead",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CloseToasterOvenDoor",
+      "name": "CloseToasterOvenDoor",
+      "native_id": "CloseToasterOvenDoor",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CoffeeServeMug",
+      "name": "CoffeeServeMug",
+      "native_id": "CoffeeServeMug",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CoffeeSetupMug",
+      "name": "CoffeeSetupMug",
+      "native_id": "CoffeeSetupMug",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "NavigateKitchen",
+      "name": "NavigateKitchen",
+      "native_id": "NavigateKitchen",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenBlenderLid",
+      "name": "OpenBlenderLid",
+      "native_id": "OpenBlenderLid",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenCabinet",
+      "name": "OpenCabinet",
+      "native_id": "OpenCabinet",
+      "suite": "atomic",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenDishwasher",
+      "name": "OpenDishwasher",
+      "native_id": "OpenDishwasher",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenDrawer",
+      "name": "OpenDrawer",
+      "native_id": "OpenDrawer",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenElectricKettleLid",
+      "name": "OpenElectricKettleLid",
+      "native_id": "OpenElectricKettleLid",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenFridge",
+      "name": "OpenFridge",
+      "native_id": "OpenFridge",
+      "suite": "atomic",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenFridgeDrawer",
+      "name": "OpenFridgeDrawer",
+      "native_id": "OpenFridgeDrawer",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenMicrowave",
+      "name": "OpenMicrowave",
+      "native_id": "OpenMicrowave",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenOven",
+      "name": "OpenOven",
+      "native_id": "OpenOven",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenStandMixerHead",
+      "name": "OpenStandMixerHead",
+      "native_id": "OpenStandMixerHead",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "OpenToasterOvenDoor",
+      "name": "OpenToasterOvenDoor",
+      "native_id": "OpenToasterOvenDoor",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCabinetToCounter",
+      "name": "PickPlaceCabinetToCounter",
+      "native_id": "PickPlaceCabinetToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToBlender",
+      "name": "PickPlaceCounterToBlender",
+      "native_id": "PickPlaceCounterToBlender",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToCabinet",
+      "name": "PickPlaceCounterToCabinet",
+      "native_id": "PickPlaceCounterToCabinet",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToDrawer",
+      "name": "PickPlaceCounterToDrawer",
+      "native_id": "PickPlaceCounterToDrawer",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToMicrowave",
+      "name": "PickPlaceCounterToMicrowave",
+      "native_id": "PickPlaceCounterToMicrowave",
+      "suite": "atomic",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToOven",
+      "name": "PickPlaceCounterToOven",
+      "native_id": "PickPlaceCounterToOven",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToSink",
+      "name": "PickPlaceCounterToSink",
+      "native_id": "PickPlaceCounterToSink",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToStandMixer",
+      "name": "PickPlaceCounterToStandMixer",
+      "native_id": "PickPlaceCounterToStandMixer",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToStove",
+      "name": "PickPlaceCounterToStove",
+      "native_id": "PickPlaceCounterToStove",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceCounterToToasterOven",
+      "name": "PickPlaceCounterToToasterOven",
+      "native_id": "PickPlaceCounterToToasterOven",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceDrawerToCounter",
+      "name": "PickPlaceDrawerToCounter",
+      "native_id": "PickPlaceDrawerToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceFridgeDrawerToShelf",
+      "name": "PickPlaceFridgeDrawerToShelf",
+      "native_id": "PickPlaceFridgeDrawerToShelf",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceFridgeShelfToDrawer",
+      "name": "PickPlaceFridgeShelfToDrawer",
+      "native_id": "PickPlaceFridgeShelfToDrawer",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceMicrowaveToCounter",
+      "name": "PickPlaceMicrowaveToCounter",
+      "native_id": "PickPlaceMicrowaveToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceSinkToCounter",
+      "name": "PickPlaceSinkToCounter",
+      "native_id": "PickPlaceSinkToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceStoveToCounter",
+      "name": "PickPlaceStoveToCounter",
+      "native_id": "PickPlaceStoveToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceToasterOvenToCounter",
+      "name": "PickPlaceToasterOvenToCounter",
+      "native_id": "PickPlaceToasterOvenToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PickPlaceToasterToCounter",
+      "name": "PickPlaceToasterToCounter",
+      "native_id": "PickPlaceToasterToCounter",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PreheatOven",
+      "name": "PreheatOven",
+      "native_id": "PreheatOven",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "SlideDishwasherRack",
+      "name": "SlideDishwasherRack",
+      "native_id": "SlideDishwasherRack",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "SlideOvenRack",
+      "name": "SlideOvenRack",
+      "native_id": "SlideOvenRack",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "SlideToasterOvenRack",
+      "name": "SlideToasterOvenRack",
+      "native_id": "SlideToasterOvenRack",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "StartCoffeeMachine",
+      "name": "StartCoffeeMachine",
+      "native_id": "StartCoffeeMachine",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOffMicrowave",
+      "name": "TurnOffMicrowave",
+      "native_id": "TurnOffMicrowave",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOffSinkFaucet",
+      "name": "TurnOffSinkFaucet",
+      "native_id": "TurnOffSinkFaucet",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOffStove",
+      "name": "TurnOffStove",
+      "native_id": "TurnOffStove",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnBlender",
+      "name": "TurnOnBlender",
+      "native_id": "TurnOnBlender",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnElectricKettle",
+      "name": "TurnOnElectricKettle",
+      "native_id": "TurnOnElectricKettle",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnMicrowave",
+      "name": "TurnOnMicrowave",
+      "native_id": "TurnOnMicrowave",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnSinkFaucet",
+      "name": "TurnOnSinkFaucet",
+      "native_id": "TurnOnSinkFaucet",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnStove",
+      "name": "TurnOnStove",
+      "native_id": "TurnOnStove",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnToaster",
+      "name": "TurnOnToaster",
+      "native_id": "TurnOnToaster",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnOnToasterOven",
+      "name": "TurnOnToasterOven",
+      "native_id": "TurnOnToasterOven",
+      "suite": "atomic",
+      "max_episode_steps": 450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "TurnSinkSpout",
+      "name": "TurnSinkSpout",
+      "native_id": "TurnSinkSpout",
+      "suite": "atomic",
+      "max_episode_steps": 300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "MakeIcedCoffee",
+      "name": "MakeIcedCoffee",
+      "native_id": "MakeIcedCoffee",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "CheesyBread",
+      "name": "CheesyBread",
+      "native_id": "CheesyBread",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "LowerHeat",
+      "name": "LowerHeat",
+      "native_id": "LowerHeat",
+      "suite": "atomic",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "PackDessert",
+      "name": "PackDessert",
+      "native_id": "PackDessert",
+      "suite": "atomic",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/utils/dataset_registry.py"
+    },
+    {
+      "id": "MakeIceLemonade",
+      "name": "MakeIceLemonade",
+      "native_id": "MakeIceLemonade",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/adding_ice_to_beverages/make_ice_lemonade.py"
+    },
+    {
+      "id": "PlaceEqualIceCubes",
+      "name": "PlaceEqualIceCubes",
+      "native_id": "PlaceEqualIceCubes",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/adding_ice_to_beverages/place_equal_ice_cubes.py"
+    },
+    {
+      "id": "PlaceIceInCup",
+      "name": "PlaceIceInCup",
+      "native_id": "PlaceIceInCup",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/adding_ice_to_beverages/place_ice_in_cup.py"
+    },
+    {
+      "id": "RetrieveIceTray",
+      "name": "RetrieveIceTray",
+      "native_id": "RetrieveIceTray",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/adding_ice_to_beverages/retrieve_ice_tray.py"
+    },
+    {
+      "id": "ResetCabinetDoors",
+      "name": "ResetCabinetDoors",
+      "native_id": "ResetCabinetDoors",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_cabinets/reset_cabinet_doors.py"
+    },
+    {
+      "id": "GatherTableware",
+      "name": "GatherTableware",
+      "native_id": "GatherTableware",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_cabinets/gather_tableware.py"
+    },
+    {
+      "id": "StackCans",
+      "name": "StackCans",
+      "native_id": "StackCans",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_cabinets/stack_cans.py"
+    },
+    {
+      "id": "CategorizeCondiments",
+      "name": "CategorizeCondiments",
+      "native_id": "CategorizeCondiments",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_condiments/categorize_condiments.py"
+    },
+    {
+      "id": "OrganizeCondiments",
+      "name": "OrganizeCondiments",
+      "native_id": "OrganizeCondiments",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_condiments/organize_condiments.py"
+    },
+    {
+      "id": "LineUpCondiments",
+      "name": "LineUpCondiments",
+      "native_id": "LineUpCondiments",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_condiments/line_up_condiments.py"
+    },
+    {
+      "id": "ArrangeBuffetDessert",
+      "name": "ArrangeBuffetDessert",
+      "native_id": "ArrangeBuffetDessert",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_buffet/arrange_buffet_dessert.py"
+    },
+    {
+      "id": "CutBuffetPizza",
+      "name": "CutBuffetPizza",
+      "native_id": "CutBuffetPizza",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_buffet/cut_buffet_pizza.py"
+    },
+    {
+      "id": "DivideBuffetTrays",
+      "name": "DivideBuffetTrays",
+      "native_id": "DivideBuffetTrays",
+      "suite": "composite",
+      "max_episode_steps": 7200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_buffet/divide_buffet_trays.py"
+    },
+    {
+      "id": "PlaceBeveragesTogether",
+      "name": "PlaceBeveragesTogether",
+      "native_id": "PlaceBeveragesTogether",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_buffet/place_beverages_together.py"
+    },
+    {
+      "id": "TongBuffetSetup",
+      "name": "TongBuffetSetup",
+      "native_id": "TongBuffetSetup",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/arranging_buffet/tong_buffet_setup.py"
+    },
+    {
+      "id": "CookieDoughPrep",
+      "name": "CookieDoughPrep",
+      "native_id": "CookieDoughPrep",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/baking/cookie_dough_prep.py"
+    },
+    {
+      "id": "CoolBakedCake",
+      "name": "CoolBakedCake",
+      "native_id": "CoolBakedCake",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/baking/cool_baked_cake.py"
+    },
+    {
+      "id": "CoolBakedCookies",
+      "name": "CoolBakedCookies",
+      "native_id": "CoolBakedCookies",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/baking/cool_baked_cookies.py"
+    },
+    {
+      "id": "CupcakeCleanup",
+      "name": "CupcakeCleanup",
+      "native_id": "CupcakeCleanup",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/baking/cupcake_cleanup.py"
+    },
+    {
+      "id": "MixCakeFrosting",
+      "name": "MixCakeFrosting",
+      "native_id": "MixCakeFrosting",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/baking/mix_cake_frosting.py"
+    },
+    {
+      "id": "OrganizeBakingIngredients",
+      "name": "OrganizeBakingIngredients",
+      "native_id": "OrganizeBakingIngredients",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/baking/organize_baking_ingredients.py"
+    },
+    {
+      "id": "PastryDisplay",
+      "name": "PastryDisplay",
+      "native_id": "PastryDisplay",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/baking/pastry_display.py"
+    },
+    {
+      "id": "BoilPot",
+      "name": "BoilPot",
+      "native_id": "BoilPot",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/boil_pot.py"
+    },
+    {
+      "id": "BoilCorn",
+      "name": "BoilCorn",
+      "native_id": "BoilCorn",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/boil_corn.py"
+    },
+    {
+      "id": "BoilEggs",
+      "name": "BoilEggs",
+      "native_id": "BoilEggs",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/boil_eggs.py"
+    },
+    {
+      "id": "CoolKettle",
+      "name": "CoolKettle",
+      "native_id": "CoolKettle",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/cool_kettle.py"
+    },
+    {
+      "id": "FillKettle",
+      "name": "FillKettle",
+      "native_id": "FillKettle",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/fill_kettle.py"
+    },
+    {
+      "id": "HeatMultipleWater",
+      "name": "HeatMultipleWater",
+      "native_id": "HeatMultipleWater",
+      "suite": "composite",
+      "max_episode_steps": 4200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/heat_multiple_water.py"
+    },
+    {
+      "id": "PlaceLidToBoil",
+      "name": "PlaceLidToBoil",
+      "native_id": "PlaceLidToBoil",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/place_lid_to_boil.py"
+    },
+    {
+      "id": "StartElectricKettle",
+      "name": "StartElectricKettle",
+      "native_id": "StartElectricKettle",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/boiling/start_electric_kettle.py"
+    },
+    {
+      "id": "ArrangeTea",
+      "name": "ArrangeTea",
+      "native_id": "ArrangeTea",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/brewing/arrange_tea.py"
+    },
+    {
+      "id": "DeliverBrewedCoffee",
+      "name": "DeliverBrewedCoffee",
+      "native_id": "DeliverBrewedCoffee",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/brewing/deliver_brewed_coffee.py"
+    },
+    {
+      "id": "KettleBoiling",
+      "name": "KettleBoiling",
+      "native_id": "KettleBoiling",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/brewing/kettle_boiling.py"
+    },
+    {
+      "id": "OrganizeCoffeeCondiments",
+      "name": "OrganizeCoffeeCondiments",
+      "native_id": "OrganizeCoffeeCondiments",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/brewing/organize_coffee_condiments.py"
+    },
+    {
+      "id": "PrepareCoffee",
+      "name": "PrepareCoffee",
+      "native_id": "PrepareCoffee",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/brewing/prepare_coffee.py"
+    },
+    {
+      "id": "SweetenCoffee",
+      "name": "SweetenCoffee",
+      "native_id": "SweetenCoffee",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/brewing/sweeten_coffee.py"
+    },
+    {
+      "id": "OvenBroilFish",
+      "name": "OvenBroilFish",
+      "native_id": "OvenBroilFish",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/broiling_fish/oven_broil_fish.py"
+    },
+    {
+      "id": "PrepareBroilingStation",
+      "name": "PrepareBroilingStation",
+      "native_id": "PrepareBroilingStation",
+      "suite": "composite",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/broiling_fish/prepare_broiling_station.py"
+    },
+    {
+      "id": "RemoveBroiledFish",
+      "name": "RemoveBroiledFish",
+      "native_id": "RemoveBroiledFish",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/broiling_fish/remove_broiled_fish.py"
+    },
+    {
+      "id": "ToasterOvenBroilFish",
+      "name": "ToasterOvenBroilFish",
+      "native_id": "ToasterOvenBroilFish",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/broiling_fish/toaster_oven_broil_fish.py"
+    },
+    {
+      "id": "WashFish",
+      "name": "WashFish",
+      "native_id": "WashFish",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/broiling_fish/wash_fish.py"
+    },
+    {
+      "id": "ArrangeCuttingFruits",
+      "name": "ArrangeCuttingFruits",
+      "native_id": "ArrangeCuttingFruits",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_food/arrange_cutting_fruits.py"
+    },
+    {
+      "id": "ArrangeVegetables",
+      "name": "ArrangeVegetables",
+      "native_id": "ArrangeVegetables",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_food/arrange_vegetables.py"
+    },
+    {
+      "id": "BreadSetupSlicing",
+      "name": "BreadSetupSlicing",
+      "native_id": "BreadSetupSlicing",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_food/bread_setup_slicing.py"
+    },
+    {
+      "id": "ClearCuttingBoard",
+      "name": "ClearCuttingBoard",
+      "native_id": "ClearCuttingBoard",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_food/clear_cutting_board.py"
+    },
+    {
+      "id": "MeatTransfer",
+      "name": "MeatTransfer",
+      "native_id": "MeatTransfer",
+      "suite": "composite",
+      "max_episode_steps": 3450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_food/meat_transfer.py"
+    },
+    {
+      "id": "OrganizeVegetables",
+      "name": "OrganizeVegetables",
+      "native_id": "OrganizeVegetables",
+      "suite": "composite",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_food/organize_vegetables.py"
+    },
+    {
+      "id": "GatherCuttingTools",
+      "name": "GatherCuttingTools",
+      "native_id": "GatherCuttingTools",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_vegetables/gather_cutting_tools.py"
+    },
+    {
+      "id": "CuttingToolSelection",
+      "name": "CuttingToolSelection",
+      "native_id": "CuttingToolSelection",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/chopping_vegetables/cutting_tool_selection.py"
+    },
+    {
+      "id": "CleanBlenderJug",
+      "name": "CleanBlenderJug",
+      "native_id": "CleanBlenderJug",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/cleaning_appliances/clean_blender_jug.py"
+    },
+    {
+      "id": "PrepFridgeForCleaning",
+      "name": "PrepFridgeForCleaning",
+      "native_id": "PrepFridgeForCleaning",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/cleaning_appliances/prep_fridge_for_cleaning.py"
+    },
+    {
+      "id": "PrepSinkForCleaning",
+      "name": "PrepSinkForCleaning",
+      "native_id": "PrepSinkForCleaning",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/cleaning_appliances/prep_sink_for_cleaning.py"
+    },
+    {
+      "id": "ClearFoodWaste",
+      "name": "ClearFoodWaste",
+      "native_id": "ClearFoodWaste",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/cleaning_sink/clear_food_waste.py"
+    },
+    {
+      "id": "ClearSinkArea",
+      "name": "ClearSinkArea",
+      "native_id": "ClearSinkArea",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/cleaning_sink/clear_sink_area.py"
+    },
+    {
+      "id": "RinseSinkBasin",
+      "name": "RinseSinkBasin",
+      "native_id": "RinseSinkBasin",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/cleaning_sink/rinse_sink_basin.py"
+    },
+    {
+      "id": "BowlAndCup",
+      "name": "BowlAndCup",
+      "native_id": "BowlAndCup",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/bowl_and_cup.py"
+    },
+    {
+      "id": "CandleCleanup",
+      "name": "CandleCleanup",
+      "native_id": "CandleCleanup",
+      "suite": "composite",
+      "max_episode_steps": 4500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/candle_cleanup.py"
+    },
+    {
+      "id": "ClearReceptaclesForCleaning",
+      "name": "ClearReceptaclesForCleaning",
+      "native_id": "ClearReceptaclesForCleaning",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/clear_receptacles_for_cleaning.py"
+    },
+    {
+      "id": "ClusterItemsForClearing",
+      "name": "ClusterItemsForClearing",
+      "native_id": "ClusterItemsForClearing",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/cluster_items_for_clearing.py"
+    },
+    {
+      "id": "CondimentCollection",
+      "name": "CondimentCollection",
+      "native_id": "CondimentCollection",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/condiment_collection.py"
+    },
+    {
+      "id": "DessertAssembly",
+      "name": "DessertAssembly",
+      "native_id": "DessertAssembly",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/dessert_assembly.py"
+    },
+    {
+      "id": "DrinkwareConsolidation",
+      "name": "DrinkwareConsolidation",
+      "native_id": "DrinkwareConsolidation",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/drinkware_consolidation.py"
+    },
+    {
+      "id": "FoodCleanup",
+      "name": "FoodCleanup",
+      "native_id": "FoodCleanup",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/clearing_table/food_cleanup.py"
+    },
+    {
+      "id": "DefrostByCategory",
+      "name": "DefrostByCategory",
+      "native_id": "DefrostByCategory",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/defrosting_food/defrost_by_category.py"
+    },
+    {
+      "id": "MicrowaveThawing",
+      "name": "MicrowaveThawing",
+      "native_id": "MicrowaveThawing",
+      "suite": "composite",
+      "max_episode_steps": 4650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/defrosting_food/microwave_thawing.py"
+    },
+    {
+      "id": "MicrowaveThawingFridge",
+      "name": "MicrowaveThawingFridge",
+      "native_id": "MicrowaveThawingFridge",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/defrosting_food/microwave_thawing_fridge.py"
+    },
+    {
+      "id": "MoveToCounter",
+      "name": "MoveToCounter",
+      "native_id": "MoveToCounter",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/defrosting_food/move_to_counter.py"
+    },
+    {
+      "id": "QuickThaw",
+      "name": "QuickThaw",
+      "native_id": "QuickThaw",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/defrosting_food/quick_thaw.py"
+    },
+    {
+      "id": "ThawInSink",
+      "name": "ThawInSink",
+      "native_id": "ThawInSink",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/defrosting_food/thaw_in_sink.py"
+    },
+    {
+      "id": "BuildAppetizerPlate",
+      "name": "BuildAppetizerPlate",
+      "native_id": "BuildAppetizerPlate",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/filling_serving_dishes/build_appetizer_plate.py"
+    },
+    {
+      "id": "DisplayMeatVariety",
+      "name": "DisplayMeatVariety",
+      "native_id": "DisplayMeatVariety",
+      "suite": "composite",
+      "max_episode_steps": 4350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/filling_serving_dishes/display_meat_variety.py"
+    },
+    {
+      "id": "MeatSkewerAssembly",
+      "name": "MeatSkewerAssembly",
+      "native_id": "MeatSkewerAssembly",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/filling_serving_dishes/meat_skewer_assembly.py"
+    },
+    {
+      "id": "MixedFruitPlatter",
+      "name": "MixedFruitPlatter",
+      "native_id": "MixedFruitPlatter",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/filling_serving_dishes/mixed_fruit_platter.py"
+    },
+    {
+      "id": "AssembleCookingArray",
+      "name": "AssembleCookingArray",
+      "native_id": "AssembleCookingArray",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/assemble_cooking_array.py"
+    },
+    {
+      "id": "DistributeSteakOnPans",
+      "name": "DistributeSteakOnPans",
+      "native_id": "DistributeSteakOnPans",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/frying/distribute_steak_on_pans.py"
+    },
+    {
+      "id": "FryingPanAdjustment",
+      "name": "FryingPanAdjustment",
+      "native_id": "FryingPanAdjustment",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/frying_pan_adjustment.py"
+    },
+    {
+      "id": "MealPrepStaging",
+      "name": "MealPrepStaging",
+      "native_id": "MealPrepStaging",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/meal_prep_staging.py"
+    },
+    {
+      "id": "PressChicken",
+      "name": "PressChicken",
+      "native_id": "PressChicken",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/press_chicken.py"
+    },
+    {
+      "id": "RotatePan",
+      "name": "RotatePan",
+      "native_id": "RotatePan",
+      "suite": "composite",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/rotate_pan.py"
+    },
+    {
+      "id": "SearingMeat",
+      "name": "SearingMeat",
+      "native_id": "SearingMeat",
+      "suite": "composite",
+      "max_episode_steps": 4350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/searing_meat.py"
+    },
+    {
+      "id": "SetupFrying",
+      "name": "SetupFrying",
+      "native_id": "SetupFrying",
+      "suite": "composite",
+      "max_episode_steps": 3150,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/frying/setup_frying.py"
+    },
+    {
+      "id": "AddLemonToFish",
+      "name": "AddLemonToFish",
+      "native_id": "AddLemonToFish",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/garnishing_dishes/add_lemon_to_fish.py"
+    },
+    {
+      "id": "AddSugarCubes",
+      "name": "AddSugarCubes",
+      "native_id": "AddSugarCubes",
+      "suite": "composite",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/garnishing_dishes/add_sugar_cubes.py"
+    },
+    {
+      "id": "GarnishCake",
+      "name": "GarnishCake",
+      "native_id": "GarnishCake",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/garnishing_dishes/garnish_cake.py"
+    },
+    {
+      "id": "GarnishCupcake",
+      "name": "GarnishCupcake",
+      "native_id": "GarnishCupcake",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/garnishing_dishes/garnish_cupcake.py"
+    },
+    {
+      "id": "GarnishPancake",
+      "name": "GarnishPancake",
+      "native_id": "GarnishPancake",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/garnishing_dishes/garnish_pancake.py"
+    },
+    {
+      "id": "LoadDishwasher",
+      "name": "LoadDishwasher",
+      "native_id": "LoadDishwasher",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_dishwasher/load_dishwasher.py"
+    },
+    {
+      "id": "PrepareDishwasher",
+      "name": "PrepareDishwasher",
+      "native_id": "PrepareDishwasher",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_dishwasher/prepare_dishwasher.py"
+    },
+    {
+      "id": "CreateChildFriendlyFridge",
+      "name": "CreateChildFriendlyFridge",
+      "native_id": "CreateChildFriendlyFridge",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/create_child_friendly_fridge.py"
+    },
+    {
+      "id": "LoadCondimentsInFridge",
+      "name": "LoadCondimentsInFridge",
+      "native_id": "LoadCondimentsInFridge",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/load_condiments_in_fridge.py"
+    },
+    {
+      "id": "LoadFridgeByType",
+      "name": "LoadFridgeByType",
+      "native_id": "LoadFridgeByType",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/load_fridge_by_type.py"
+    },
+    {
+      "id": "LoadFridgeFifo",
+      "name": "LoadFridgeFifo",
+      "native_id": "LoadFridgeFifo",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/load_fridge_fifo.py"
+    },
+    {
+      "id": "LoadPreparedFood",
+      "name": "LoadPreparedFood",
+      "native_id": "LoadPreparedFood",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/load_prepared_food.py"
+    },
+    {
+      "id": "MoveFreezerToFridge",
+      "name": "MoveFreezerToFridge",
+      "native_id": "MoveFreezerToFridge",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/move_freezer_to_fridge.py"
+    },
+    {
+      "id": "PlaceVeggiesInDrawer",
+      "name": "PlaceVeggiesInDrawer",
+      "native_id": "PlaceVeggiesInDrawer",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/place_veggies_in_drawer.py"
+    },
+    {
+      "id": "RearrangeFridgeItems",
+      "name": "RearrangeFridgeItems",
+      "native_id": "RearrangeFridgeItems",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/loading_fridge/rearrange_fridge_items.py"
+    },
+    {
+      "id": "ChooseRipeFruit",
+      "name": "ChooseRipeFruit",
+      "native_id": "ChooseRipeFruit",
+      "suite": "composite",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_juice/choose_ripe_fruit.py"
+    },
+    {
+      "id": "JuiceFruitReamer",
+      "name": "JuiceFruitReamer",
+      "native_id": "JuiceFruitReamer",
+      "suite": "composite",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_juice/juice_fruit_reamer.py"
+    },
+    {
+      "id": "FillBlenderJug",
+      "name": "FillBlenderJug",
+      "native_id": "FillBlenderJug",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_juice/fill_blender_jug.py"
+    },
+    {
+      "id": "PrepareCheeseStation",
+      "name": "PrepareCheeseStation",
+      "native_id": "PrepareCheeseStation",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_salads/prepare_cheese_station.py"
+    },
+    {
+      "id": "WashLettuce",
+      "name": "WashLettuce",
+      "native_id": "WashLettuce",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_salads/wash_lettuce.py"
+    },
+    {
+      "id": "AddIceCubes",
+      "name": "AddIceCubes",
+      "native_id": "AddIceCubes",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_smoothies/add_ice_cubes.py"
+    },
+    {
+      "id": "AddSweetener",
+      "name": "AddSweetener",
+      "native_id": "AddSweetener",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_smoothies/add_sweetener.py"
+    },
+    {
+      "id": "BlendIngredients",
+      "name": "BlendIngredients",
+      "native_id": "BlendIngredients",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_smoothies/blend_ingredients.py"
+    },
+    {
+      "id": "PlaceStraw",
+      "name": "PlaceStraw",
+      "native_id": "PlaceStraw",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_smoothies/place_straw.py"
+    },
+    {
+      "id": "PrepareSmoothie",
+      "name": "PrepareSmoothie",
+      "native_id": "PrepareSmoothie",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_smoothies/prepare_smoothie.py"
+    },
+    {
+      "id": "ArrangeTeaAccompaniments",
+      "name": "ArrangeTeaAccompaniments",
+      "native_id": "ArrangeTeaAccompaniments",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_tea/arrange_tea_accompaniments.py"
+    },
+    {
+      "id": "ServeTea",
+      "name": "ServeTea",
+      "native_id": "ServeTea",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_tea/serve_tea.py"
+    },
+    {
+      "id": "StrainerSetup",
+      "name": "StrainerSetup",
+      "native_id": "StrainerSetup",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_tea/strainer_setup.py"
+    },
+    {
+      "id": "BreadSelection",
+      "name": "BreadSelection",
+      "native_id": "BreadSelection",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_toast/bread_selection.py"
+    },
+    {
+      "id": "PrepareToast",
+      "name": "PrepareToast",
+      "native_id": "PrepareToast",
+      "suite": "composite",
+      "max_episode_steps": 3750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_toast/prepare_toast.py"
+    },
+    {
+      "id": "SweetSavoryToastSetup",
+      "name": "SweetSavoryToastSetup",
+      "native_id": "SweetSavoryToastSetup",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/making_toast/sweet_savory_toast_setup.py"
+    },
+    {
+      "id": "ClearFreezer",
+      "name": "ClearFreezer",
+      "native_id": "ClearFreezer",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/clear_freezer.py"
+    },
+    {
+      "id": "FreezeBottledWaters",
+      "name": "FreezeBottledWaters",
+      "native_id": "FreezeBottledWaters",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/freeze_bottled_waters.py"
+    },
+    {
+      "id": "FreezeIceTray",
+      "name": "FreezeIceTray",
+      "native_id": "FreezeIceTray",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/freeze_ice_tray.py"
+    },
+    {
+      "id": "MaximizeFreezerSpace",
+      "name": "MaximizeFreezerSpace",
+      "native_id": "MaximizeFreezerSpace",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/maximize_freezer_space.py"
+    },
+    {
+      "id": "MoveFridgeToFreezer",
+      "name": "MoveFridgeToFreezer",
+      "native_id": "MoveFridgeToFreezer",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/move_fridge_to_freezer.py"
+    },
+    {
+      "id": "MoveToFreezerDrawer",
+      "name": "MoveToFreezerDrawer",
+      "native_id": "MoveToFreezerDrawer",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/move_to_freezer_drawer.py"
+    },
+    {
+      "id": "ReorganizeFrozenVegetables",
+      "name": "ReorganizeFrozenVegetables",
+      "native_id": "ReorganizeFrozenVegetables",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/reorganize_frozen_vegetables.py"
+    },
+    {
+      "id": "SeparateFreezerRack",
+      "name": "SeparateFreezerRack",
+      "native_id": "SeparateFreezerRack",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/managing_freezer_space/separate_freezer_rack.py"
+    },
+    {
+      "id": "ChooseMeasuringCup",
+      "name": "ChooseMeasuringCup",
+      "native_id": "ChooseMeasuringCup",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/measuring_ingredients/choose_measuring_cup.py"
+    },
+    {
+      "id": "OrganizeMeasuringCups",
+      "name": "OrganizeMeasuringCups",
+      "native_id": "OrganizeMeasuringCups",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/measuring_ingredients/organize_measuring_cups.py"
+    },
+    {
+      "id": "WeighIngredients",
+      "name": "WeighIngredients",
+      "native_id": "WeighIngredients",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/measuring_ingredients/weigh_ingredients.py"
+    },
+    {
+      "id": "PrepForTenderizing",
+      "name": "PrepForTenderizing",
+      "native_id": "PrepForTenderizing",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/meat_preparation/prep_for_tenderizing.py"
+    },
+    {
+      "id": "PrepMarinatingMeat",
+      "name": "PrepMarinatingMeat",
+      "native_id": "PrepMarinatingMeat",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/meat_preparation/prep_marinating_meat.py"
+    },
+    {
+      "id": "FilterMicrowavableItem",
+      "name": "FilterMicrowavableItem",
+      "native_id": "FilterMicrowavableItem",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/microwaving_food/filter_microwavable_item.py"
+    },
+    {
+      "id": "MicrowaveCorrectMeal",
+      "name": "MicrowaveCorrectMeal",
+      "native_id": "MicrowaveCorrectMeal",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/microwaving_food/microwave_correct_meal.py"
+    },
+    {
+      "id": "MicrowaveDefrostMeat",
+      "name": "MicrowaveDefrostMeat",
+      "native_id": "MicrowaveDefrostMeat",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/microwaving_food/microwave_defrost_meat.py"
+    },
+    {
+      "id": "PlaceMicrowaveSafeItem",
+      "name": "PlaceMicrowaveSafeItem",
+      "native_id": "PlaceMicrowaveSafeItem",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/microwaving_food/place_microwave_safe_item.py"
+    },
+    {
+      "id": "ReheatMeal",
+      "name": "ReheatMeal",
+      "native_id": "ReheatMeal",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/microwaving_food/reheat_meal.py"
+    },
+    {
+      "id": "ReturnHeatedFood",
+      "name": "ReturnHeatedFood",
+      "native_id": "ReturnHeatedFood",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/microwaving_food/return_heated_food.py"
+    },
+    {
+      "id": "BlendMarinade",
+      "name": "BlendMarinade",
+      "native_id": "BlendMarinade",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_marinade/blend_marinade.py"
+    },
+    {
+      "id": "GatherMarinadeIngredients",
+      "name": "GatherMarinadeIngredients",
+      "native_id": "GatherMarinadeIngredients",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_marinade/gather_marinade_ingredients.py"
+    },
+    {
+      "id": "PlaceMeatInMarinade",
+      "name": "PlaceMeatInMarinade",
+      "native_id": "PlaceMeatInMarinade",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_marinade/place_meat_in_marinade.py"
+    },
+    {
+      "id": "ColorfulSalsa",
+      "name": "ColorfulSalsa",
+      "native_id": "ColorfulSalsa",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_and_blending/colorful_salsa.py"
+    },
+    {
+      "id": "MakeBananaMilkshake",
+      "name": "MakeBananaMilkshake",
+      "native_id": "MakeBananaMilkshake",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_and_blending/make_banana_milkshake.py"
+    },
+    {
+      "id": "SpicyMarinade",
+      "name": "SpicyMarinade",
+      "native_id": "SpicyMarinade",
+      "suite": "composite",
+      "max_episode_steps": 5400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_and_blending/spicy_marinade.py"
+    },
+    {
+      "id": "BlendSalsaMix",
+      "name": "BlendSalsaMix",
+      "native_id": "BlendSalsaMix",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_ingredients/blend_salsa_mix.py"
+    },
+    {
+      "id": "BlendVegetableSauce",
+      "name": "BlendVegetableSauce",
+      "native_id": "BlendVegetableSauce",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_ingredients/blend_vegetable_sauce.py"
+    },
+    {
+      "id": "CheeseMixing",
+      "name": "CheeseMixing",
+      "native_id": "CheeseMixing",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_ingredients/cheese_mixing.py"
+    },
+    {
+      "id": "MakeCheesecakeFilling",
+      "name": "MakeCheesecakeFilling",
+      "native_id": "MakeCheesecakeFilling",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_ingredients/make_cheesecake_filling.py"
+    },
+    {
+      "id": "MakeChocolateMilk",
+      "name": "MakeChocolateMilk",
+      "native_id": "MakeChocolateMilk",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_ingredients/make_chocolate_milk.py"
+    },
+    {
+      "id": "PrepareVeggieDip",
+      "name": "PrepareVeggieDip",
+      "native_id": "PrepareVeggieDip",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/mixing_ingredients/prepare_veggie_dip.py"
+    },
+    {
+      "id": "BalancedMealPrep",
+      "name": "BalancedMealPrep",
+      "native_id": "BalancedMealPrep",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/plating_food/balanced_meal_prep.py"
+    },
+    {
+      "id": "PlateSteakMeal",
+      "name": "PlateSteakMeal",
+      "native_id": "PlateSteakMeal",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/plating_food/plate_steak_meal.py"
+    },
+    {
+      "id": "PlateStoreDinner",
+      "name": "PlateStoreDinner",
+      "native_id": "PlateStoreDinner",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/plating_food/plate_store_dinner.py"
+    },
+    {
+      "id": "DistributeChicken",
+      "name": "DistributeChicken",
+      "native_id": "DistributeChicken",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/distribute_chicken.py"
+    },
+    {
+      "id": "PortionFruitBowl",
+      "name": "PortionFruitBowl",
+      "native_id": "PortionFruitBowl",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/portion_fruit_bowl.py"
+    },
+    {
+      "id": "PortionHotDogs",
+      "name": "PortionHotDogs",
+      "native_id": "PortionHotDogs",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/portion_hot_dogs.py"
+    },
+    {
+      "id": "PortionInTupperware",
+      "name": "PortionInTupperware",
+      "native_id": "PortionInTupperware",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/portion_in_tupperware.py"
+    },
+    {
+      "id": "PortionOnSize",
+      "name": "PortionOnSize",
+      "native_id": "PortionOnSize",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/portion_on_size.py"
+    },
+    {
+      "id": "PortionYogurt",
+      "name": "PortionYogurt",
+      "native_id": "PortionYogurt",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/portion_yogurt.py"
+    },
+    {
+      "id": "ScalePortioning",
+      "name": "ScalePortioning",
+      "native_id": "ScalePortioning",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/portioning_meals/scale_portioning.py"
+    },
+    {
+      "id": "SeparateRawIngredients",
+      "name": "SeparateRawIngredients",
+      "native_id": "SeparateRawIngredients",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/sorting_ingredients/separate_raw_ingredients.py"
+    },
+    {
+      "id": "SortBreakfastIngredients",
+      "name": "SortBreakfastIngredients",
+      "native_id": "SortBreakfastIngredients",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/sorting_ingredients/sort_breakfast_ingredients.py"
+    },
+    {
+      "id": "EmptyDishRack",
+      "name": "EmptyDishRack",
+      "native_id": "EmptyDishRack",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_dishes_and_containers/empty_dish_rack.py"
+    },
+    {
+      "id": "OrganizeMugsByHandle",
+      "name": "OrganizeMugsByHandle",
+      "native_id": "OrganizeMugsByHandle",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_dishes_and_containers/organize_mugs_by_handle.py"
+    },
+    {
+      "id": "StackBowlsCabinet",
+      "name": "StackBowlsCabinet",
+      "native_id": "StackBowlsCabinet",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_dishes_and_containers/stack_bowls_cabinet.py"
+    },
+    {
+      "id": "RecycleBottlesBySize",
+      "name": "RecycleBottlesBySize",
+      "native_id": "RecycleBottlesBySize",
+      "suite": "composite",
+      "max_episode_steps": 3750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_recycling/recycle_bottles_by_size.py"
+    },
+    {
+      "id": "RecycleBottlesByType",
+      "name": "RecycleBottlesByType",
+      "native_id": "RecycleBottlesByType",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_recycling/recycle_bottles_by_type.py"
+    },
+    {
+      "id": "RecycleSodaCans",
+      "name": "RecycleSodaCans",
+      "native_id": "RecycleSodaCans",
+      "suite": "composite",
+      "max_episode_steps": 6750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_recycling/recycle_soda_cans.py"
+    },
+    {
+      "id": "RecycleStackedYogurt",
+      "name": "RecycleStackedYogurt",
+      "native_id": "RecycleStackedYogurt",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_recycling/recycle_stacked_yogurt.py"
+    },
+    {
+      "id": "ArrangeUtensilsByType",
+      "name": "ArrangeUtensilsByType",
+      "native_id": "ArrangeUtensilsByType",
+      "suite": "composite",
+      "max_episode_steps": 5100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_utensils/arrange_utensils_by_type.py"
+    },
+    {
+      "id": "ClusterUtensilsInDrawer",
+      "name": "ClusterUtensilsInDrawer",
+      "native_id": "ClusterUtensilsInDrawer",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_utensils/cluster_utensils_in_drawer.py"
+    },
+    {
+      "id": "OrganizeMetallicUtensils",
+      "name": "OrganizeMetallicUtensils",
+      "native_id": "OrganizeMetallicUtensils",
+      "suite": "composite",
+      "max_episode_steps": 3150,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/organizing_utensils/organize_metalic_utensils.py"
+    },
+    {
+      "id": "PackFoodByTemp",
+      "name": "PackFoodByTemp",
+      "native_id": "PackFoodByTemp",
+      "suite": "composite",
+      "max_episode_steps": 4950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/packing_lunches/pack_food_by_temp.py"
+    },
+    {
+      "id": "PackFruitContainer",
+      "name": "PackFruitContainer",
+      "native_id": "PackFruitContainer",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/packing_lunches/pack_fruit_container.py"
+    },
+    {
+      "id": "PackIdenticalLunches",
+      "name": "PackIdenticalLunches",
+      "native_id": "PackIdenticalLunches",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/packing_lunches/pack_identical_lunches.py"
+    },
+    {
+      "id": "PackSnack",
+      "name": "PackSnack",
+      "native_id": "PackSnack",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/packing_lunches/pack_snack.py"
+    },
+    {
+      "id": "AddMarshmallow",
+      "name": "AddMarshmallow",
+      "native_id": "AddMarshmallow",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_hot_chocolate/add_marshmallow.py"
+    },
+    {
+      "id": "SweetenHotChocolate",
+      "name": "SweetenHotChocolate",
+      "native_id": "SweetenHotChocolate",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_hot_chocolate/sweeten_hot_chocolate.py"
+    },
+    {
+      "id": "GatherVegetables",
+      "name": "GatherVegetables",
+      "native_id": "GatherVegetables",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_sandwiches/gather_vegetables.py"
+    },
+    {
+      "id": "HeatKebabSandwich",
+      "name": "HeatKebabSandwich",
+      "native_id": "HeatKebabSandwich",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_sandwiches/heat_kebab_sandwich.py"
+    },
+    {
+      "id": "HotDogSetup",
+      "name": "HotDogSetup",
+      "native_id": "HotDogSetup",
+      "suite": "composite",
+      "max_episode_steps": 4200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_sandwiches/hot_dog_setup.py"
+    },
+    {
+      "id": "PrepareSandwichStation",
+      "name": "PrepareSandwichStation",
+      "native_id": "PrepareSandwichStation",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_sandwiches/prepare_sandwich_station.py"
+    },
+    {
+      "id": "PrepareSausageCheese",
+      "name": "PrepareSausageCheese",
+      "native_id": "PrepareSausageCheese",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_sandwiches/prepare_sausage_cheese.py"
+    },
+    {
+      "id": "ToastHeatableIngredients",
+      "name": "ToastHeatableIngredients",
+      "native_id": "ToastHeatableIngredients",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/preparing_sandwiches/toast_heatable_ingredients.py"
+    },
+    {
+      "id": "HeatMug",
+      "name": "HeatMug",
+      "native_id": "HeatMug",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/reheating_food/heat_mug.py"
+    },
+    {
+      "id": "MakeLoadedPotato",
+      "name": "MakeLoadedPotato",
+      "native_id": "MakeLoadedPotato",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/reheating_food/make_loaded_potato.py"
+    },
+    {
+      "id": "ReheatMeatOnStove",
+      "name": "ReheatMeatOnStove",
+      "native_id": "ReheatMeatOnStove",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/reheating_food/reheat_meat_on_stove.py"
+    },
+    {
+      "id": "SimmeringSauce",
+      "name": "SimmeringSauce",
+      "native_id": "SimmeringSauce",
+      "suite": "composite",
+      "max_episode_steps": 3450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/reheating_food/simmering_sauce.py"
+    },
+    {
+      "id": "WaffleReheat",
+      "name": "WaffleReheat",
+      "native_id": "WaffleReheat",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/reheating_food/waffle_reheat.py"
+    },
+    {
+      "id": "WarmCroissant",
+      "name": "WarmCroissant",
+      "native_id": "WarmCroissant",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/reheating_food/warm_croissant.py"
+    },
+    {
+      "id": "BeverageSorting",
+      "name": "BeverageSorting",
+      "native_id": "BeverageSorting",
+      "suite": "composite",
+      "max_episode_steps": 5250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/beverage_sorting.py"
+    },
+    {
+      "id": "FreshProduceOrganization",
+      "name": "FreshProduceOrganization",
+      "native_id": "FreshProduceOrganization",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/fresh_produce_organization.py"
+    },
+    {
+      "id": "RefillCondimentStation",
+      "name": "RefillCondimentStation",
+      "native_id": "RefillCondimentStation",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/refill_condiment_station.py"
+    },
+    {
+      "id": "RestockBowls",
+      "name": "RestockBowls",
+      "native_id": "RestockBowls",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/restock_bowls.py"
+    },
+    {
+      "id": "RestockCannedFood",
+      "name": "RestockCannedFood",
+      "native_id": "RestockCannedFood",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/restock_canned_food.py"
+    },
+    {
+      "id": "RestockPantry",
+      "name": "RestockPantry",
+      "native_id": "RestockPantry",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/restock_pantry.py"
+    },
+    {
+      "id": "RestockSinkSupplies",
+      "name": "RestockSinkSupplies",
+      "native_id": "RestockSinkSupplies",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/restock_sink_supplies.py"
+    },
+    {
+      "id": "StockingBreakfastFoods",
+      "name": "StockingBreakfastFoods",
+      "native_id": "StockingBreakfastFoods",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/restocking_supplies/stocking_breakfast_foods.py"
+    },
+    {
+      "id": "RemoveCuttingBoardItems",
+      "name": "RemoveCuttingBoardItems",
+      "native_id": "RemoveCuttingBoardItems",
+      "suite": "composite",
+      "max_episode_steps": 750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_cutting_board/remove_cutting_board_items.py"
+    },
+    {
+      "id": "RinseCuttingBoard",
+      "name": "RinseCuttingBoard",
+      "native_id": "RinseCuttingBoard",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_cutting_board/rinse_cutting_board.py"
+    },
+    {
+      "id": "SanitizePrepCuttingBoard",
+      "name": "SanitizePrepCuttingBoard",
+      "native_id": "SanitizePrepCuttingBoard",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_cutting_board/sanitize_prep_cutting_board.py"
+    },
+    {
+      "id": "ScrubCuttingBoard",
+      "name": "ScrubCuttingBoard",
+      "native_id": "ScrubCuttingBoard",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_cutting_board/scrub_cutting_board.py"
+    },
+    {
+      "id": "ArrangeSinkSanitization",
+      "name": "ArrangeSinkSanitization",
+      "native_id": "ArrangeSinkSanitization",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_surface/arrange_sink_sanitization.py"
+    },
+    {
+      "id": "CleanMicrowave",
+      "name": "CleanMicrowave",
+      "native_id": "CleanMicrowave",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_surface/clean_microwave.py"
+    },
+    {
+      "id": "CountertopCleanup",
+      "name": "CountertopCleanup",
+      "native_id": "CountertopCleanup",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_surface/countertop_cleanup.py"
+    },
+    {
+      "id": "PrepForSanitizing",
+      "name": "PrepForSanitizing",
+      "native_id": "PrepForSanitizing",
+      "suite": "composite",
+      "max_episode_steps": 3750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_surface/prep_for_sanitizing.py"
+    },
+    {
+      "id": "SanitizeSink",
+      "name": "SanitizeSink",
+      "native_id": "SanitizeSink",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_surface/sanitize_sink.py"
+    },
+    {
+      "id": "WipeTable",
+      "name": "WipeTable",
+      "native_id": "WipeTable",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/sanitizing_surface/wipe_table.py"
+    },
+    {
+      "id": "AdjustHeat",
+      "name": "AdjustHeat",
+      "native_id": "AdjustHeat",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/adjust_heat.py"
+    },
+    {
+      "id": "ButterOnPan",
+      "name": "ButterOnPan",
+      "native_id": "ButterOnPan",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/butter_on_pan.py"
+    },
+    {
+      "id": "PlaceVegetablesEvenly",
+      "name": "PlaceVegetablesEvenly",
+      "native_id": "PlaceVegetablesEvenly",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/place_vegetables_evenly.py"
+    },
+    {
+      "id": "PreheatPot",
+      "name": "PreheatPot",
+      "native_id": "PreheatPot",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/preheat_pot.py"
+    },
+    {
+      "id": "ShakePan",
+      "name": "ShakePan",
+      "native_id": "ShakePan",
+      "suite": "composite",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/shake_pan.py"
+    },
+    {
+      "id": "StirVegetables",
+      "name": "StirVegetables",
+      "native_id": "StirVegetables",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/stir_vegetables.py"
+    },
+    {
+      "id": "TiltPan",
+      "name": "TiltPan",
+      "native_id": "TiltPan",
+      "suite": "composite",
+      "max_episode_steps": 600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/sauteing_vegetables/tilt_pan.py"
+    },
+    {
+      "id": "LemonSeasoningFish",
+      "name": "LemonSeasoningFish",
+      "native_id": "LemonSeasoningFish",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/seasoning_food/lemon_seasoning_fish.py"
+    },
+    {
+      "id": "SeasoningSteak",
+      "name": "SeasoningSteak",
+      "native_id": "SeasoningSteak",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/seasoning_food/seasoning_steak.py"
+    },
+    {
+      "id": "SetUpSpiceStation",
+      "name": "SetUpSpiceStation",
+      "native_id": "SetUpSpiceStation",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/seasoning_food/setup_spice_station.py"
+    },
+    {
+      "id": "DeliverStraw",
+      "name": "DeliverStraw",
+      "native_id": "DeliverStraw",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_beverages/deliver_straw.py"
+    },
+    {
+      "id": "MatchCupAndDrink",
+      "name": "MatchCupAndDrink",
+      "native_id": "MatchCupAndDrink",
+      "suite": "composite",
+      "max_episode_steps": 3750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_beverages/match_cup_and_drink.py"
+    },
+    {
+      "id": "PrepareCocktailStation",
+      "name": "PrepareCocktailStation",
+      "native_id": "PrepareCocktailStation",
+      "suite": "composite",
+      "max_episode_steps": 5250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_beverages/prepare_cocktail_station.py"
+    },
+    {
+      "id": "PrepareDrinkStation",
+      "name": "PrepareDrinkStation",
+      "native_id": "PrepareDrinkStation",
+      "suite": "composite",
+      "max_episode_steps": 5850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_beverages/prepare_drink_station.py"
+    },
+    {
+      "id": "ServeMealJuice",
+      "name": "ServeMealJuice",
+      "native_id": "ServeMealJuice",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/serving_beverages/serve_meal_juice.py"
+    },
+    {
+      "id": "SetupSodaBowl",
+      "name": "SetupSodaBowl",
+      "native_id": "SetupSodaBowl",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_beverages/setup_soda_bowl.py"
+    },
+    {
+      "id": "DessertUpgrade",
+      "name": "DessertUpgrade",
+      "native_id": "DessertUpgrade",
+      "suite": "composite",
+      "max_episode_steps": 1200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_food/dessert_upgrade.py"
+    },
+    {
+      "id": "PanTransfer",
+      "name": "PanTransfer",
+      "native_id": "PanTransfer",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_food/pan_transfer.py"
+    },
+    {
+      "id": "PlaceFoodInBowls",
+      "name": "PlaceFoodInBowls",
+      "native_id": "PlaceFoodInBowls",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_food/place_food_in_bowls.py"
+    },
+    {
+      "id": "PrepareSoupServing",
+      "name": "PrepareSoupServing",
+      "native_id": "PrepareSoupServing",
+      "suite": "composite",
+      "max_episode_steps": 3450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_food/prepare_soup_serving.py"
+    },
+    {
+      "id": "ServeSteak",
+      "name": "ServeSteak",
+      "native_id": "ServeSteak",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_food/serve_steak.py"
+    },
+    {
+      "id": "AlcoholServingPrep",
+      "name": "AlcoholServingPrep",
+      "native_id": "AlcoholServingPrep",
+      "suite": "composite",
+      "max_episode_steps": 4650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/serving_food/alcohol_serving_prep.py"
+    },
+    {
+      "id": "AlignSilverware",
+      "name": "AlignSilverware",
+      "native_id": "AlignSilverware",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/align_silverware.py"
+    },
+    {
+      "id": "ArrangeBreadBasket",
+      "name": "ArrangeBreadBasket",
+      "native_id": "ArrangeBreadBasket",
+      "suite": "composite",
+      "max_episode_steps": 4350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/arrange_bread_basket.py"
+    },
+    {
+      "id": "ArrangeBreadBowl",
+      "name": "ArrangeBreadBowl",
+      "native_id": "ArrangeBreadBowl",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/arrange_bread_bowl.py"
+    },
+    {
+      "id": "ArrangeDrinkware",
+      "name": "ArrangeDrinkware",
+      "native_id": "ArrangeDrinkware",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/arrange_drinkware.py"
+    },
+    {
+      "id": "BeverageOrganization",
+      "name": "BeverageOrganization",
+      "native_id": "BeverageOrganization",
+      "suite": "composite",
+      "max_episode_steps": 4500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/beverage_organization.py"
+    },
+    {
+      "id": "DateNight",
+      "name": "DateNight",
+      "native_id": "DateNight",
+      "suite": "composite",
+      "max_episode_steps": 4800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/date_night.py"
+    },
+    {
+      "id": "SetupBowls",
+      "name": "SetupBowls",
+      "native_id": "SetupBowls",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/setup_bowls.py"
+    },
+    {
+      "id": "SetupButterPlate",
+      "name": "SetupButterPlate",
+      "native_id": "SetupButterPlate",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/setup_butter_plate.py"
+    },
+    {
+      "id": "SetupFruitBowl",
+      "name": "SetupFruitBowl",
+      "native_id": "SetupFruitBowl",
+      "suite": "composite",
+      "max_episode_steps": 3750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/setup_fruit_bowl.py"
+    },
+    {
+      "id": "SetupWineGlasses",
+      "name": "SetupWineGlasses",
+      "native_id": "SetupWineGlasses",
+      "suite": "composite",
+      "max_episode_steps": 3150,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/setup_wine_glasses.py"
+    },
+    {
+      "id": "SeasoningSpiceSetup",
+      "name": "SeasoningSpiceSetup",
+      "native_id": "SeasoningSpiceSetup",
+      "suite": "composite",
+      "max_episode_steps": 4200,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/seasoning_spice_setup.py"
+    },
+    {
+      "id": "SetBowlsForSoup",
+      "name": "SetBowlsForSoup",
+      "native_id": "SetBowlsForSoup",
+      "suite": "composite",
+      "max_episode_steps": 5400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/set_bowls_for_soup.py"
+    },
+    {
+      "id": "SizeSorting",
+      "name": "SizeSorting",
+      "native_id": "SizeSorting",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/setting_the_table/size_sorting.py"
+    },
+    {
+      "id": "RetrieveMeat",
+      "name": "RetrieveMeat",
+      "native_id": "RetrieveMeat",
+      "suite": "composite",
+      "max_episode_steps": 1050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/slicing_meat/retrieve_meat.py"
+    },
+    {
+      "id": "CleanBoard",
+      "name": "CleanBoard",
+      "native_id": "CleanBoard",
+      "suite": "composite",
+      "max_episode_steps": 4800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/slicing_meat/clean_board.py"
+    },
+    {
+      "id": "SetUpCuttingStation",
+      "name": "SetUpCuttingStation",
+      "native_id": "SetUpCuttingStation",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/slicing_meat/set_up_cutting_station.py"
+    },
+    {
+      "id": "AddToSoupPot",
+      "name": "AddToSoupPot",
+      "native_id": "AddToSoupPot",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/slow_cooking/add_to_soup_pot.py"
+    },
+    {
+      "id": "BeginSlowCooking",
+      "name": "BeginSlowCooking",
+      "native_id": "BeginSlowCooking",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/slow_cooking/begin_slow_cooking.py"
+    },
+    {
+      "id": "StopSlowCooking",
+      "name": "StopSlowCooking",
+      "native_id": "StopSlowCooking",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/slow_cooking/stop_slow_cooking.py"
+    },
+    {
+      "id": "TurnOffSimmeredSauceHeat",
+      "name": "TurnOffSimmeredSauceHeat",
+      "native_id": "TurnOffSimmeredSauceHeat",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/simmering_sauces/turn_off_simmered_sauce_heat.py"
+    },
+    {
+      "id": "BreadAndCheese",
+      "name": "BreadAndCheese",
+      "native_id": "BreadAndCheese",
+      "suite": "composite",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/snack_preparation/bread_and_cheese.py"
+    },
+    {
+      "id": "CerealAndBowl",
+      "name": "CerealAndBowl",
+      "native_id": "CerealAndBowl",
+      "suite": "composite",
+      "max_episode_steps": 4350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/snack_preparation/cereal_and_bowl.py"
+    },
+    {
+      "id": "MakeFruitBowl",
+      "name": "MakeFruitBowl",
+      "native_id": "MakeFruitBowl",
+      "suite": "composite",
+      "max_episode_steps": 3450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/snack_preparation/make_fruit_bowl.py"
+    },
+    {
+      "id": "VeggieDipPrep",
+      "name": "VeggieDipPrep",
+      "native_id": "VeggieDipPrep",
+      "suite": "composite",
+      "max_episode_steps": 3150,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/snack_preparation/veggie_dip_prep.py"
+    },
+    {
+      "id": "YogurtDelightPrep",
+      "name": "YogurtDelightPrep",
+      "native_id": "YogurtDelightPrep",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/snack_preparation/yogurt_delight_prep.py"
+    },
+    {
+      "id": "MultistepSteaming",
+      "name": "MultistepSteaming",
+      "native_id": "MultistepSteaming",
+      "suite": "composite",
+      "max_episode_steps": 3450,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/steaming_food/multistep_steaming.py"
+    },
+    {
+      "id": "SteamFish",
+      "name": "SteamFish",
+      "native_id": "SteamFish",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/steaming_food/steam_fish.py"
+    },
+    {
+      "id": "SteamInMicrowave",
+      "name": "SteamInMicrowave",
+      "native_id": "SteamInMicrowave",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/steaming_food/steam_in_microwave.py"
+    },
+    {
+      "id": "PrepareVeggiesForSteaming",
+      "name": "PrepareVeggiesForSteaming",
+      "native_id": "PrepareVeggiesForSteaming",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/steaming_vegetables/prepare_veggies_for_steaming.py"
+    },
+    {
+      "id": "RemoveSteamedVegetables",
+      "name": "RemoveSteamedVegetables",
+      "native_id": "RemoveSteamedVegetables",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/steaming_vegetables/remove_steamed_vegetables.py"
+    },
+    {
+      "id": "SteamVeggiesWithWater",
+      "name": "SteamVeggiesWithWater",
+      "native_id": "SteamVeggiesWithWater",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/steaming_vegetables/steam_veggies_with_water.py"
+    },
+    {
+      "id": "FreezeCookedFood",
+      "name": "FreezeCookedFood",
+      "native_id": "FreezeCookedFood",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/storing_leftovers/freeze_cooked_food.py"
+    },
+    {
+      "id": "PrepareStoringLeftovers",
+      "name": "PrepareStoringLeftovers",
+      "native_id": "PrepareStoringLeftovers",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/storing_leftovers/prepare_storing_leftovers.py"
+    },
+    {
+      "id": "StoreDumplings",
+      "name": "StoreDumplings",
+      "native_id": "StoreDumplings",
+      "suite": "composite",
+      "max_episode_steps": 3750,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/storing_leftovers/store_dumplings.py"
+    },
+    {
+      "id": "StoreLeftoversByType",
+      "name": "StoreLeftoversByType",
+      "native_id": "StoreLeftoversByType",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/storing_leftovers/store_leftovers_by_type.py"
+    },
+    {
+      "id": "StoreLeftoversInBowl",
+      "name": "StoreLeftoversInBowl",
+      "native_id": "StoreLeftoversInBowl",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/storing_leftovers/store_leftovers_in_bowl.py"
+    },
+    {
+      "id": "DrawerUtensilSort",
+      "name": "DrawerUtensilSort",
+      "native_id": "DrawerUtensilSort",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/tidying_cabinets_and_drawers/drawer_utensil_sort.py"
+    },
+    {
+      "id": "OrganizeCleaningSupplies",
+      "name": "OrganizeCleaningSupplies",
+      "native_id": "OrganizeCleaningSupplies",
+      "suite": "composite",
+      "max_episode_steps": 4050,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/tidying_cabinets_and_drawers/organize_cleaning_supplies.py"
+    },
+    {
+      "id": "PlaceBreakfastItemsAway",
+      "name": "PlaceBreakfastItemsAway",
+      "native_id": "PlaceBreakfastItemsAway",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/tidying_cabinets_and_drawers/place_breakfast_items_away.py"
+    },
+    {
+      "id": "UtensilShuffle",
+      "name": "UtensilShuffle",
+      "native_id": "UtensilShuffle",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/tidying_cabinets_and_drawers/utensil_shuffle.py"
+    },
+    {
+      "id": "SnackSorting",
+      "name": "SnackSorting",
+      "native_id": "SnackSorting",
+      "suite": "composite",
+      "max_episode_steps": 1950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/tidying_cabinets_and_drawers/snack_sorting.py"
+    },
+    {
+      "id": "GetToastedBread",
+      "name": "GetToastedBread",
+      "native_id": "GetToastedBread",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/get_toasted_bread.py"
+    },
+    {
+      "id": "PJSandwichPrep",
+      "name": "PJSandwichPrep",
+      "native_id": "PJSandwichPrep",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/pj_sandwich_prep.py"
+    },
+    {
+      "id": "ServeWarmCroissant",
+      "name": "ServeWarmCroissant",
+      "native_id": "ServeWarmCroissant",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/serve_warm_croissant.py"
+    },
+    {
+      "id": "ToastBagel",
+      "name": "ToastBagel",
+      "native_id": "ToastBagel",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/toast_bagel.py"
+    },
+    {
+      "id": "ToastBaguette",
+      "name": "ToastBaguette",
+      "native_id": "ToastBaguette",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/toast_baguette.py"
+    },
+    {
+      "id": "ToastOnCorrectRack",
+      "name": "ToastOnCorrectRack",
+      "native_id": "ToastOnCorrectRack",
+      "suite": "composite",
+      "max_episode_steps": 3900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/toast_on_correct_rack.py"
+    },
+    {
+      "id": "ToastOneSlotPair",
+      "name": "ToastOneSlotPair",
+      "native_id": "ToastOneSlotPair",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/toasting_bread/toast_one_slot_pair.py"
+    },
+    {
+      "id": "ClearSink",
+      "name": "ClearSink",
+      "native_id": "ClearSink",
+      "suite": "composite",
+      "max_episode_steps": 4950,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/clear_sink.py"
+    },
+    {
+      "id": "CollectWashingSupplies",
+      "name": "CollectWashingSupplies",
+      "native_id": "CollectWashingSupplies",
+      "suite": "composite",
+      "max_episode_steps": 2700,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/collect_washing_supplies.py"
+    },
+    {
+      "id": "DivideBasins",
+      "name": "DivideBasins",
+      "native_id": "DivideBasins",
+      "suite": "composite",
+      "max_episode_steps": 2100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/divide_basins.py"
+    },
+    {
+      "id": "DryDishes",
+      "name": "DryDishes",
+      "native_id": "DryDishes",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/dry_dishes.py"
+    },
+    {
+      "id": "DryDrinkware",
+      "name": "DryDrinkware",
+      "native_id": "DryDrinkware",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/dry_drinkware.py"
+    },
+    {
+      "id": "DumpLeftovers",
+      "name": "DumpLeftovers",
+      "native_id": "DumpLeftovers",
+      "suite": "composite",
+      "max_episode_steps": 900,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/dump_leftovers.py"
+    },
+    {
+      "id": "PlaceDishesBySink",
+      "name": "PlaceDishesBySink",
+      "native_id": "PlaceDishesBySink",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/place_dishes_by_sink.py"
+    },
+    {
+      "id": "PlaceOnDishRack",
+      "name": "PlaceOnDishRack",
+      "native_id": "PlaceOnDishRack",
+      "suite": "composite",
+      "max_episode_steps": 1500,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/place_on_dish_rack.py"
+    },
+    {
+      "id": "PreRinseStation",
+      "name": "PreRinseStation",
+      "native_id": "PreRinseStation",
+      "suite": "composite",
+      "max_episode_steps": 2250,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/pre_rinse_station.py"
+    },
+    {
+      "id": "PreSoakPan",
+      "name": "PreSoakPan",
+      "native_id": "PreSoakPan",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain",
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/pre_soak_pan.py"
+    },
+    {
+      "id": "ReturnWashingSupplies",
+      "name": "ReturnWashingSupplies",
+      "native_id": "ReturnWashingSupplies",
+      "suite": "composite",
+      "max_episode_steps": 5100,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/return_washing_supplies.py"
+    },
+    {
+      "id": "RinseBowls",
+      "name": "RinseBowls",
+      "native_id": "RinseBowls",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/rinse_bowls.py"
+    },
+    {
+      "id": "RinseFragileItem",
+      "name": "RinseFragileItem",
+      "native_id": "RinseFragileItem",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/rinse_fragile_item.py"
+    },
+    {
+      "id": "ScrubBowl",
+      "name": "ScrubBowl",
+      "native_id": "ScrubBowl",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/scrub_bowl.py"
+    },
+    {
+      "id": "SoakSponge",
+      "name": "SoakSponge",
+      "native_id": "SoakSponge",
+      "suite": "composite",
+      "max_episode_steps": 2550,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/soak_sponge.py"
+    },
+    {
+      "id": "SortingCleanup",
+      "name": "SortingCleanup",
+      "native_id": "SortingCleanup",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/sorting_cleanup.py"
+    },
+    {
+      "id": "StackBowlsInSink",
+      "name": "StackBowlsInSink",
+      "native_id": "StackBowlsInSink",
+      "suite": "composite",
+      "max_episode_steps": 1350,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/stack_bowls.py"
+    },
+    {
+      "id": "TransportCookware",
+      "name": "TransportCookware",
+      "native_id": "TransportCookware",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_dishes/transport_cookware.py"
+    },
+    {
+      "id": "AfterwashSorting",
+      "name": "AfterwashSorting",
+      "native_id": "AfterwashSorting",
+      "suite": "composite",
+      "max_episode_steps": 3000,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/afterwash_sorting.py"
+    },
+    {
+      "id": "AirDryFruit",
+      "name": "AirDryFruit",
+      "native_id": "AirDryFruit",
+      "suite": "composite",
+      "max_episode_steps": 2850,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/airdry_fruit.py"
+    },
+    {
+      "id": "ClearClutter",
+      "name": "ClearClutter",
+      "native_id": "ClearClutter",
+      "suite": "composite",
+      "max_episode_steps": 3300,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/clear_clutter.py"
+    },
+    {
+      "id": "DrainVeggies",
+      "name": "DrainVeggies",
+      "native_id": "DrainVeggies",
+      "suite": "composite",
+      "max_episode_steps": 2400,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/drain_veggies.py"
+    },
+    {
+      "id": "ClearSinkSpace",
+      "name": "ClearSinkSpace",
+      "native_id": "ClearSinkSpace",
+      "suite": "composite",
+      "max_episode_steps": 1800,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/clear_sink_space.py"
+    },
+    {
+      "id": "GatherProduceWashing",
+      "name": "GatherProduceWashing",
+      "native_id": "GatherProduceWashing",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/gather_produce_washing.py"
+    },
+    {
+      "id": "PrepareVegetableRoasting",
+      "name": "PrepareVegetableRoasting",
+      "native_id": "PrepareVegetableRoasting",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/prepare_vegetable_roasting.py"
+    },
+    {
+      "id": "PrewashFoodAssembly",
+      "name": "PrewashFoodAssembly",
+      "native_id": "PrewashFoodAssembly",
+      "suite": "composite",
+      "max_episode_steps": 1650,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/prewash_food_assembly.py"
+    },
+    {
+      "id": "PrewashFoodSorting",
+      "name": "PrewashFoodSorting",
+      "native_id": "PrewashFoodSorting",
+      "suite": "composite",
+      "max_episode_steps": 3600,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "pretrain"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/prewash_food_sorting.py"
+    },
+    {
+      "id": "WashFruitColander",
+      "name": "WashFruitColander",
+      "native_id": "WashFruitColander",
+      "suite": "composite",
+      "max_episode_steps": 3150,
+      "horizon_source": "official_dataset_registry",
+      "protocol_available": true,
+      "dataset_splits": [
+        "target"
+      ],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/wash_fruit_colander.py"
+    },
+    {
+      "id": "WashInSaucepan",
+      "name": "WashInSaucepan",
+      "native_id": "WashInSaucepan",
+      "suite": "composite",
+      "max_episode_steps": 1000,
+      "horizon_source": "Kitchen.__init__ default; smoke only",
+      "protocol_available": false,
+      "dataset_splits": [],
+      "source_file": "robocasa/environments/kitchen/composite/washing_fruits_and_vegetables/wash_in_saucepan.py"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "fixture": "released RoboTwin randomized handover distractor 099_fan/base3",
+  "asset_sha256": "9ef17f1501e305fd6095a174ee74dbc8a1a9efdab3c47c23da680c85d13beca7",
+  "native_physx_hulls": 102,
+  "unmodified_compiled_hulls": 100,
+  "current_compiled_shapes": 254,
+  "covers": [
+    {
+      "geometry": "fan_6",
+      "measured_source_and_interior_points": 2067,
+      "covered_points": 2067,
+      "native_convex_sha256": "99a389c00fa59abc1dd6f9c82e4f2d6782ec3339e97cf6acf438130b4a71b0b6",
+      "native_vertices": 19,
+      "native_triangles": 34,
+      "boxes": 132,
+      "max_outward_error_m": 0.0004985731303246892
+    },
+    {
+      "geometry": "fan_8",
+      "measured_source_and_interior_points": 2065,
+      "covered_points": 2065,
+      "native_convex_sha256": "39b8fc3c8cdf074a03356fe52d9bcffd7d928af3dd1e1f392743bc364c153143",
+      "native_vertices": 17,
+      "native_triangles": 30,
+      "boxes": 22,
+      "max_outward_error_m": 0.000492720579119186
+    }
+  ],
+  "native_contact_readback": {
+    "schema": "mxf.robotwin.contact-materials.v2",
+    "sha256": "5c7d739a1f558273cd422454ece6e23cef5ea538ae165d7c3603d7794a7f3b1e",
+    "shapes": 254,
+    "compiled_colliders": 254,
+    "material_classes": [
+      {
+        "friction": 0.30000001192092896,
+        "restitution": 0.10000000149011612,
+        "colliders": 254
+      }
+    ],
+    "normal_erp": 0.2,
+    "pair_detection_distances_m": [
+      0.019999999552965164
+    ],
+    "fingers": {},
+    "authored_mixed_pairs": 0
+  },
+  "all_original_hulls_have_compiled_geometry": true
+}

@@ -1,0 +1,118 @@
+{
+  "libero": {
+    "indexes": [
+      "https://download.pytorch.org/whl/cpu"
+    ],
+    "local": {
+      "libero": "upstream/libero"
+    },
+    "local_versions": {
+      "libero": "0.1.0"
+    },
+    "python": "3.10.12",
+    "requirements": "locks/environments/libero.txt",
+    "vcs_versions": {}
+  },
+  "motrix": {
+    "local": {},
+    "local_versions": {},
+    "python": "3.12.14",
+    "requirements": "locks/environments/motrix.txt",
+    "vcs_versions": {}
+  },
+  "policy-libero": {
+    "local": {
+      "openpi": "upstream/openpi",
+      "openpi-client": "upstream/openpi/packages/openpi-client"
+    },
+    "local_versions": {
+      "openpi": "0.1.0",
+      "openpi-client": "0.1.0"
+    },
+    "python": "3.11.16",
+    "requirements": "locks/environments/policy-libero.txt",
+    "vcs_versions": {
+      "lerobot": "0.1.0"
+    }
+  },
+  "policy-robocasa": {
+    "local": {
+      "openpi": "upstream/openpi-robocasa",
+      "openpi-client": "upstream/openpi-robocasa/packages/openpi-client"
+    },
+    "local_versions": {
+      "openpi": "0.1.0",
+      "openpi-client": "0.1.0"
+    },
+    "python": "3.11.16",
+    "requirements": "locks/environments/policy-robocasa.txt",
+    "vcs_versions": {
+      "lerobot": "0.1.0"
+    }
+  },
+  "policy-robodojo": {
+    "local": {
+      "openpi": "upstream/robodojo/XPolicyLab/policy/Pi_05/openpi",
+      "openpi-client": "upstream/robodojo/XPolicyLab/policy/Pi_05/openpi/packages/openpi-client"
+    },
+    "local_versions": {
+      "openpi": "0.1.0",
+      "openpi-client": "0.1.0"
+    },
+    "python": "3.11.16",
+    "requirements": "locks/environments/policy-robodojo.txt",
+    "vcs_versions": {}
+  },
+  "robocasa": {
+    "indexes": [
+      "https://download.pytorch.org/whl/cpu"
+    ],
+    "local": {
+      "robocasa": "upstream/robocasa",
+      "robosuite": "upstream/robosuite"
+    },
+    "local_versions": {
+      "robocasa": "1.0.1",
+      "robosuite": "1.5.2"
+    },
+    "python": "3.11.16",
+    "requirements": "locks/environments/robocasa.txt",
+    "vcs_versions": {}
+  },
+  "robodojo": {
+    "indexes": [
+      "https://download.pytorch.org/whl/cu128",
+      "https://pypi.nvidia.com"
+    ],
+    "local": {
+      "isaaclab": "upstream/robodojo/third_party/IsaacLab/source/isaaclab",
+      "isaaclab_assets": "upstream/robodojo/third_party/IsaacLab/source/isaaclab_assets",
+      "isaaclab_mimic": "upstream/robodojo/third_party/IsaacLab/source/isaaclab_mimic",
+      "isaaclab_rl": "upstream/robodojo/third_party/IsaacLab/source/isaaclab_rl",
+      "isaaclab_tasks": "upstream/robodojo/third_party/IsaacLab/source/isaaclab_tasks",
+      "nvidia-curobo": "upstream/robodojo/third_party/curobo"
+    },
+    "local_versions": {
+      "isaaclab": "0.54.3",
+      "isaaclab_assets": "0.2.4",
+      "isaaclab_mimic": "1.0.16",
+      "isaaclab_rl": "0.5.0",
+      "isaaclab_tasks": "0.11.14",
+      "nvidia-curobo": "0.0.post1.dev1"
+    },
+    "python": "3.11.16",
+    "requirements": "locks/environments/robodojo.txt",
+    "vcs_versions": {}
+  },
+  "robotwin": {
+    "local": {
+      "nvidia_curobo": "upstream/curobo"
+    },
+    "local_versions": {
+      "nvidia_curobo": "0.7.8"
+    },
+    "python": "3.11.16",
+    "requirements": "locks/environments/robotwin.txt",
+    "vcs_versions": {}
+  }
+}

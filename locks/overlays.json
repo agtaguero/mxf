@@ -1,0 +1,35 @@
+{
+  "motrix-gpu": {
+    "env": "motrix",
+    "packages": {
+      "motrixsim-core": "1.0.0",
+      "motrixsim-gpu": "1.0.0",
+      "warp-lang": "1.17.0"
+    }
+  },
+  "motrix-robotwin": {
+    "env": "robotwin",
+    "packages": {
+      "motrixsim": "0.10.1",
+      "motrixsim-core": "0.10.1"
+    }
+  },
+  "motrix-usd": {
+    "env": "motrix",
+    "packages": {
+      "absl-py": "2.1.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "idna": "3.20",
+      "motrixsim": "1.0.0",
+      "motrixsim-core": "1.0.0",
+      "numpy": "2.5.5",
+      "pillow": "11.3.0",
+      "requests": "2.32.5",
+      "types-usd": "24.5.2",
+      "urllib3": "2.8.0",
+      "usd-core": "25.11",
+      "usd2msd": "1.0.0"
+    }
+  }
+}

@@ -1,0 +1,3279 @@
+{
+  "layout_value_comparison": {
+    "checked": 8070,
+    "only_object_physics_changed": 8070
+  },
+  "runtime_queues_verified": 162,
+  "runtime_layouts_verified": 8070,
+  "previous_source": "f57e1633ffed59761bc8e568cfe7530c4b33381c",
+  "source": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+  "previous_xpolicylab": "5d0be1499634d3176258c8f2e31f5fe816497b0a",
+  "xpolicylab": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e",
+  "upstream_commits": 17,
+  "previous_assets": "63fcc045f2e974902eb7800d29de48004cf86016",
+  "assets": "7289160159f99f9a65d3dc56921b053e14676326",
+  "asset_inventory_sha256": "09d0cfbc77b5883a2273a80332b960d59ec879fc1beca54c5da12a317cf7c152",
+  "asset_files": 15018,
+  "asset_bytes": 41312024836,
+  "asset_files_new_or_changed": 8817,
+  "asset_paths_removed": 348,
+  "configurations": 54,
+  "task_modules_changed": 54,
+  "yaml_changed": 0,
+  "methods_changed": {
+    "__init__": 3,
+    "_alarm_checks": 1,
+    "_all_board_cells_distinct": 1,
+    "_all_player_cells_distinct": 1,
+    "_at_least_distinct_player_cells": 1,
+    "_base_structure_checks": 1,
+    "_build_tower_support_layout_check": 1,
+    "_cover_stages": 1,
+    "_distinct_bread_slots_check": 2,
+    "_egg_checks": 1,
+    "_garage_checks": 1,
+    "_headset_checks": 2,
+    "_keyboard_checks": 1,
+    "_laptop_checks": 2,
+    "_maximum_distinct_cell_matches": 1,
+    "_middle_structure_checks": 1,
+    "_mouse_checks": 1,
+    "_piece_cell_candidates": 1,
+    "_pour_checks": 1,
+    "_stacked_xy_thresholds": 1,
+    "_strike_checks": 1,
+    "check_chessboard_state": 1,
+    "gen_detailed_instruction": 54,
+    "gen_instruction": 2,
+    "get_score": 8,
+    "run_reward": 21
+  },
+  "layout_candidate_count": 8070,
+  "changed_layout_count": 8070,
+  "checkpoints": [
+    {
+      "training_seed": 0,
+      "files": 18,
+      "bytes": 12440992402,
+      "inventory_sha256": "876986d4ed938f123dcac4b5d9c4d8155fc44422c9e5d329fa3923ddf7ee1783",
+      "same_official_file_identities": true
+    },
+    {
+      "training_seed": 1,
+      "files": 18,
+      "bytes": 12440763985,
+      "inventory_sha256": "55c2e17a2fceaf87467977c234e459e52b1f94aacdc15d76435f7d9e8e091c0b",
+      "same_official_file_identities": true
+    },
+    {
+      "training_seed": 2,
+      "files": 25,
+      "bytes": 12441351621,
+      "inventory_sha256": "a606bbd12bf4e14830cc4fe8c92c88c16b16f6719fcf99029dfff267f7a8eb41",
+      "same_official_file_identities": true
+    }
+  ],
+  "historical_policy_source_files": 110,
+  "changed_policy_source_files": [
+    "XPolicyLab/client_server/ws/model_server.py",
+    "XPolicyLab/client_server/ws/protocol/client.py",
+    "XPolicyLab/model_template.py",
+    "XPolicyLab/policy/Pi_05/deploy.py",
+    "XPolicyLab/utils/checkpoint_resolver.py",
+    "XPolicyLab/utils/debug_env_client.py",
+    "XPolicyLab/utils/load_file.py",
+    "XPolicyLab/utils/process_data.py"
+  ],
+  "rows": [
+    {
+      "configuration": "align_blocks",
+      "task_module_sha256": "c1659189c9f486e5b78990ac0f4dba1e7d536d017f39bf25f3de6601192fa14f",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "__init__",
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/align_blocks_0.json",
+            "sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+            "size_bytes": 9228
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/align_blocks_0.json",
+            "sha256": "bfedcd86c6629031f1063d57a78c3416180a21b80b71f94f6801da3f0462b6a0",
+            "size_bytes": 9227
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/align_blocks_0.json",
+            "sha256": "12e71d6adcda571939cdcf50031b1073a651e494b1a82ba7800e7ab0def1933a",
+            "size_bytes": 9225
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "arrange_largest_number",
+      "task_module_sha256": "5cf6a76ae11d0fc2ed92c73de759298af838298d16ab0638a913c8ee46dadfb9",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/arrange_largest_number_0.json",
+            "sha256": "af518ba3859ab6a9c62eb80a1743d4ff8693fc7ae61fec418e1104cbbc698f0f",
+            "size_bytes": 16814
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/arrange_largest_number_0.json",
+            "sha256": "376595ae42828735b62c9b10e634e04cced21eeb99fce509d3abd7783b59b471",
+            "size_bytes": 20266
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/arrange_largest_number_0.json",
+            "sha256": "6d744b2633534b62d8a74fe6ad216a957c53b05db79285f2a4881c65788dd32f",
+            "size_bytes": 16811
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "arrange_largest_number_random",
+      "task_module_sha256": "98ec71482ab82718c809dd65806b73b4ece0d3208f98209b51beb87c53405048",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/arrange_largest_number_random_0.json",
+            "sha256": "5c0ae77a7ba9cf292e52ba2f4355bd5f28328b6d222d55e7a2af1522aec7b976",
+            "size_bytes": 34532
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/arrange_largest_number_random_0.json",
+            "sha256": "328950160df2c891114dcd12076de4ae4a4c6e82efdab0bb0faa7ac8fc185ac2",
+            "size_bytes": 34414
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/arrange_largest_number_random_0.json",
+            "sha256": "b65851780ea1a7044c72f18db56769ac9c423d2aa061d24de8f2ccff9b61b944",
+            "size_bytes": 36999
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "build_tower",
+      "task_module_sha256": "18308491f24108037a28be23ed64176975103eeac4cc85d91fa6926ad1a127b9",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_base_structure_checks",
+        "_build_tower_support_layout_check",
+        "_middle_structure_checks",
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/build_tower_0.json",
+            "sha256": "aa4e69e505448b0dfeeff497395936d2cae0a15e6a6ba4462e6722032ad52fa8",
+            "size_bytes": 15986
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/build_tower_0.json",
+            "sha256": "234dcb04ac5519b7e0ba9448a836efcb3652ce6d7bd90ee8c0e00aa1b416fb06",
+            "size_bytes": 16003
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/build_tower_0.json",
+            "sha256": "e494adf399b78f3d9bc73659468ea1569af309da8156f9b1889a58dc9ab665cc",
+            "size_bytes": 15987
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "classify_objects",
+      "task_module_sha256": "9463ff54bfa58c84f1d220af6b874bd50c2e30736c045dd7a504066d434a5b51",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/classify_objects_0.json",
+            "sha256": "e2808ede4b6d888d55fd003d61607c176b690f6f63d094e8ce13d5683e0b93f9",
+            "size_bytes": 17171
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/classify_objects_0.json",
+            "sha256": "ce73e6262029a276bbcad6e727aef0cc7a940005402a5868b6c3d93760ce6de1",
+            "size_bytes": 15652
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/classify_objects_0.json",
+            "sha256": "f61e7b5198fcf5d4bd1b991e57ffa8961eeb3e408be2e2694ddfc21209a38e32",
+            "size_bytes": 15776
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "classify_objects_by_language",
+      "task_module_sha256": "cf0ba4c33ab145927f6c786c6bcd2991fe1660b9d440f6bf8bd6471bf9d8daf3",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/classify_objects_by_language_0.json",
+            "sha256": "9432a6ddc78d77f9c2bfe55f5e50326f6e94890206ec7f6cfaca8b0cc509d5ab",
+            "size_bytes": 15759
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/classify_objects_by_language_0.json",
+            "sha256": "c6421bea8cd3c67e0c89d609e5fd21cab65e7f6542d11c45974c0bff42e4b20f",
+            "size_bytes": 17212
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/classify_objects_by_language_0.json",
+            "sha256": "97c936c4adbc72d0bed177d6bd70e695e9f00e32297579261749ae7fe2650a5e",
+            "size_bytes": 17228
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "cover_blocks",
+      "task_module_sha256": "bb34f229ae9001cdf106de7ed342a6b80b574cd41965d806cd3e74a61dabbdd5",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_cover_stages",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/cover_blocks_0.json",
+            "sha256": "78a41b6230d844f86c73d94593784f2d00cde9caee3bd50b319ed837f945da3e",
+            "size_bytes": 11987
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/cover_blocks_0.json",
+            "sha256": "78a41b6230d844f86c73d94593784f2d00cde9caee3bd50b319ed837f945da3e",
+            "size_bytes": 11987
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/cover_blocks_0.json",
+            "sha256": "a46b52d7ad51f7098626095e25823c3c3e6fe61916e3acebb7124b4ada09a50e",
+            "size_bytes": 11987
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "deposit_coin",
+      "task_module_sha256": "d0404cffb85569c98a7c7abf91152b3152a3eb480996c7717e0e8152322c6fa7",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        60,
+        60,
+        60
+      ],
+      "changed_layouts_per_seed": [
+        60,
+        60,
+        60
+      ],
+      "layout_value_comparison": {
+        "checked": 180,
+        "only_object_physics_changed": 180
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 60,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/deposit_coin_0.json",
+            "sha256": "3d9d552dc8b7c7e60d2cba0234dc314406536ac3ad1a380d220bfb3d0caae2df",
+            "size_bytes": 7886
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 60,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/deposit_coin_0.json",
+            "sha256": "3ac4f485dcb6d90c446e9849b6d90efdfa2c8a48a060d40000f3e9e863845945",
+            "size_bytes": 7891
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 60,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/deposit_coin_0.json",
+            "sha256": "46ed2bb4f572d542f9b376c1a1c47368227a48386f996345838348b41103b42e",
+            "size_bytes": 7891
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "fasten_screws",
+      "task_module_sha256": "2db1024a2de3a70115c5dd5268d988254e7980b22515e88a47ea51a1642a7298",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "gen_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/fasten_screws_0.json",
+            "sha256": "9007492429e01c5ad275127106afa733a0749990c00b33cf6c084a959ac98cb8",
+            "size_bytes": 12764
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/fasten_screws_0.json",
+            "sha256": "e6ec87bc99447bdb6af1b0fa53456032b885856c989117e9ee22cf6949ef1aee",
+            "size_bytes": 12767
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/fasten_screws_0.json",
+            "sha256": "49344a34755a3e4fa6a25e8e4b5ea092eee108387649622cd46ef1bdd0770549",
+            "size_bytes": 12764
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "fill_egg_holder",
+      "task_module_sha256": "2f00f4554118fce20a38c00fb294949339777ed4710a26e93b633c1d154a4e3e",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_egg_checks",
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "changed_layouts_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "layout_value_comparison": {
+        "checked": 195,
+        "only_object_physics_changed": 195
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/fill_egg_holder_0.json",
+            "sha256": "0f9f1c053f25ba6f872bfc192db9ee5251d4ebd8bbd9f86c3387fde47e900956",
+            "size_bytes": 11938
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/fill_egg_holder_0.json",
+            "sha256": "4e3f5593c10ce958262d9d45ac4c3ffa32872b3010ad2c70d5b7af207adad256",
+            "size_bytes": 11939
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/fill_egg_holder_0.json",
+            "sha256": "3d8915f8a13aa6ce84a3f61f8792ffe01bf677590dd3e81cba016ffd3f72ddf7",
+            "size_bytes": 11934
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "fill_pen_holder",
+      "task_module_sha256": "e2b0dbd0bf417019128e353478de6436891db7016f9415499a5abe9cf9d32496",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/fill_pen_holder_0.json",
+            "sha256": "96ef568435aa0222ddf9be8e4080295fd17e5ffd0698779208114d3bfd76fbd4",
+            "size_bytes": 10447
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/fill_pen_holder_0.json",
+            "sha256": "1bf97daaaf98d8cd254759183ab3bd19f1e59b469fd1b40be9fc0f7f298fcf4a",
+            "size_bytes": 10412
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/fill_pen_holder_0.json",
+            "sha256": "0d14f41af09b4c8dd9aa9058de505c7a5fb2e9dbf05fee59860e540526ba64aa",
+            "size_bytes": 10478
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "fold_clothes",
+      "task_module_sha256": "35a1875bd1f9ef71ed63b755923e10be207542c1725313dc4b0eb4b6b04ffb57",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/fold_clothes_0.json",
+            "sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+            "size_bytes": 6551
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/fold_clothes_0.json",
+            "sha256": "65cbd03c4ca743f7cc62a557d04e35cdb75612326c6a56735c08076fbec6c66e",
+            "size_bytes": 6566
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/fold_clothes_0.json",
+            "sha256": "371f6be620b50cdd1bffc97e43f1c0ce3f34522a26a38b6003ca5918d1243ea6",
+            "size_bytes": 6553
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "fold_clothes_random",
+      "task_module_sha256": "8dc8a1147df216ee265e331a6379450b6a244c7fc79dd152584ad214d177a4e1",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/fold_clothes_random_0.json",
+            "sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+            "size_bytes": 23431
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/fold_clothes_random_0.json",
+            "sha256": "3a81b306e9923f0ef8628f6556b76f34395bda82da5640fe7098f76fc9cafd9a",
+            "size_bytes": 24360
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/fold_clothes_random_0.json",
+            "sha256": "f39913f6ee2ad4fa31a88be371751ffd98eefc956f167645c816c6badf0b15fd",
+            "size_bytes": 23221
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "general_pickup",
+      "task_module_sha256": "05af8636e8975abc235ceafe57a8f7048a69f7da32f810ca985586d560586bc5",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_0.json",
+            "sha256": "7d8ff4adb75e08ac7c7bdb0f8a0429cd7fedd6c9138a074d9f143c0fb8761ddd",
+            "size_bytes": 11472
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/general_pickup_0.json",
+            "sha256": "1636c2fff2fea99e06e6370ef928569a863d69edf0eb1a76e100cffa9e3dd2fc",
+            "size_bytes": 12254
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/general_pickup_0.json",
+            "sha256": "c28441d100348283a83b0db24096218426c0b91ffd6fb236d5a4ae75986ca07b",
+            "size_bytes": 13263
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "hang_mugs",
+      "task_module_sha256": "ff2ff3b2f3180afb0e6bb151c7bf08395df6931ed4170aec367fb8f7fb62b7de",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/hang_mugs_0.json",
+            "sha256": "9953486b414f9961dc9475a7fd2455c42235ef779ae76ff17be22c826c87dbe4",
+            "size_bytes": 9512
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/hang_mugs_0.json",
+            "sha256": "472cb959a4fc59ffcfcb2563fba9037629a2946642424f3f705e466daa8e6592",
+            "size_bytes": 9496
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/hang_mugs_0.json",
+            "sha256": "fe8fbd12cfa3f94dbe9d8d718deff38f089a8e2711b6b2ae7c1ffc59be9f3103",
+            "size_bytes": 9496
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "hang_mugs_random",
+      "task_module_sha256": "ed95404aaf6244dbb93b899a143750c7a52e17ef4af04aadecee48e46f65d312",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/hang_mugs_random_0.json",
+            "sha256": "322947448ddd706afea86e9ea5a75831aef095b87a3bbe20959f8b51d93e5613",
+            "size_bytes": 27167
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/hang_mugs_random_0.json",
+            "sha256": "46291ccb07870135a784ba90b589697bcce1b76339c349781dccc65039c3304f",
+            "size_bytes": 26998
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/hang_mugs_random_0.json",
+            "sha256": "21691742289970389a7c036bd322cd462e27872e2862bea087a4e4a2e2a681c9",
+            "size_bytes": 26331
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "imitate_sorting_sequence",
+      "task_module_sha256": "869fdcce57debf3cd9e71a671d09fe616bcc75be2c11dd562ee0c2c4128c6e54",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "changed_layouts_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "layout_value_comparison": {
+        "checked": 195,
+        "only_object_physics_changed": 195
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/imitate_sorting_sequence_0.json",
+            "sha256": "d52356fc8d6b900391f89a9ba715b7ab98ea1762f59220a3aaef7cf51e2d3d95",
+            "size_bytes": 20648
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/imitate_sorting_sequence_0.json",
+            "sha256": "2d84a62c95dc6a37559f8d2c6eff7b4439fe4f231eccf3e6eacb531d301c6642",
+            "size_bytes": 20645
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/imitate_sorting_sequence_0.json",
+            "sha256": "1cf62eceae4ef37bda7485f568fceb50c53f256b855cd13c86784751256bf187",
+            "size_bytes": 20745
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "insert_key",
+      "task_module_sha256": "3f51520e662589df2a4c52a327c6b4f80eae4f99acc06e978fe54e587ac700f0",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/insert_key_0.json",
+            "sha256": "6a17216ed121fa99c0bb5a966cc2e907ce5a25cf91ecaba9f357842c2435bb31",
+            "size_bytes": 6495
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/insert_key_0.json",
+            "sha256": "79035084b557b6f56ffde1213646b4bdd7f9d24ab8613ef914d2b7d5461f9ac7",
+            "size_bytes": 6493
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/insert_key_0.json",
+            "sha256": "e4cdca7591ac359f053e4ba4b3c377ec3f578037603ccab99e12e403e3281725",
+            "size_bytes": 6499
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "insert_tubes",
+      "task_module_sha256": "d065f0ae0fc480b02971af6dbd0809a89549657590f1147715be06d0335e200d",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/insert_tubes_0.json",
+            "sha256": "6711eb66d26b61e8b7e2942f9005a02c338e2737646f40ec04a66d7e4447b42f",
+            "size_bytes": 9397
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/insert_tubes_0.json",
+            "sha256": "4263bd66aad7adc2366eb6c0316f1ee15a3a61900c0d7f4cbd3fe8846a7dc629",
+            "size_bytes": 9395
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/insert_tubes_0.json",
+            "sha256": "ac8d9842f410b68e8fd156bdc56c245d5acf5a6201f89b3881c63b9cef8641cf",
+            "size_bytes": 9395
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "make_kong",
+      "task_module_sha256": "249b0a6685efc93ff9b511113b10e4597835acd71d6973ba37880535bb4418c2",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "changed_layouts_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "layout_value_comparison": {
+        "checked": 195,
+        "only_object_physics_changed": 195
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/make_kong_0.json",
+            "sha256": "cf3fbb99426fbd4e326466218b11c1815a4376d1e1c5371a9ddd07bf5b9e432c",
+            "size_bytes": 40801
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/make_kong_0.json",
+            "sha256": "f1bc5c619582a8b1a5b530189a557a5bfefe411a3edc967481d4308975caf232",
+            "size_bytes": 40802
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/make_kong_0.json",
+            "sha256": "a174516e848f5205e72af94a0261ebd75ed9777f598c3049ebd8750b6c195715",
+            "size_bytes": 40805
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "make_toast",
+      "task_module_sha256": "651ccd509937dad4192a0dbed8bc4941b67dd46b2744e1539d5d27aa760be779",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_distinct_bread_slots_check",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        70,
+        70,
+        70
+      ],
+      "changed_layouts_per_seed": [
+        70,
+        70,
+        70
+      ],
+      "layout_value_comparison": {
+        "checked": 210,
+        "only_object_physics_changed": 210
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 70,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/make_toast_0.json",
+            "sha256": "5978585800bb3d75abc8dc335d3a79f4a091893bce45b5d2ef11fa6adb4c6008",
+            "size_bytes": 12080
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 70,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/make_toast_0.json",
+            "sha256": "4c3501d48cfda3783eb930254f3d111cc1366b2cd9c4dd70afb0e2ffa04ac22f",
+            "size_bytes": 12087
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 70,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/make_toast_0.json",
+            "sha256": "80adede492f54c1bda55c45908e911d56b7f8c48fa09c418b0af08c0436a4d25",
+            "size_bytes": 12096
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "make_toast_random",
+      "task_module_sha256": "4a5634deb541def5eda19cea2de3412cbe3aadb67b8d36f93ef1f2ab1f36a19c",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_distinct_bread_slots_check",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        45,
+        45,
+        45
+      ],
+      "changed_layouts_per_seed": [
+        45,
+        45,
+        45
+      ],
+      "layout_value_comparison": {
+        "checked": 135,
+        "only_object_physics_changed": 135
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 45,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/make_toast_random_0.json",
+            "sha256": "01be06e64128cdc551795d0c22449e87853421fa9b1765a22c9f64da984876c2",
+            "size_bytes": 19193
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 45,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/make_toast_random_0.json",
+            "sha256": "af2d9d5612915d67a8cdce957f641d9de2d50c7c5ccbae5f0a706892dbb46032",
+            "size_bytes": 19147
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 45,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/make_toast_random_0.json",
+            "sha256": "ab70461b84a1fe1d8336aeac6977c5b14f54a18524d6849e8d3ef5df3c7d8eb6",
+            "size_bytes": 19121
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "match_and_pick_from_conveyor",
+      "task_module_sha256": "eba72d8a51160509dca61036c67087c51624d526ae52312c4e385fc2a0b0f7a3",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/match_and_pick_from_conveyor_0.json",
+            "sha256": "685e0a018812ee7f7ae6b47ede8e339d50332c33ea95e9f0e6ebed24cf3ad25c",
+            "size_bytes": 13075
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/match_and_pick_from_conveyor_0.json",
+            "sha256": "9b11b6bac122d524b8203f79df864ac3e56fcd8472b9a1208c55fba1fcc64922",
+            "size_bytes": 13029
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/match_and_pick_from_conveyor_0.json",
+            "sha256": "fea2dc9acb4ebd2aa5d9c17323561af4db48b54e366660238f16d4f5db3ddfa6",
+            "size_bytes": 13009
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "organize_table",
+      "task_module_sha256": "0b1b4ff6da0842f959362b808be8297e3a9815bb5a372356e7d4f1228a01eca5",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "__init__",
+        "_alarm_checks",
+        "_garage_checks",
+        "_keyboard_checks",
+        "_mouse_checks",
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/organize_table_0.json",
+            "sha256": "cd6d072a7445eb95c0b33df67f4b2e99ff14f051e0186c4200c9fb0b75de41e6",
+            "size_bytes": 15913
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/organize_table_0.json",
+            "sha256": "a85c43eabcc0a6cef6cae8a3501c87ddc157ffb4771e09201cae734e91045a0f",
+            "size_bytes": 15917
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/organize_table_0.json",
+            "sha256": "4860cd84e9d17a9aa19eaf864766c0847ef6e6cf4ca345fa9b59babb293d8b3b",
+            "size_bytes": 15916
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pack_objects_into_box",
+      "task_module_sha256": "cc295f07a345282817f4eabcfa748bd086fb4b11b512b198900e37ec0b6f521c",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pack_objects_into_box_0.json",
+            "sha256": "16a7d6146cd2425ae65235028e38e67b1b08cd6e7853e21988271a4b6967e588",
+            "size_bytes": 10678
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pack_objects_into_box_0.json",
+            "sha256": "bc600f844e0152209696557e0d0a5b47e1cc0edcac6c40a1dcc0b393df88abba",
+            "size_bytes": 10731
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pack_objects_into_box_0.json",
+            "sha256": "c0378cceec5d14f06ba4872622adcc332e7f6e31927defe3c6e22da5e066acc5",
+            "size_bytes": 10722
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pack_objects_into_box_random",
+      "task_module_sha256": "d9cd58c3bea4a306dbfe506b236d064033df5aa0e95e7fceae963cd6503ce436",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pack_objects_into_box_random_0.json",
+            "sha256": "eba6b6eb31078b0d96224f2b6af1fb2060763233b955b7044419eac5c3d281ca",
+            "size_bytes": 10986
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pack_objects_into_box_random_0.json",
+            "sha256": "cadc6b847d4949dad7fdebf870b7def19f00dda960dcb05eb5835bacd0e60a0d",
+            "size_bytes": 10999
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pack_objects_into_box_random_0.json",
+            "sha256": "4c6ecfafa8b96c434c63cbe9ff431641fc68217014fc1c4868ab8ece64b01df6",
+            "size_bytes": 11024
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pick_from_conveyor_by_image",
+      "task_module_sha256": "38d25b56ba8c0bb1f26f3c083e9badd6299ac4108507b145d4e1e0374c03f521",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pick_from_conveyor_by_image_0.json",
+            "sha256": "8061472eef5e37a0edf5a55166d3f12d232840fed71866241ed75fdf2547ae82",
+            "size_bytes": 13155
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pick_from_conveyor_by_image_0.json",
+            "sha256": "4f4a8aa7ac9802659943e458e3a3344ce6c752aa65450d729f423c13f417598c",
+            "size_bytes": 13142
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pick_from_conveyor_by_image_0.json",
+            "sha256": "03f106fcdaf09478302554545d332ad616c146f12c2627412d907b034f91536b",
+            "size_bytes": 13158
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "play_Xylophone",
+      "task_module_sha256": "d38521b490bdd3c8ab1c193626269e3da0d303c3a7d63859fc407e7eed375983",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "__init__",
+        "_strike_checks",
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/play_Xylophone_0.json",
+            "sha256": "eaa087f899946b5d821059085e308dfe4b94739d28d608448f50278785e6f5b0",
+            "size_bytes": 7806
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/play_Xylophone_0.json",
+            "sha256": "f135acc7a1ae66db4703c4b76c4b9e81f1a8d86dbfd27780e82448f037d036d9",
+            "size_bytes": 7803
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/play_Xylophone_0.json",
+            "sha256": "4204f96fc5d8374ad74ffeea8df55c9eb98df3e368fa55d557e4f2e491f20544",
+            "size_bytes": 7766
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "play_stacking_toy",
+      "task_module_sha256": "28fbc34535209e23424d156606d389305c02397da11abeb21c9b0a9caea61608",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/play_stacking_toy_0.json",
+            "sha256": "73794a855a887788fe72af45ae70232402c49ba430146a2b7f595e6bee817c81",
+            "size_bytes": 20590
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/play_stacking_toy_0.json",
+            "sha256": "10c85421cc04a928f01e6fa159ddb7637e6e92247c259b9402e5758fdf1e2260",
+            "size_bytes": 20273
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/play_stacking_toy_0.json",
+            "sha256": "75892ad9517aafaaf4dc0a71f203105abd64aaaddecc041d259dcb5bbd70f3d8",
+            "size_bytes": 20729
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "play_tic_tac_toe",
+      "task_module_sha256": "ebfd0ece1981849960c094d659ab9cb1fcba3d8b99cf48595fd3e1815ba126a4",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_all_board_cells_distinct",
+        "_all_player_cells_distinct",
+        "_at_least_distinct_player_cells",
+        "_maximum_distinct_cell_matches",
+        "_piece_cell_candidates",
+        "check_chessboard_state",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        75,
+        75,
+        75
+      ],
+      "changed_layouts_per_seed": [
+        75,
+        75,
+        75
+      ],
+      "layout_value_comparison": {
+        "checked": 225,
+        "only_object_physics_changed": 225
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 75,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/play_tic_tac_toe_0.json",
+            "sha256": "7c4d8d74482fd57bd5777ec7bb68095d7f3a6e49735c94a8d24134d59025079f",
+            "size_bytes": 17768
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 75,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/play_tic_tac_toe_0.json",
+            "sha256": "7c4d8d74482fd57bd5777ec7bb68095d7f3a6e49735c94a8d24134d59025079f",
+            "size_bytes": 17768
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 75,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/play_tic_tac_toe_0.json",
+            "sha256": "7c4d8d74482fd57bd5777ec7bb68095d7f3a6e49735c94a8d24134d59025079f",
+            "size_bytes": 17768
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "plug_in_charger",
+      "task_module_sha256": "ec2ab9236c0a6dd4b4710de43b0b04a56bff520f0317c25d7cca40ad5bd3472f",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/plug_in_charger_0.json",
+            "sha256": "eaea224697334d7e5908955bb940a5624627aed1978d1a95006c49e4bb32796c",
+            "size_bytes": 6438
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/plug_in_charger_0.json",
+            "sha256": "0f3666c9c0fa685a8a27e5cca16cb46a840cb723587d52a30a1c55251df511b8",
+            "size_bytes": 6438
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/plug_in_charger_0.json",
+            "sha256": "4762290be0e592055b69a51b19dd1b3b047f32960decf2dd47e91c3f0002bf08",
+            "size_bytes": 6436
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pour_balls_into_vase",
+      "task_module_sha256": "62a9ec9d72dc1251312ad78882691ad21eef512bea557b894c96586cd8ee1d32",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pour_balls_into_vase_0.json",
+            "sha256": "0035b9d69bbf8b495f07737cc2e2c6df170f76900a84a04f12cbda22d594c2c0",
+            "size_bytes": 15727
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pour_balls_into_vase_0.json",
+            "sha256": "d20d0594eca1ce813ef5401970a8e077c7443256fc59b04746a8c774dce0d959",
+            "size_bytes": 15723
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pour_balls_into_vase_0.json",
+            "sha256": "48615bd3b9624bd35ffed31dd604d7cadf1d131a3b3cd6978fa0a27c067b1438",
+            "size_bytes": 15730
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pour_by_language",
+      "task_module_sha256": "9cf8ecc9e1806a522abe0b80993d8e04b5af4e4af4247f03eb53098ec947fae8",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_pour_checks",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pour_by_language_0.json",
+            "sha256": "0c09b1d6f354bce19311f066949f445d925913431589c359d267fe2a63f4ef5e",
+            "size_bytes": 22897
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pour_by_language_0.json",
+            "sha256": "cd64ceb697a3cc5b8d78fa50cd31d55ffe90b99a2fe1eb6bb196c030d673c352",
+            "size_bytes": 22898
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pour_by_language_0.json",
+            "sha256": "7ab0506783eccab52db6650ee18496d733cae93fd622ad027a4ad9d6b8660113",
+            "size_bytes": 22898
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pour_liquid_into_cup",
+      "task_module_sha256": "a1dd677fa75f7d2defed0f7db42d5a9b7101cc7566270b9e7c1951f3dade19ea",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pour_liquid_into_cup_0.json",
+            "sha256": "7a264438d63b8918e96e93b75295489fb71fb7ac98811f0cb09ff3d37e6b0da1",
+            "size_bytes": 9420
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pour_liquid_into_cup_0.json",
+            "sha256": "896a99564f81ba9cf4feaa7069fd099b3abe9f1caf8a7831b763cd606af2c3a2",
+            "size_bytes": 9428
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pour_liquid_into_cup_0.json",
+            "sha256": "2e1dac4a385bdaf87a40491258977effb07bce3d5e1edcf47b80957dfffad191",
+            "size_bytes": 9250
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "pour_liquid_into_cup_random",
+      "task_module_sha256": "8717c3e353a0aca964b9783878ac20025fd672e62ccf37fe7bcea6da24259fd0",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/pour_liquid_into_cup_random_0.json",
+            "sha256": "6f84ff4c51d51172de1a56e3b19c552c892551eda17ea6618580ec0cb89a79c1",
+            "size_bytes": 17309
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/pour_liquid_into_cup_random_0.json",
+            "sha256": "777814f9cd9bf7761bc5ccd83928198bdddcf06e6bb25ed63a124869f4ae8c3b",
+            "size_bytes": 17235
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/pour_liquid_into_cup_random_0.json",
+            "sha256": "05c2a9ecf33a7fd64d39d0315efc42e75efe9cd342ce4bb4b870c1964c9cc0e8",
+            "size_bytes": 17995
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "press_by_number",
+      "task_module_sha256": "59959dcde8e754771ee7dee10c42e24e6a20ee4f0ebb6b6ed5dfac1d1340100a",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "gen_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "changed_layouts_per_seed": [
+        65,
+        65,
+        65
+      ],
+      "layout_value_comparison": {
+        "checked": 195,
+        "only_object_physics_changed": 195
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/press_by_number_0.json",
+            "sha256": "fd3005ea1dc2fa782d2b22af9a10b3b43bce9ab9b0ca2622557ba6ed42a22b2f",
+            "size_bytes": 9892
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/press_by_number_0.json",
+            "sha256": "00f3e4de8b37d9843252df640571cbb56be0cea7889b73d53cd2f7f259a5738f",
+            "size_bytes": 9892
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 65,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/press_by_number_0.json",
+            "sha256": "f0921775a80549b3c9fd694f13bea69d32452fbb5f8533ccd95521048ea0a8d5",
+            "size_bytes": 9892
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "push_T",
+      "task_module_sha256": "bbb2b055650e8e8971d5308cb96e3b6254bf4a95534e5195840bd61207681a46",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/push_T_0.json",
+            "sha256": "9ea0e51324517f6a18bc8b0749faabf04ec136ed8e439d74dd6f23d94bdfbb1a",
+            "size_bytes": 5809
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/push_T_0.json",
+            "sha256": "3aba70a1111217bc23356974ce37075acc64350a3951721795a91bcb9030fd70",
+            "size_bytes": 5803
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/push_T_0.json",
+            "sha256": "66c11fc308994fd00abf2487d8fcf2a232b0cb2c72aed177a01012911e65fddb",
+            "size_bytes": 5807
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "push_T_random",
+      "task_module_sha256": "7032fb480eb7b09034a4d37154c792a31a2f70647f4ac0dcd65fedb8c798cc73",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/push_T_random_0.json",
+            "sha256": "8b83494e60253aa57aaee48c1c555325a5295e628629552e911c43aef3b76b7a",
+            "size_bytes": 18127
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/push_T_random_0.json",
+            "sha256": "9c37c41800164ebbe2f8eff08875eac12afda091d8221c0d1726d81831def528",
+            "size_bytes": 21631
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/push_T_random_0.json",
+            "sha256": "8276533a19a48e4d99a919a8b6f32b5379eed452781249e09275b25909fd19b0",
+            "size_bytes": 19628
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "put_bottles_into_dustbin",
+      "task_module_sha256": "71bb3009d1e63df5512d526cd8f8e1b67520a3bc1b7f7cd6aa38fc69d24a04be",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/put_bottles_into_dustbin_0.json",
+            "sha256": "db2d18f2535c82bc40e3632eb8499e68fa0a0fce9ba1d9374c2a6839c4297a3f",
+            "size_bytes": 10332
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/put_bottles_into_dustbin_0.json",
+            "sha256": "ec1a8a97c2e22af9561160849f2e2dc4762022ce409d9776f112c6635006a7eb",
+            "size_bytes": 10435
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/put_bottles_into_dustbin_0.json",
+            "sha256": "8af9968ac479df4540f02f7e019b5bded30a3af2093af69ec6204c1e35f37d0c",
+            "size_bytes": 10384
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "solve_equation",
+      "task_module_sha256": "629880502931ad7a5fa1c4053941f7ec33532462bea493366a0ee4e5233f2d6b",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/solve_equation_0.json",
+            "sha256": "a75795c478544da72abe5d9fa2fdd8b05cddf1dcb8eb243a6cf15966c9a4cdeb",
+            "size_bytes": 38372
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/solve_equation_0.json",
+            "sha256": "2d848647f362621e4f01f782126acd35e1004b84aed83b1084bfd7055df46778",
+            "size_bytes": 38066
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/solve_equation_0.json",
+            "sha256": "4e7615dc5d8445cccf195c9ef276e38987d3c5f7187f50bc25d0b5aaf00db77b",
+            "size_bytes": 38092
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size",
+      "task_module_sha256": "1479ef85acc8d821c0493c284ff912d82a1fb3ff29e540cea7d63c6f8db5d578",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sort_nesting_dolls_by_size_0.json",
+            "sha256": "6d22fcc781513132109a96bcba3c97ab5ae11875e6d2afe68840932dbadba83d",
+            "size_bytes": 10896
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/sort_nesting_dolls_by_size_0.json",
+            "sha256": "8390848ec275a7e8dd89011abfacf0741b0bb44497f4cb5bbf7406ad033cd3f0",
+            "size_bytes": 11190
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/sort_nesting_dolls_by_size_0.json",
+            "sha256": "702ea3b3af5e8fba0a30b9ad03440994182145423ac9f657b817410eeb76d445",
+            "size_bytes": 10900
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size_random",
+      "task_module_sha256": "817bb20c6b29828989b16b301d8b374c14c14c667ebe1149a4a248c826f4902a",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sort_nesting_dolls_by_size_random_0.json",
+            "sha256": "32b711b6ca0bb2275f89d24d62bcf93c0cc180f37c6f5bf1f11406b6d8fbec73",
+            "size_bytes": 25224
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/sort_nesting_dolls_by_size_random_0.json",
+            "sha256": "4db953003b00c1f15abc10a3914b00ea8d80e9ce028ffd9bb9982ff11413c278",
+            "size_bytes": 24397
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/sort_nesting_dolls_by_size_random_0.json",
+            "sha256": "92e982c5aa389ca647749a221ca7cf55cbf85759ec5c009b5c1165110c1b0882",
+            "size_bytes": 25279
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "stack_blocks",
+      "task_module_sha256": "61b587e87df85589e3cfd5baca86a65fce301cbe6a9248ae4285af8a195c6a5a",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/stack_blocks_0.json",
+            "sha256": "6b58b81e4dd483ea4b30ff2fa92464fdbea76a50939c12520a11439e58de5798",
+            "size_bytes": 7283
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/stack_blocks_0.json",
+            "sha256": "b64cad7e88e4bc341bf89ac842168c1c9dfefae97dab0446fb25c5cd53c00880",
+            "size_bytes": 7280
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/stack_blocks_0.json",
+            "sha256": "2fd31d9386d9a99673fa4eb24a4bd4854bf8dc0db0631ed8ce0dff2a325b7ad9",
+            "size_bytes": 7284
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "stack_blocks_by_language",
+      "task_module_sha256": "ed0016f803ca0d03c72f05eeeac650464923ca8c38ac617a8647c2b85a1dbb07",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/stack_blocks_by_language_0.json",
+            "sha256": "085d035de191f8710d71f6a9f2e7fe9f31f40bceeffafa820ec19351264e2360",
+            "size_bytes": 7726
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/stack_blocks_by_language_0.json",
+            "sha256": "dc42eebd1a8765201bd0cbbc876786d36ba8d5f24ae7f4a49eaf5ef71ad400cd",
+            "size_bytes": 7728
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/stack_blocks_by_language_0.json",
+            "sha256": "86d896cbc7a92230268306cd12f3b2248fe14ecf98a9c129d259376ddd32c010",
+            "size_bytes": 7730
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "stack_blocks_random",
+      "task_module_sha256": "e82dcc3d1f6cd0574538930d6a59979f1ecfefa1354d6064520b2f2f850dda42",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_stacked_xy_thresholds",
+        "gen_detailed_instruction",
+        "get_score"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/stack_blocks_random_0.json",
+            "sha256": "d0247b96816eb93d96e3e711fc3f8d16b53064ad1192b45203066f6938b7422a",
+            "size_bytes": 24123
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/stack_blocks_random_0.json",
+            "sha256": "ba246988ec15c74d2f85d5ed8bb75b1a110d33b8c0a9d56fcfbad056ef264d96",
+            "size_bytes": 24875
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/stack_blocks_random_0.json",
+            "sha256": "0c7dea53bab3214a6b41eec8d6254abbcb12de8ec6decd7ce55c3fab55c09aa7",
+            "size_bytes": 24934
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "stack_bowls",
+      "task_module_sha256": "6ed4c1ecdafa54141234be601722cdaf9a5cb518aa601cb85ff4b4a681f02e6f",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/stack_bowls_0.json",
+            "sha256": "76e4a47c35711f79000fb86f1035230bacfd5b9ca966fd3d713e50166dc52612",
+            "size_bytes": 7070
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/stack_bowls_0.json",
+            "sha256": "359f1cc005729c0009834f6396c8dbb0d01c730b075acf58e1605305a81bc412",
+            "size_bytes": 7073
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/stack_bowls_0.json",
+            "sha256": "adaebd866c647c086e2dc40ff90e6409d466dd21a8c95e937d274b0669a46f06",
+            "size_bytes": 7072
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "stack_bowls_random",
+      "task_module_sha256": "98e54a5ab35bf3816ee71c3a895458f2232b7801cccf20bd3632f65826bbd8f4",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/stack_bowls_random_0.json",
+            "sha256": "95e42be00780d45218cf29a4edc13ecb838586a4639ecd5d4566b2676f797703",
+            "size_bytes": 22967
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/stack_bowls_random_0.json",
+            "sha256": "8dbef8d1dfe9ca890cfbbebf10bc054e7d3883a8d01411bd1fdc180024091e62",
+            "size_bytes": 20356
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/stack_bowls_random_0.json",
+            "sha256": "310b66c8bd369f52d9d77846a5eef17c51a2b627049465260899530816375400",
+            "size_bytes": 22882
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "store_laptop_and_headphones",
+      "task_module_sha256": "81f7f76eb5998451dbbd9ab637b13e349629048c88c4b05f6da4225ad6214634",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_headset_checks",
+        "_laptop_checks",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/store_laptop_and_headphones_0.json",
+            "sha256": "34b31b49070a071fa5eaa9af083a2e9419457f6c1f55f8fee0958587a9f305ea",
+            "size_bytes": 11224
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/store_laptop_and_headphones_0.json",
+            "sha256": "5d1603322c3db928821f2b9c0b7430501d2bf3f4fc22552bc45cf8ddb658af88",
+            "size_bytes": 11237
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/store_laptop_and_headphones_0.json",
+            "sha256": "32b4ef76773188f16b147f3035f0ca421a615ca4e1c6b7851001615fa21ef8f5",
+            "size_bytes": 11225
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "store_laptop_and_headphones_random",
+      "task_module_sha256": "cc4077ab9936ddbfb08f736df6defb11a80d77a1fc47845f1e0127884fb4df68",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "_headset_checks",
+        "_laptop_checks",
+        "gen_detailed_instruction",
+        "get_score",
+        "run_reward"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/store_laptop_and_headphones_random_0.json",
+            "sha256": "73f32aaa1f173a455c3583870f61e1bea3a17d721c56c1d2827abb15a701a304",
+            "size_bytes": 18306
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/store_laptop_and_headphones_random_0.json",
+            "sha256": "24e9bc0cf01e5669b5c20550fc6317da9c95a93d4b8a802d2c63c92f53add236",
+            "size_bytes": 20075
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/store_laptop_and_headphones_random_0.json",
+            "sha256": "252ecd50edc6759394157c8c5ab90c9e522a5fb07cf47fef6b64ef1fc7ca7cf8",
+            "size_bytes": 20051
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "store_tools_in_toolbox",
+      "task_module_sha256": "27a4ee8bbdec7a98b05108b2b8fec70cf86e4c8662e4dfabc5a0a76a74457eb9",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/store_tools_in_toolbox_0.json",
+            "sha256": "c0aea25a91597120d50f19c19e42e8af96967a08cabbc3b6b79b9e191027b851",
+            "size_bytes": 10335
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/store_tools_in_toolbox_0.json",
+            "sha256": "ddd50b332acfc039e464c56318f591d7911acbb143362db42192f9c940fae3a6",
+            "size_bytes": 10340
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/store_tools_in_toolbox_0.json",
+            "sha256": "7a70513b47a82027eaf1c44fcb33d65ca8b42fc43d69e933d8065ecf82fa5448",
+            "size_bytes": 10337
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "swap_T",
+      "task_module_sha256": "db7a790092ac9490e000682ad6b84bd19bee189a756e2be3e80956fb21ff4c30",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/swap_T_0.json",
+            "sha256": "dc6a5dd510bb4927cd38a2007ac1aaf8febb1c419ce695c83e075c62ab29655a",
+            "size_bytes": 5838
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/swap_T_0.json",
+            "sha256": "c983516254fbde029b965bc53bca317e82d59fca5c9ff2b62b91ed487362a04f",
+            "size_bytes": 5839
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/swap_T_0.json",
+            "sha256": "68145ce4cab1c9471710c31f3617c32d18b3b34dd43ab1552bfc19230f6e0626",
+            "size_bytes": 5837
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "swap_blocks",
+      "task_module_sha256": "006964846f15ce4f76787fda3c2d64a40faf5cacb8b523ebb5432e0480b40eec",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/swap_blocks_0.json",
+            "sha256": "4706141852f2e7ca175584fc367bf65fac6281bb3cbb2cff99c7fac7cb865317",
+            "size_bytes": 11831
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/swap_blocks_0.json",
+            "sha256": "76f1f61de5006bcad2e9f50819bee68862f2a6ee1b1db9b2d69bc9dc005c8d54",
+            "size_bytes": 11830
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/swap_blocks_0.json",
+            "sha256": "960c4915eac0fad9e86d24a10b91d56b2eb651862f937a0fc2b1fa59a7f720f5",
+            "size_bytes": 11829
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "sweep_blocks",
+      "task_module_sha256": "d3c928ea0f2c42cf579d393c6a574498e47518f4a4d66aaffbd53cb1eddf2d1c",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "changed_layouts_per_seed": [
+        55,
+        55,
+        55
+      ],
+      "layout_value_comparison": {
+        "checked": 165,
+        "only_object_physics_changed": 165
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sweep_blocks_0.json",
+            "sha256": "81a7062431433999a659b0cd1c62d80cc397561e088b1eb48aef0211f7da0143",
+            "size_bytes": 10806
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/sweep_blocks_0.json",
+            "sha256": "f9c3874a54f4d0bb53162594e207969d450a7e056a7d27810dbe93ba86dae5da",
+            "size_bytes": 10813
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 55,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/sweep_blocks_0.json",
+            "sha256": "f13cd05db4ff952d1f396ec9237e86b683661c498caa7693052887315a044658",
+            "size_bytes": 12356
+          }
+        }
+      ]
+    },
+    {
+      "configuration": "sweep_blocks_random",
+      "task_module_sha256": "5cce38ba28c08e3db8389bf4cbaf1340a5d79e9725d87c79b664bb6c82b01b1d",
+      "task_module_changed": true,
+      "yaml_changed": false,
+      "changed_or_added_methods": [
+        "gen_detailed_instruction"
+      ],
+      "layout_candidates_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "changed_layouts_per_seed": [
+        30,
+        30,
+        30
+      ],
+      "layout_value_comparison": {
+        "checked": 90,
+        "only_object_physics_changed": 90
+      },
+      "verified_runtime_queues": [
+        {
+          "eval_seed": 0,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/0/sweep_blocks_random_0.json",
+            "sha256": "2617914f33146474ca87576f7b0a0ae55f07a7ce7bcdd701447699b4f3788699",
+            "size_bytes": 13475
+          }
+        },
+        {
+          "eval_seed": 1,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/1/sweep_blocks_random_0.json",
+            "sha256": "003bd86537dd3fa4a6730127684b0113b2ee790612ed22275a8d26404650691b",
+            "size_bytes": 14875
+          }
+        },
+        {
+          "eval_seed": 2,
+          "candidates": 30,
+          "first": {
+            "layout_id": 0,
+            "filename_suffix": 0,
+            "relative_path": "Assets/Eval_Layout/RoboDojo/arx_x5/2/sweep_blocks_random_0.json",
+            "sha256": "40ca7a916f8b5deb8147949086b1e6db17891b15b3cca01afb0616f81a573cd4",
+            "size_bytes": 13517
+          }
+        }
+      ]
+    }
+  ]
+}

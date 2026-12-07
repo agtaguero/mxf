@@ -1,0 +1,5045 @@
+{
+  "schema": "mxf.robodojo-contact-solver.v1",
+  "source_revision": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "hang_mugs": {
+    "status": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs-0-fd1aa5e968/status.json",
+      "sha256": "16b0c9093b73f5da55308495298fa6ce409f74ec4f6a3b4f15f2fe7a69125044"
+    },
+    "native": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs-0-fd1aa5e968/attempt-0001/scene/native.json",
+      "sha256": "7483c68f1d422f6bf135a92aa44ac1969aa6a1de658df192f18cf8ae763f31d5"
+    },
+    "target": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs-0-fd1aa5e968/attempt-0001/motrixsim/result.json",
+      "sha256": "b00012f54e2986ed9d12eb632a7a4db959c4c54eee57338cfda0cba9678a1de0"
+    },
+    "memory": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs-0-fd1aa5e968/attempt-0001.memory.json",
+      "sha256": "6d315dfeee9ca7f3d8e6079801bf31fb766c3355c9980cc94e1d709aadaeaae8"
+    },
+    "layout_sha256": "9953486b414f9961dc9475a7fd2455c42235ef779ae76ff17be22c826c87dbe4",
+    "collision_solids": {
+      "exact_hulls": 399,
+      "covered_native_hulls": 49,
+      "box_colliders": 5545,
+      "max_outward_error_m": 0.0004998064308792651
+    },
+    "native_convex_pieces": 448,
+    "matched_shapes": 4,
+    "original_prims": [
+      "/World/envs/env_0/rigid/mug/mug_8_1/collision/model",
+      "/World/envs/env_0/rigid/mug/mug_5_2/collision/model",
+      "/World/envs/env_0/rigid/mug/mug_7_3/collision/model",
+      "/World/envs/env_0/geometry/cup_holder/cup_holder_0_4/collision"
+    ],
+    "object_contact_surfaces": {
+      "configured_pairs": 35280,
+      "compiled_collider_pairs": {
+        "support": 11760,
+        "finger": 23520
+      },
+      "excluded_by_compiler": 0,
+      "unresolved_pairs": 0,
+      "requested_pairs": 35280,
+      "skipped": {},
+      "unmapped_source_shapes": [],
+      "same_material_shape_pairs": [
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_5/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_0_4/collision",
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_0_4/collision",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_0_4/collision",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_5_2/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_7_3/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_8_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        }
+      ]
+    },
+    "equal_material_shape_pairs": {
+      "total": 42,
+      "cup_holder_and_moving_object": 3,
+      "moving_object_and_moving_object": 3
+    },
+    "bound_table_material": {
+      "/physicsScene/defaultMaterial": {
+        "staticFriction": 0.5,
+        "dynamicFriction": 0.5,
+        "restitution": 0.0,
+        "authored": true,
+        "frictionCombineMode": "average",
+        "restitutionCombineMode": "average",
+        "compliant": false
+      }
+    }
+  },
+  "align_blocks_training_seed2": {
+    "original": {
+      "native": {
+        "path": "runs/robodojo-verified-20261204/44abec6313f3335b/robodojo-align_blocks-align_blocks-0-c2ec144b7b/attempt-0001/scene/native.json",
+        "sha256": "8dda5c9ddc66a55ca94a933b56889bd7b2742cf48dd1ed5ae6d68254227dc603"
+      },
+      "target": {
+        "path": "runs/robodojo-verified-20261204/44abec6313f3335b/robodojo-align_blocks-align_blocks-0-c2ec144b7b/attempt-0001/motrixsim/result.json",
+        "sha256": "a7091e75e9c9365476a976a933bb93db3ebe49e61c9b8f235b005c714f5fe8ab"
+      },
+      "trace": {
+        "path": "runs/robodojo-verified-20261204/44abec6313f3335b/robodojo-align_blocks-align_blocks-0-c2ec144b7b/attempt-0001/motrixsim/steps.json",
+        "sha256": "d4de9e794b5590c6c865a0bc825b89309410c391805b69b87b55b74f2f742878"
+      },
+      "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+      "physics_steps": 2000,
+      "mode": "independent_policy",
+      "speeds": {
+        "left_arm": {
+          "physics_ticks": 2000,
+          "ticks_over_limit": 2,
+          "max_excess": 0.17363214492797852
+        },
+        "right_arm": {
+          "physics_ticks": 2000,
+          "ticks_over_limit": 0,
+          "max_excess": 0.0
+        }
+      },
+      "peak_left_joint2_rad_s": 5.1736321449279785,
+      "limit_rad_s": 5.0,
+      "policy_actions": 200,
+      "terminal": "horizon"
+    },
+    "fixed_policy": {
+      "native": {
+        "path": "runs/robodojo-verified-20261204/ec9e88327b24c306/robodojo-align_blocks-align_blocks-0-cb2bdc9a95/attempt-0001/scene/native.json",
+        "sha256": "5b3fac792f755d03490ba4f85048d6b62183d6ba8d38ee3edcc9c154edfd9795"
+      },
+      "target": {
+        "path": "runs/robodojo-verified-20261204/ec9e88327b24c306/robodojo-align_blocks-align_blocks-0-cb2bdc9a95/attempt-0001/motrixsim/result.json",
+        "sha256": "bdedc90a21f6090592a0264b3cdd5254debbf2a71d338c51d9b86eea1fa99611"
+      },
+      "trace": {
+        "path": "runs/robodojo-verified-20261204/ec9e88327b24c306/robodojo-align_blocks-align_blocks-0-cb2bdc9a95/attempt-0001/motrixsim/steps.json",
+        "sha256": "6e8b9a2c4d54f803e1720d03e79217e532c9795ffa586565196ae0d078ef71d3"
+      },
+      "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+      "physics_steps": 2000,
+      "mode": "independent_policy",
+      "speeds": {
+        "left_arm": {
+          "physics_ticks": 2000,
+          "ticks_over_limit": 0,
+          "max_excess": 1.430511474609375e-06
+        },
+        "right_arm": {
+          "physics_ticks": 2000,
+          "ticks_over_limit": 0,
+          "max_excess": 0.0
+        }
+      },
+      "peak_left_joint2_rad_s": 5.000001430511475,
+      "limit_rad_s": 5.0,
+      "policy_actions": 200,
+      "terminal": "horizon"
+    },
+    "fixed_original_targets": {
+      "native": {
+        "path": "runs/robodojo-verified-20261204/44abec6313f3335b/robodojo-align_blocks-align_blocks-0-c2ec144b7b/attempt-0001/scene/native.json",
+        "sha256": "8dda5c9ddc66a55ca94a933b56889bd7b2742cf48dd1ed5ae6d68254227dc603"
+      },
+      "target": {
+        "path": "runs/robodojo-verified-20261204/velocity-replays/align_blocks-train2-20261204-223308/result.json",
+        "sha256": "26075b77b138532a12e6cbdba883ccdf043fe085f8a8e815ab45b37177eee115"
+      },
+      "trace": {
+        "path": "runs/robodojo-verified-20261204/velocity-replays/align_blocks-train2-20261204-223308/steps.json",
+        "sha256": "d02b2328fe8c5ededa43aecd736f91b66e7b52986ce51ed4511fb4c2f4563ddc"
+      },
+      "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+      "physics_steps": 2000,
+      "mode": "fixed_joint_target_replay",
+      "speeds": {
+        "left_arm": {
+          "physics_ticks": 2000,
+          "ticks_over_limit": 0,
+          "max_excess": 1.430511474609375e-06
+        },
+        "right_arm": {
+          "physics_ticks": 2000,
+          "ticks_over_limit": 0,
+          "max_excess": 0.0
+        }
+      },
+      "peak_left_joint2_rad_s": 5.000001430511475,
+      "limit_rad_s": 5.0
+    }
+  },
+  "hang_mugs_before_fixed_holder": {
+    "native": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/ec9e88327b24c306/robodojo-hang_mugs-hang_mugs-0-8eba247abe/attempt-0001/scene/native.json",
+      "sha256": "d175913252a841cedac2172498edd6319c17ca656a49be4eb8a4db291a786326"
+    },
+    "target": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/ec9e88327b24c306/robodojo-hang_mugs-hang_mugs-0-8eba247abe/attempt-0001/motrixsim/result.json",
+      "sha256": "f5d0088757e48ece9f90c19da5918d686fe706fe7ba0ad365ac9908f78b620d8"
+    },
+    "memory": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/ec9e88327b24c306/robodojo-hang_mugs-hang_mugs-0-8eba247abe/attempt-0001.memory.json",
+      "sha256": "fc8ba01171dbc8045816ce51de7f7a968523cd22fdeeb9b5edefd42f5783b28c"
+    },
+    "layout_sha256": "9953486b414f9961dc9475a7fd2455c42235ef779ae76ff17be22c826c87dbe4",
+    "collision_solids": {
+      "exact_hulls": 335,
+      "covered_native_hulls": 49,
+      "box_colliders": 5419,
+      "max_outward_error_m": 0.0004998064477277997
+    },
+    "object_contact_surfaces": {
+      "configured_pairs": 34524,
+      "compiled_collider_pairs": {
+        "support": 11508,
+        "finger": 23016
+      },
+      "excluded_by_compiler": 0,
+      "unresolved_pairs": 0,
+      "requested_pairs": 34524,
+      "skipped": {},
+      "unmapped_source_shapes": []
+    },
+    "bound_table_material": {
+      "/physicsScene/defaultMaterial": {
+        "staticFriction": 0.5,
+        "dynamicFriction": 0.5,
+        "restitution": 0.0,
+        "authored": true,
+        "frictionCombineMode": "average",
+        "restitutionCombineMode": "average",
+        "compliant": false
+      }
+    }
+  },
+  "hang_mugs_random": {
+    "status": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs_random-0-7707feab43/status.json",
+      "sha256": "af1a9e72b931107ef2010c31f0fc3905cfe0124ecb8061ca3cd6ab010d0cd6ef"
+    },
+    "native": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs_random-0-7707feab43/attempt-0001/scene/native.json",
+      "sha256": "b4a0ea24ab4454ff3342a6d956af29328043f84921a6fac9513f7c3d8af03429"
+    },
+    "target": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs_random-0-7707feab43/attempt-0001/motrixsim/result.json",
+      "sha256": "1d28f7d95fc1a32c6f89546374d334804fd7b5a01225a0993a0e0302f517a763"
+    },
+    "memory": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/a08601337642b8f2/robodojo-hang_mugs-hang_mugs_random-0-7707feab43/attempt-0001.memory.json",
+      "sha256": "9f40ba3ba1e2a720d639c9f5991ddd63fa9d41eda623589c38dc71d21c82345f"
+    },
+    "layout_sha256": "322947448ddd706afea86e9ea5a75831aef095b87a3bbe20959f8b51d93e5613",
+    "collision_solids": {
+      "exact_hulls": 1367,
+      "covered_native_hulls": 108,
+      "box_colliders": 6725,
+      "max_outward_error_m": 0.0004999119444686516
+    },
+    "native_convex_pieces": 1475,
+    "matched_shapes": 24,
+    "original_prims": [
+      "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+      "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+      "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+      "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+      "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+      "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+      "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+      "/World/envs/env_0/rigid/racket/racket_2_8/collision",
+      "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model",
+      "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision",
+      "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+      "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+      "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model",
+      "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+      "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+      "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+      "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+      "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model",
+      "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+      "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+      "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model",
+      "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+      "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+      "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision"
+    ],
+    "object_contact_surfaces": {
+      "configured_pairs": 44448,
+      "compiled_collider_pairs": {
+        "support": 14816,
+        "finger": 29632
+      },
+      "excluded_by_compiler": 0,
+      "unresolved_pairs": 0,
+      "requested_pairs": 44448,
+      "skipped": {},
+      "unmapped_source_shapes": [],
+      "same_material_shape_pairs": [
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/Fixed_Mounting_Base/Mesh_0",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/base/Mesh_1",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/Camera_stand/\u7b2c\u4e00\u89c6\u89d2\u94dd\u65b9\u7ba1_1/Mesh_2",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/camera_base/camera_base",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Camera_module",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_back",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Case_front",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Front_mask",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Glass",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/Mount",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/USB_C",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/camera_stand/camera_stand_0_25/base_br/rsd455/RSD455/Visual/camera_mask",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/geometry/cup_holder/cup_holder_1_24/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/audio/audio_2_14/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/cake/cake_0_4/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/calculator/calculator_1_19/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/coin/coin_0_22/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/comb/comb_0_16/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/dice/dice_0_23/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/gamepad/gamepad_0_17/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/garage/garage_2_7/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/house/house_2_20/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/minecraft_blocks/minecraft_blocks_0_12/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_10_1/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_2/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/mug/mug_14_3/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pen/pen_2_15/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/phone_stand/phone_stand_0_5/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/plate/plate_1_6/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/pokeball/pokeball_4_11/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision",
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/racket/racket_2_8/collision",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model",
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/sculpture/sculpture_0_21/collision/model/model/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model",
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/stapler/stapler_2_13/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model",
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/tissue/tissue_1_9/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        },
+        {
+          "shapes": [
+            "/World/envs/env_0/rigid/toy_car/toy_car_1_18/collision/model",
+            "/World/envs/env_0/rigid/walkie_talkie/walkie_talkie_0_10/collision"
+          ],
+          "friction": 0.5,
+          "restitution": 0.0
+        }
+      ]
+    },
+    "equal_material_shape_pairs": {
+      "total": 552,
+      "cup_holder_and_moving_object": 23,
+      "moving_object_and_moving_object": 253
+    },
+    "bound_table_material": {
+      "/physicsScene/defaultMaterial": {
+        "staticFriction": 0.5,
+        "dynamicFriction": 0.5,
+        "restitution": 0.0,
+        "authored": true,
+        "frictionCombineMode": "average",
+        "restitutionCombineMode": "average",
+        "compliant": false
+      }
+    }
+  }
+}

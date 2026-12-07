@@ -1,0 +1,8 @@
+absl-py==2.1.0
+imageio-ffmpeg==0.8.1
+ImageIO==2.38.2
+motrixsim-core==0.10.1
+motrixsim==0.10.1
+numpy==2.5.5
+pillow==13.0.0
+PyYAML==6.0.3

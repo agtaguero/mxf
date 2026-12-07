@@ -1,0 +1,72 @@
+{
+  "recipe": {
+    "inputs": {
+      "Wood_Tiles_Fineline.mdl": "60ca84bd62482b1f444f5fefab4ae74a2fa4e6b3304a08142accc50575d6be31",
+      "brickbond_R_edgewear_G_gaps_B_gaps_rough.jpg": "72708e20c100534f06761e90010e339b21807c03ab5339fdc0f6c70298aa34b2",
+      "brickbond_R_id_G_offs_B_rotation.png": "9fd00d71ac34a2bc3ae995a93f3b3b4bef47c4a9b672ed5eec66c1a8af8b8894",
+      "brickbond_norm.png": "36f065ec0cc3be3632cd9855942e0022e651ea2704c5eb4b3c93914679eaac46",
+      "chantilly_R_edgewear_G_gaps_B_gaps_rough.jpg": "2e0cabf2d39d63984f8dc6b45304b1d6dce0fa7b462ba5cda17a564c63c13ba2",
+      "chantilly_R_id_G_offs_B_rotation.png": "3eac1bf2d9fefaba86c8160cdc1413206682c7eee1b92ae78e790ac7fcf49dd8",
+      "chantilly_norm.png": "a49b4ddd3eb9d1aca27491dc5a46ee821f26adebc8c50a5d7c04d8cf8d4d7bb4",
+      "chevron_R_edgewear_G_gaps_B_gaps_rough.jpg": "3a7cded4f69a5bf02630fbd6e68d177d6ca31f73dcafe5125efdf3ed77d8f235",
+      "chevron_R_id_G_offs_B_rotation.png": "a8672aa9e976b6f1f4414269e05b09eef306c75d8ac8e711f8daa2b617213c3f",
+      "chevron_norm.png": "efcf37cdd9bd301b9e3513f3df53cbc9f0e74ca6ec7db8d2be6047ae893b6257",
+      "cubes_R_edgewear_G_gaps_B_gaps_rough.jpg": "7903a3bf94df642d678feec55c7798a16fd18bb8e3f50dff1873b4ebc7068400",
+      "cubes_R_id_G_offs_B_rotation.png": "9bdd0f5580f45c8112000f0ce338d0bf95cf9a91cf3851adddcff2ee7c42a53b",
+      "cubes_norm.png": "bc8219f0ac1573a4871777d26a773bccd4084e850f88e30a4b03fd1cec0f07be",
+      "diagonal_R_edgewear_G_gaps_B_gaps_rough.jpg": "ec63497a0ed3753608d8904a91abbad0bff232d1fa51ab5d2f7598a2e53f1481",
+      "diagonal_R_id_G_offs_B_rotation.png": "95db350abe05f308e61f9e8ee81e8bfd926ae4a44105248b03dd2120fd2a551f",
+      "diagonal_norm.png": "0708f89b7dc534c9681783946bb01386a49d4d16afb417e16ac27b16f06e9c92",
+      "fineline_diff.jpg": "36f485d03362d1f853e73c617005e44e800608cb3616a71c8c7fd92e565ba605",
+      "fineline_norm.jpg": "991f65d02adcb3c0b1fa285531dd478bfda2480bbc07009e7f1f44fb06c49bdb",
+      "fineline_rough_detail.jpg": "882f61d1a41796829c3b8f919ec316331d7444b79f21341140ef567ecda71b2e",
+      "fineline_rough_grain.jpg": "534d2005cb09b2eb8c9ab730ead8483ac838aa204c3cf250650184ab70a0c038",
+      "herringbone_R_edgewear_G_gaps_B_gaps_rough.jpg": "f6d1d4db4b5d09f95f27e90fb17dbe60b8f4a9ab266d98bcd4ee9b0506480962",
+      "herringbone_R_id_G_offs_B_rotation.png": "d9c4f7944ddcb9e6c919e4f2f044ab1efe9660042a568f142365e08a424194fd",
+      "herringbone_norm.png": "e7b5c153686bfdfe25af7ed9820b2ae2bbd9b73986d51e85f326d7bde2d67b58",
+      "mosaic_R_edgewear_G_gaps_B_gaps_rough.jpg": "b6b9fb4c15e1ad3fe24783be2897c00447f3374433fd923e7a42bf4920fcf8ba",
+      "mosaic_R_id_G_offs_B_rotation.png": "1c4f6877c6be7b39bb705ee1a53c65691e23de2f66d5be524bac2b0890d7859a",
+      "mosaic_norm.png": "fdf922e6866e7e39fd4aa23e7f82374c1fcd5f1b65c17ffde7aa18eba457d8ec",
+      "stackbond_R_edgewear_G_gaps_B_gaps_rough.jpg": "361f1c0bcd09e62fdce1fade132a4129e660efe17f3c610ecbff83a6c72a2b09",
+      "stackbond_R_id_G_offs_B_rotation.png": "fb0d4cdde31299ff9b1c3a7ef65eb7b29a2c7c1e881f33f70131c37493a9b4f1",
+      "stackbond_norm.png": "083c1c77a805a98d962d9c3d9066b8121c9513cb8bca941d2f1a20a7d012459e",
+      "tiles_wood_R_rough_G_dents_B_spots.jpg": "73f07f9f0053a64f77123e0c2c6b7c04fb13c6c3845fbdb73a899c13e1416ad0",
+      "tiles_wood_orangepeel_norm.jpg": "14b18dba2a5e4978a8d14cb1efd17e3a7a8c7ad5e5b3438ddc7d025c6453fbfe",
+      "versailles_R_edgewear_G_gaps_B_gaps_rough.jpg": "7bf177cbb47fb36b44923ad36bad818f405604b6e1113119314f4e8291800cf1",
+      "versailles_R_id_G_offs_B_rotation.png": "bb6e5627e4bd516c16a2e14ee94b05e2e527697a7d7139dd87bdc79ac3f175e8",
+      "versailles_norm.png": "bd57efebab075c03b8f290d7c47651eee8650d04c650d0ca3fdd33b1e662d006",
+      "woodstrip_R_edgewear_G_gaps_B_gaps_rough.jpg": "5fbe05e89f160fb283e17f621a33844ecc6b3abd555b43e94a1ff8f3b9d8a336",
+      "woodstrip_R_id_G_offs_B_rotation.png": "f57463c41a8cb21a1b69253d37c0d33b808d367f789765b2290d8fbff3e18c73",
+      "woodstrip_norm.png": "ff6c49a20fca5088736b8fa0cc2612a2f8225466824189af7f96df818481511a"
+    },
+    "sdk": {
+      "examples/mdl_sdk/distilling/distilling": "e862cb8a0d71b7f2f5c6fb827866adefbb3528c10d1eb443da258c9275e1fb2a",
+      "lib/libmdl_sdk.so": "e4cd9df1183a1d9bf291f3bc56519471dc35fb0302d76594ef6be0769fc8f0b7",
+      "lib/mdl_distiller.so": "ec6807267b98fd92c8974b817e1cb02a787b03dc8d1bf36f6c5a0289074be4ed",
+      "lib/nv_openimageio.so": "1b77e1cf7c25acc8856e13fc12af33f80ab82afdaa4949b19e4f214da3b748db"
+    },
+    "core_definitions": "c003da6dee105918af22ba90d3fefd143046354e01508423db015cc25cff8360",
+    "resolution": 1024,
+    "samples": 4,
+    "target": "ue4",
+    "uv_range": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "files": {
+    "Wood_Tiles_Fineline-base_color.png": "12246198342ac3f324b0751e9ed05dcaa4505cbb7a674244cb7c3ebd407537bc",
+    "Wood_Tiles_Fineline-clearcoat_normal.png": "dc6dda985dc78bc23025a9eb7f6dbb1c652b00e2f8a5ea8cc9bd6649184dc106",
+    "Wood_Tiles_Fineline-clearcoat_roughness.png": "183e20561da4fd5528393a1c4adde4cbd3597c5cae92c5f9bb72286338660069",
+    "Wood_Tiles_Fineline-clearcoat_weight.png": "4154a73fcf7893ba6c045bca54efa090757dedfd38480353fac96d09eb97271f",
+    "Wood_Tiles_Fineline-normal.png": "237955fdda8f6a9f26c6707d6bd9d6b181b3cdac10129c52afc3d7d04efa653d",
+    "Wood_Tiles_Fineline-roughness.png": "c83dcbcab5581f2d25f1a36c66e2a200d9cd65e440062ed8383bda3f1c828ac7",
+    "Wood_Tiles_Fineline-specular.png": "301736a43aef0db0dbaa0f61171068610d5f35705d96c7afb616dd223d636b3a"
+  },
+  "constants": {
+    "opacity": "1"
+  },
+  "sha256": "698461730368a0f01dd7fa8a7b00d37cd841bac8d1b01c1216d63fc7524d3634"
+}

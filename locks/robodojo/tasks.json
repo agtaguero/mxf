@@ -1,0 +1,438 @@
+{
+  "source_revision": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "asset_revision": "7289160159f99f9a65d3dc56921b053e14676326",
+  "tasks": [
+    {
+      "native_id": "align_blocks",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "arrange_largest_number",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "arrange_largest_number_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "build_tower",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "classify_objects",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "classify_objects_by_language",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "cover_blocks",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "deposit_coin",
+      "layouts_by_seed": {
+        "0": 60,
+        "1": 60,
+        "2": 60
+      }
+    },
+    {
+      "native_id": "fasten_screws",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "fill_egg_holder",
+      "layouts_by_seed": {
+        "0": 65,
+        "1": 65,
+        "2": 65
+      }
+    },
+    {
+      "native_id": "fill_pen_holder",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "fold_clothes",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "fold_clothes_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "general_pickup",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "hang_mugs",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "hang_mugs_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "imitate_sorting_sequence",
+      "layouts_by_seed": {
+        "0": 65,
+        "1": 65,
+        "2": 65
+      }
+    },
+    {
+      "native_id": "insert_key",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "insert_tubes",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "make_kong",
+      "layouts_by_seed": {
+        "0": 65,
+        "1": 65,
+        "2": 65
+      }
+    },
+    {
+      "native_id": "make_toast",
+      "layouts_by_seed": {
+        "0": 70,
+        "1": 70,
+        "2": 70
+      }
+    },
+    {
+      "native_id": "make_toast_random",
+      "layouts_by_seed": {
+        "0": 45,
+        "1": 45,
+        "2": 45
+      }
+    },
+    {
+      "native_id": "match_and_pick_from_conveyor",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "organize_table",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "pack_objects_into_box",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "pack_objects_into_box_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "pick_from_conveyor_by_image",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "play_Xylophone",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "play_stacking_toy",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "play_tic_tac_toe",
+      "layouts_by_seed": {
+        "0": 75,
+        "1": 75,
+        "2": 75
+      }
+    },
+    {
+      "native_id": "plug_in_charger",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "pour_balls_into_vase",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "pour_by_language",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "pour_liquid_into_cup",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "pour_liquid_into_cup_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "press_by_number",
+      "layouts_by_seed": {
+        "0": 65,
+        "1": 65,
+        "2": 65
+      }
+    },
+    {
+      "native_id": "push_T",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "push_T_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "put_bottles_into_dustbin",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "solve_equation",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "sort_nesting_dolls_by_size",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "sort_nesting_dolls_by_size_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "stack_blocks",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "stack_blocks_by_language",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "stack_blocks_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "stack_bowls",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "stack_bowls_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "store_laptop_and_headphones",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "store_laptop_and_headphones_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    },
+    {
+      "native_id": "store_tools_in_toolbox",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "swap_T",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "swap_blocks",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "sweep_blocks",
+      "layouts_by_seed": {
+        "0": 55,
+        "1": 55,
+        "2": 55
+      }
+    },
+    {
+      "native_id": "sweep_blocks_random",
+      "layouts_by_seed": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      }
+    }
+  ]
+}

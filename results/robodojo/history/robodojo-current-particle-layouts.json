@@ -1,0 +1,772 @@
+{
+  "schema": "mxf.robodojo.current-particle-layouts.v1",
+  "release": {
+    "source": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+    "assets": "7289160159f99f9a65d3dc56921b053e14676326",
+    "xpolicylab": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e"
+  },
+  "status": "task_interaction_not_accepted",
+  "original_predicates_use_fixed_native_robots_and_containers": true,
+  "rows": [
+    {
+      "configuration": "fold_clothes",
+      "eval_seed": 0,
+      "layout": 0,
+      "status": "runs/robodojo-verified-20261204/paired-scenes/815a5b30b1c80d09/robodojo-fold_clothes-fold_clothes-0-ac9dbbdd40/status.json",
+      "status_sha256": "03d9b4f3ebe20b733a536106e91384b21b1ea4b93920ad87a503eb1fc48c9c30",
+      "native_scene": "runs/robodojo-verified-20261204/paired-scenes/815a5b30b1c80d09/robodojo-fold_clothes-fold_clothes-0-ac9dbbdd40/attempt-0001/scene/native.json",
+      "native_scene_record_sha256": "a4d314a4c7304b409b185cb2638df051cf5b16aac25453cb0ab0b6b66e22cbf2",
+      "probe": "runs/robodojo-verified-20261204/paired-scenes/815a5b30b1c80d09/robodojo-fold_clothes-fold_clothes-0-ac9dbbdd40/attempt-0001/motrixsim/deformable/gpu-particle-probe.json",
+      "rules": "runs/robodojo-verified-20261204/paired-scenes/815a5b30b1c80d09/robodojo-fold_clothes-fold_clothes-0-ac9dbbdd40/attempt-0001/motrixsim/deformable/gpu-particle-rules.json",
+      "scene": "isolated_plane_fixture",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "native_scene_sha256": "4f3430e055e47399ea00652134a99a7ea1812609ea9c17010be5fd224d9b761c",
+      "native_particles_sha256": "3300738633b4730fa406ec239a447f246c706de6066734991ed8866acc1b2366",
+      "gpu_positions_sha256": "d6eccef97033219f81265b29891f598530eec4a634563b796208ecf3e372740d",
+      "receipt_sha256": "825cb622dc35e0e567d3dc3e60ed291ad1c47e23e30b325785ae052e4d052949",
+      "rule_sha256": "deacd5913667fd8c224141f096f00fcb071b231490fb5a24da1ed6e6f8f450d2",
+      "original_particle_predicates": 13,
+      "dt": 0.004,
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "labels": {
+        "target": {
+          "points": 9665,
+          "first_index": 0,
+          "material": {
+            "law": "VBD stretch, area and bending",
+            "mass_kg": 96.6500015258789,
+            "triangles": 19000,
+            "source_stretch_shear_bend": [
+              100000000.0,
+              5000.0,
+              5000.0
+            ]
+          },
+          "native_cloth_topology": {
+            "render_points": 9665,
+            "simulation_points": 9625,
+            "springs": 54837,
+            "original_to_solver_sha256": "71864edf0830c055b6f99545871b3b1055efc753bfdc15089d1f876b43279ca2",
+            "spring_arrays_sha256": "8a70d6d60ee2a41a4bc48cef697e39589405b172b7c80560b2aa08a70127f564",
+            "native_spring_network_bound": false
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 1.6975603103637695,
+          "max_shape_change_m": 0.6376588940620422,
+          "min_height_above_probe_plane_m": -0.946841835975647
+        }
+      },
+      "versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "mpm_materials": [
+        "composed_fixed_corotated",
+        "fixed_corotated"
+      ],
+      "collision": {
+        "contact_distance_m": 0.004000000189989805,
+        "detection_margin_m": 0.00800000037997961,
+        "passes": [
+          {
+            "name": "vbd_triangle_plane",
+            "pair_capacity": 19000,
+            "contact_capacity": 19000
+          }
+        ],
+        "vbd_response_routes": [
+          {
+            "name": "vbd_triangle_plane",
+            "plane_point": [
+              0.0,
+              0.0,
+              0.728891909122467
+            ],
+            "plane_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "vbd_workset_capacity": 19000
+      },
+      "predicates_fixture": "fixed_native_robots_and_containers",
+      "predicate_frames": 11,
+      "vbd_startup": [
+        {
+          "microstep": 0,
+          "min_height_above_plane_m": 0.04000002145767212,
+          "contacts": 0,
+          "contact_status": 0,
+          "invalid_solver_state": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_above_plane_m": 0.03507351875305176,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        },
+        {
+          "microstep": 2,
+          "min_height_above_plane_m": 0.03333216905593872,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        },
+        {
+          "microstep": 3,
+          "min_height_above_plane_m": 0.031087279319763184,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        },
+        {
+          "microstep": 4,
+          "min_height_above_plane_m": 0.028265774250030518,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        }
+      ],
+      "vbd_contact_samples": [
+        {
+          "tick": 10,
+          "contacts": 1323,
+          "contact_status": 0,
+          "max_correction_m": 0.0024765729904174805,
+          "invalid_solver_state": 0,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 20,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 30,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 40,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 50,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 60,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 70,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 80,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 90,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 100,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        }
+      ],
+      "reference_plane_drop": {
+        "batch": 32,
+        "dt": 0.001,
+        "final": {
+          "tick": 400,
+          "min_z": 0.0,
+          "max_z": 0.0,
+          "contacts": 2,
+          "contact_status": 0,
+          "invalid_solver_state": 0
+        }
+      },
+      "single_environment_plane_drop": {
+        "batch": 1,
+        "dt": 0.001,
+        "final": {
+          "tick": 400,
+          "min_z": 0.0,
+          "max_z": 0.0,
+          "contacts": 2,
+          "contact_status": 0,
+          "invalid_solver_state": 0
+        }
+      }
+    },
+    {
+      "configuration": "fold_clothes_random",
+      "eval_seed": 0,
+      "layout": 0,
+      "status": "runs/robodojo-verified-20261204/paired-scenes/d310f7e9c0227412/robodojo-fold_clothes-fold_clothes_random-0-ed10e6f407/status.json",
+      "status_sha256": "9bf3f8f3b201ae7bf6282880255372aa71dafe164e75b8e4eb2eb7c00e38902e",
+      "native_scene": "runs/robodojo-verified-20261204/paired-scenes/d310f7e9c0227412/robodojo-fold_clothes-fold_clothes_random-0-ed10e6f407/attempt-0001/scene/native.json",
+      "native_scene_record_sha256": "52019de37247cc91974f1d0f489a70c6bb91b5c01dad524b1250223638afbffb",
+      "probe": "runs/robodojo-verified-20261204/paired-scenes/d310f7e9c0227412/robodojo-fold_clothes-fold_clothes_random-0-ed10e6f407/attempt-0001/motrixsim/deformable/gpu-particle-probe.json",
+      "rules": "runs/robodojo-verified-20261204/paired-scenes/d310f7e9c0227412/robodojo-fold_clothes-fold_clothes_random-0-ed10e6f407/attempt-0001/motrixsim/deformable/gpu-particle-rules.json",
+      "scene": "isolated_plane_fixture",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "native_scene_sha256": "4733e81a04ed13dc1b374f9a97e69190a4d6f148a981d8853096d3243eb8fe68",
+      "native_particles_sha256": "4293557a40c5097bd1a755733c2a019c821252c5fc4de1b71783309f9eb11f29",
+      "gpu_positions_sha256": "3bfba8794ab72746a7bc536cef4a758a04ecdd186278c9b11fafc5994ecb9863",
+      "receipt_sha256": "70ae919af89d73b0b62878e14c23fce3d88eb8a6563f404ee11806923d740059",
+      "rule_sha256": "468a309ff19f0e11e9581b238aa38e71b91d396d2e8ebef105fa0d1d782819a5",
+      "original_particle_predicates": 13,
+      "dt": 0.004,
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "labels": {
+        "target": {
+          "points": 8613,
+          "first_index": 0,
+          "material": {
+            "law": "VBD stretch, area and bending",
+            "mass_kg": 86.12999725341797,
+            "triangles": 17056,
+            "source_stretch_shear_bend": [
+              100000000.0,
+              5000.0,
+              5000.0
+            ]
+          },
+          "native_cloth_topology": {
+            "render_points": 8613,
+            "simulation_points": 8613,
+            "springs": 52223,
+            "original_to_solver_sha256": "aa9dc86bfeca2055937ef68c0eac1cc892131cc273f567b16c2e47df57d42a43",
+            "spring_arrays_sha256": "9007ad1688d1d66a01b7ebbc936e75af74da3eb7d54531e0211f3783285459cb",
+            "native_spring_network_bound": false
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 2.644007921218872,
+          "max_shape_change_m": 0.5223603844642639,
+          "min_height_above_probe_plane_m": -0.6159284114837646
+        }
+      },
+      "versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "mpm_materials": [
+        "composed_fixed_corotated",
+        "fixed_corotated"
+      ],
+      "collision": {
+        "contact_distance_m": 0.004000000189989805,
+        "detection_margin_m": 0.00800000037997961,
+        "passes": [
+          {
+            "name": "vbd_triangle_plane",
+            "pair_capacity": 17056,
+            "contact_capacity": 17056
+          }
+        ],
+        "vbd_response_routes": [
+          {
+            "name": "vbd_triangle_plane",
+            "plane_point": [
+              0.0,
+              0.0,
+              0.7289567589759827
+            ],
+            "plane_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "vbd_workset_capacity": 17056
+      },
+      "predicates_fixture": "fixed_native_robots_and_containers",
+      "predicate_frames": 11,
+      "vbd_startup": [
+        {
+          "microstep": 0,
+          "min_height_above_plane_m": 0.04000002145767212,
+          "contacts": 0,
+          "contact_status": 0,
+          "invalid_solver_state": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_above_plane_m": 0.036980271339416504,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        },
+        {
+          "microstep": 2,
+          "min_height_above_plane_m": 0.034488022327423096,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        },
+        {
+          "microstep": 3,
+          "min_height_above_plane_m": 0.03263545036315918,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        },
+        {
+          "microstep": 4,
+          "min_height_above_plane_m": 0.031272709369659424,
+          "contacts": 0,
+          "contact_status": 1,
+          "invalid_solver_state": 1
+        }
+      ],
+      "vbd_contact_samples": [
+        {
+          "tick": 10,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 20,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 30,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 40,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 50,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 60,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 70,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 80,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 90,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 100,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        }
+      ],
+      "reference_plane_drop": {
+        "batch": 32,
+        "dt": 0.001,
+        "final": {
+          "tick": 400,
+          "min_z": 0.0,
+          "max_z": 0.0,
+          "contacts": 2,
+          "contact_status": 0,
+          "invalid_solver_state": 0
+        }
+      },
+      "single_environment_plane_drop": {
+        "batch": 1,
+        "dt": 0.001,
+        "final": {
+          "tick": 400,
+          "min_z": 0.0,
+          "max_z": 0.0,
+          "contacts": 2,
+          "contact_status": 0,
+          "invalid_solver_state": 0
+        }
+      }
+    },
+    {
+      "configuration": "pour_by_language",
+      "eval_seed": 0,
+      "layout": 0,
+      "status": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-pour_by_language-pour_by_language-0-2ae858011a/status.json",
+      "status_sha256": "a3212477e7adbc1f19e231a9db409627242fb191126d3a5f84b76f969b83e7d8",
+      "native_scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-pour_by_language-pour_by_language-0-2ae858011a/attempt-0001/scene/native.json",
+      "native_scene_record_sha256": "6234de133a3dfbb9531eed5419cfb137e3b987b1931294185da8d8bf321d5975",
+      "probe": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-pour_by_language-pour_by_language-0-2ae858011a/attempt-0001/motrixsim/deformable/gpu-particle-probe.json",
+      "rules": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-pour_by_language-pour_by_language-0-2ae858011a/attempt-0001/motrixsim/deformable/gpu-particle-rules.json",
+      "scene": "isolated_plane_fixture",
+      "layout_sha256": "0c09b1d6f354bce19311f066949f445d925913431589c359d267fe2a63f4ef5e",
+      "native_scene_sha256": "e17ad0cca899506059a006f0cec91178efde34a788ef21434709a53f1dbc4774",
+      "native_particles_sha256": "95eabea531131d69df98716b45d767d23e7cff9d349ae77aca41c601162b457d",
+      "gpu_positions_sha256": "0439c45307c2795255dce5bf80d469b46798828cdddfcbdbfa0c4f1df7c49a50",
+      "receipt_sha256": "9185e2e19aed691562ed6423aaed31f243be1c68811f496700b68237695b6722",
+      "rule_sha256": "e6f8a86271c4b7386ab418ef72be2b3f9d09f41cea1ddf6ae5f9c99ff70613bc",
+      "original_particle_predicates": 6,
+      "dt": 0.004,
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "labels": {
+        "wine_0": {
+          "points": 1921,
+          "first_index": 0,
+          "material": {
+            "law": "fixed_corotated_elastic_control",
+            "mass_kg": 0.05186700075864792,
+            "density_kg_m3": 999.999988549762,
+            "native_pbd_material": {
+              "cohesion": 0.004999999888241291,
+              "damping": 0.9900000095367432,
+              "friction": 0.10000000149011612,
+              "gravityScale": 1.0,
+              "surfaceTension": 0.007400000002235174,
+              "viscosity": 0.009100000374019146
+            },
+            "youngs_modulus_pa": 100.0,
+            "poisson_ratio": 0.3,
+            "rest_volume_m3": 2.700000070407987e-08
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 0.05181589350104332,
+          "max_shape_change_m": 0.006439839489758015,
+          "min_height_above_probe_plane_m": -4.351139068603516e-06
+        },
+        "wine_1": {
+          "points": 1921,
+          "first_index": 1921,
+          "material": {
+            "law": "fixed_corotated_elastic_control",
+            "mass_kg": 0.05186700075864792,
+            "density_kg_m3": 999.999988549762,
+            "native_pbd_material": {
+              "cohesion": 0.004999999888241291,
+              "damping": 0.9900000095367432,
+              "friction": 0.10000000149011612,
+              "gravityScale": 1.0,
+              "surfaceTension": 0.007400000002235174,
+              "viscosity": 0.009100000374019146
+            },
+            "youngs_modulus_pa": 100.0,
+            "poisson_ratio": 0.3,
+            "rest_volume_m3": 2.700000070407987e-08
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 0.05181362107396126,
+          "max_shape_change_m": 0.006439703982323408,
+          "min_height_above_probe_plane_m": -4.351139068603516e-06
+        },
+        "wine_2": {
+          "points": 1921,
+          "first_index": 3842,
+          "material": {
+            "law": "fixed_corotated_elastic_control",
+            "mass_kg": 0.05186700075864792,
+            "density_kg_m3": 999.999988549762,
+            "native_pbd_material": {
+              "cohesion": 0.004999999888241291,
+              "damping": 0.9900000095367432,
+              "friction": 0.10000000149011612,
+              "gravityScale": 1.0,
+              "surfaceTension": 0.007400000002235174,
+              "viscosity": 0.009100000374019146
+            },
+            "youngs_modulus_pa": 100.0,
+            "poisson_ratio": 0.3,
+            "rest_volume_m3": 2.700000070407987e-08
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 0.0518166720867157,
+          "max_shape_change_m": 0.006441166624426842,
+          "min_height_above_probe_plane_m": -4.351139068603516e-06
+        }
+      },
+      "versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "mpm_materials": [
+        "composed_fixed_corotated",
+        "fixed_corotated"
+      ],
+      "collision": {
+        "contact_distance_m": 0.0020000000949949026,
+        "detection_margin_m": 0.0024999999441206455,
+        "passes": [
+          {
+            "name": "mpm_grid_plane.g0",
+            "pair_capacity": 73500,
+            "contact_capacity": 73500
+          },
+          {
+            "name": "mpm_grid_box.g0",
+            "pair_capacity": 73500,
+            "contact_capacity": 73500
+          },
+          {
+            "name": "mpm_grid_plane.g1",
+            "pair_capacity": 73500,
+            "contact_capacity": 73500
+          },
+          {
+            "name": "mpm_grid_box.g1",
+            "pair_capacity": 73500,
+            "contact_capacity": 73500
+          },
+          {
+            "name": "mpm_grid_plane.g2",
+            "pair_capacity": 73500,
+            "contact_capacity": 73500
+          },
+          {
+            "name": "mpm_grid_box.g2",
+            "pair_capacity": 73500,
+            "contact_capacity": 73500
+          }
+        ]
+      },
+      "predicates_fixture": "fixed_native_robots_and_containers",
+      "predicate_frames": 11
+    },
+    {
+      "configuration": "pour_liquid_into_cup",
+      "eval_seed": 0,
+      "layout": 0,
+      "status": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/status.json",
+      "status_sha256": "772d14803645c1759a3b8745f0223f9978db8243c4c3004377a1c737971bfd9f",
+      "native_scene": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/attempt-0001/scene/native.json",
+      "native_scene_record_sha256": "f0f680026e8e7e60b7dd6d12374bb04cea4a1c5505e61cd5149eb1059df998f9",
+      "probe": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/attempt-0001/motrixsim/deformable/gpu-particle-probe.json",
+      "rules": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/attempt-0001/motrixsim/deformable/gpu-particle-rules.json",
+      "scene": "isolated_plane_fixture",
+      "layout_sha256": "7a264438d63b8918e96e93b75295489fb71fb7ac98811f0cb09ff3d37e6b0da1",
+      "native_scene_sha256": "3a1e0b788df98d44f6fd47fb3ed1e41142f4f9bffc431ddc9158c4e658df6465",
+      "native_particles_sha256": "6346c3418de5599486e50333bc6b2b82d8683c1696566e3a29f7b4a06493d4d9",
+      "gpu_positions_sha256": "e600033df006310c6feb70d5de3d7f8eec737f8064d2ec134d94ae2c69a0376a",
+      "receipt_sha256": "d2d8691035022472d5e3f4170b5b66fd046450539531da4ceaa572334f29eebd",
+      "rule_sha256": "c780bc6519fc5f4939b87a375ca9ece33b1996cfa69c7bd8aae53e5de7da95c7",
+      "original_particle_predicates": 1,
+      "dt": 0.004,
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "labels": {
+        "wine": {
+          "points": 6072,
+          "first_index": 0,
+          "material": {
+            "law": "fixed_corotated_elastic_control",
+            "mass_kg": 0.16394400596618652,
+            "density_kg_m3": 1000.00001031458,
+            "native_pbd_material": {
+              "cohesion": 0.004999999888241291,
+              "damping": 0.9900000095367432,
+              "friction": 0.10000000149011612,
+              "gravityScale": 1.0,
+              "surfaceTension": 0.007400000002235174,
+              "viscosity": 0.009100000374019146
+            },
+            "youngs_modulus_pa": 100.0,
+            "poisson_ratio": 0.3,
+            "rest_volume_m3": 2.700000070407987e-08
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 0.20830658078193665,
+          "max_shape_change_m": 0.17005600035190582,
+          "min_height_above_probe_plane_m": -5.662441253662109e-06
+        }
+      },
+      "versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "mpm_materials": [
+        "composed_fixed_corotated",
+        "fixed_corotated"
+      ],
+      "collision": {
+        "contact_distance_m": 0.0020000000949949026,
+        "detection_margin_m": 0.0024999999441206455,
+        "passes": [
+          {
+            "name": "mpm_grid_plane.g0",
+            "pair_capacity": 846032,
+            "contact_capacity": 846032
+          },
+          {
+            "name": "mpm_grid_box.g0",
+            "pair_capacity": 846032,
+            "contact_capacity": 846032
+          }
+        ]
+      },
+      "predicates_fixture": "fixed_native_robots_and_containers",
+      "predicate_frames": 11
+    },
+    {
+      "configuration": "pour_liquid_into_cup_random",
+      "eval_seed": 0,
+      "layout": 0,
+      "status": "runs/robodojo-verified-20261204/paired-scenes/d6a3c56572f7f9e1/robodojo-pour_liquid_into_cup-pour_liquid_into_cup_random-0-c4fdf862aa/status.json",
+      "status_sha256": "de7a9c360c6bf9f2cc23bc40e2871aba2997e9714f2ae1e4bcb5e79caf8612a3",
+      "native_scene": "runs/robodojo-verified-20261204/paired-scenes/d6a3c56572f7f9e1/robodojo-pour_liquid_into_cup-pour_liquid_into_cup_random-0-c4fdf862aa/attempt-0001/scene/native.json",
+      "native_scene_record_sha256": "1f91e388505fe7b165784db87aeb3b37557a3f542b28a062c3ec1ce9fcc70525",
+      "probe": "runs/robodojo-verified-20261204/paired-scenes/d6a3c56572f7f9e1/robodojo-pour_liquid_into_cup-pour_liquid_into_cup_random-0-c4fdf862aa/attempt-0001/motrixsim/deformable/gpu-particle-probe.json",
+      "rules": "runs/robodojo-verified-20261204/paired-scenes/d6a3c56572f7f9e1/robodojo-pour_liquid_into_cup-pour_liquid_into_cup_random-0-c4fdf862aa/attempt-0001/motrixsim/deformable/gpu-particle-rules.json",
+      "scene": "isolated_plane_fixture",
+      "layout_sha256": "6f84ff4c51d51172de1a56e3b19c552c892551eda17ea6618580ec0cb89a79c1",
+      "native_scene_sha256": "1435cc89a9fe202f67a45baaa1c23a740371ba527aa1666a3f4b8c27288acc91",
+      "native_particles_sha256": "044dcc0889d57bd17d85351a7abe78dcc28d3dadff771c550e45f7dfe1ef0fec",
+      "gpu_positions_sha256": "0f51077bff08a975b1dbe3794228431d7cb728ffaa977cac19924723773f5c41",
+      "receipt_sha256": "74bf909f8b5d06a3758ff2ebdf5f920d83fbe6da70dee1e60b4c40c30f46b7e8",
+      "rule_sha256": "d8770b23a3ab768e7a449312ba01b994a8ade242922591555d86639f1d1b18ad",
+      "original_particle_predicates": 1,
+      "dt": 0.004,
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "labels": {
+        "wine": {
+          "points": 6072,
+          "first_index": 0,
+          "material": {
+            "law": "fixed_corotated_elastic_control",
+            "mass_kg": 0.16394400596618652,
+            "density_kg_m3": 1000.00001031458,
+            "native_pbd_material": {
+              "cohesion": 0.004999999888241291,
+              "damping": 0.9900000095367432,
+              "friction": 0.10000000149011612,
+              "gravityScale": 1.0,
+              "surfaceTension": 0.007400000002235174,
+              "viscosity": 0.009100000374019146
+            },
+            "youngs_modulus_pa": 100.0,
+            "poisson_ratio": 0.3,
+            "rest_volume_m3": 2.700000070407987e-08
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 0.8869165778160095,
+          "max_shape_change_m": 0.7318776845932007,
+          "min_height_above_probe_plane_m": -5.467794835567474e-06
+        }
+      },
+      "versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "mpm_materials": [
+        "composed_fixed_corotated",
+        "fixed_corotated"
+      ],
+      "collision": {
+        "contact_distance_m": 0.0020000000949949026,
+        "detection_margin_m": 0.0024999999441206455,
+        "passes": [
+          {
+            "name": "mpm_grid_plane.g0",
+            "pair_capacity": 1819235,
+            "contact_capacity": 1819235
+          },
+          {
+            "name": "mpm_grid_box.g0",
+            "pair_capacity": 1819235,
+            "contact_capacity": 1819235
+          }
+        ]
+      },
+      "predicates_fixture": "fixed_native_robots_and_containers",
+      "predicate_frames": 11
+    }
+  ]
+}

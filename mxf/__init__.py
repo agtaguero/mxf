@@ -1,1 +1,1 @@
-"""LIBERO Spatial benchmark port to MotrixSim."""
+"""Paired native and MotrixSim robot benchmark evaluations."""

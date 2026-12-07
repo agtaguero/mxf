@@ -1,0 +1,1361 @@
+{
+  "schema": "mxf.robodojo.object-imports.v1",
+  "source": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+  "assets": "7289160159f99f9a65d3dc56921b053e14676326",
+  "inventory_sha256": "09d0cfbc77b5883a2273a80332b960d59ec879fc1beca54c5da12a317cf7c152",
+  "versions": {
+    "motrixsim": "1.0.0",
+    "usd2msd": "1.0.0",
+    "usd-core": "25.11",
+    "camera_materials": {
+      "Metals/Aluminum_Anodized.mdl": "5469bfef01fbd8c4b1784ed90884a29d93eb68ce6f27a8ae61803411ea3fb713",
+      "Metals/Aluminum_Anodized/Aluminum_Anodized_BaseColor.png": "d1d042502d7d94bca13cee10c63ab5b3801fb0a46e26d79169e13f5b9c7b5a31",
+      "Metals/Aluminum_Anodized/Aluminum_Anodized_ORM.png": "768f2dbb4f702a9624b912b431efd1a6a8e0ff3e93744cf54f3866ef8f7986e9",
+      "Metals/Aluminum_Anodized/Aluminum_Anodized_Normal.png": "6dc1cb1b23a9abd766188a85ccbad1a2639d0a9a334f284e359c6c5d4438608e",
+      "Metals/Aluminum_Cast.mdl": "78c3edb2398c7a48618ebe011a9a9d09802e56e1af041ea7797b115f934bce53",
+      "Metals/Aluminum_Cast/Aluminum_Cast_BaseColor.png": "03ab7494d37e1f6551a26894628c5fe03a65b4d85a09ed11337e184852a580b3",
+      "Metals/Aluminum_Cast/Aluminum_Cast_ORM.png": "571eba5a99da444b681609a722a29914490c6dae45d230dac471a45875211a4c",
+      "Metals/Aluminum_Cast/Aluminum_Cast_N.png": "812c0161ea14abc581cb35c47b33dc6005c089f8e82dca6cb4dd4832deb0556c",
+      "Plastics/Plastic_ABS.mdl": "996caa235e62010e15fcf8c820ffdf502a3c276fc416d3f95298e325adf44616"
+    }
+  },
+  "importer": {
+    "__init__.py": "7ac7eb2335928b1621522d6d952fea30f564701a00f148d22ce420882e1ff14d",
+    "records.py": "f3e9dd2c0721518cae2f65daf2bd99cadd7edb15de4649fda362635c9ebf943d",
+    "workstation_memory.py": "a05da9524de0563a942d8332439596e756e2ddf0054c068fcb1f45591d07c4a3",
+    "robodojo_assets.py": "f6b5b3f79775640b35427c6ede3cdd738781c065f16908eb692196a913ccb7b6",
+    "robodojo_materials.py": "14e6f752fc200d858c4acd922d38094da7c4f770bc7953c37b7babcfed42a5bc",
+    "robodojo_mdl.py": "be067c2d3d92fbedd1345dacd87cb9e1f187616bd2138690adf62c93256fc657",
+    "robodojo_conformance.py": "38e04932569ce2e4b88f6f96cef1c0e0aefcf5c3dca3a2ef0266ddd278ebb7e4",
+    "robocasa_conformance.py": "49f6bf565f60158253b458a72f2650bf444868ffb4dac8bdbf446e3243284f4a",
+    "robodojo_rigid.py": "70d405b7ec4ce869acf4e71f802cbb9c80ad0a1c4e84eb00c456768ac49d237a",
+    "robodojo_reward.py": "4d2c14e191dd89bc4753798260e943fdf803a409e6235dd9b5f7cc3dfbe21a2c",
+    "robodojo_views.py": "becc0db5e686be1a65adf0525a6b72ac2b2640e552185d81525c769b66b5d3eb",
+    "robodojo_verified.py": "1aaf8393074c94b2e9b476129cdecbfbae7b0bf38b2c7a850da546d6b0884958"
+  },
+  "available": 724,
+  "recipe_sha256": "54fdc1ed4b0f6648663620d6dafa4a149706e7913b88f4a141ebe44869a78d9c",
+  "receipt_directory": "../../runs/robodojo-verified-20261204/object-imports/54fdc1ed4b0f6648",
+  "tested": 4,
+  "status_counts": {
+    "compiled": 4
+  },
+  "objects": {
+    "Assets/Object/RoboDojo/Dynamic/conveyor/00000/object.usdz": {
+      "asset": "Assets/Object/RoboDojo/Dynamic/conveyor/00000/object.usdz",
+      "sha256": "ebde63388f344570acce9b7b06c30b2d48461ecd83d53cea54de5eded105be07",
+      "status": "compiled",
+      "native_meshes": 4,
+      "mesh_buffers_compared": 4,
+      "analytical_primitives": {},
+      "source_gltf_materials": 0,
+      "target_geometries": 14,
+      "source_triangles": 722934,
+      "triangles_in_matching_meshes": 722934,
+      "matching_triangle_topology_meshes": 4,
+      "meshes_with_source_uvs": 4,
+      "matching_triangle_uv_meshes": 4,
+      "mesh_differences": [],
+      "gltf_materials_checked": 0,
+      "gltf_texture_bindings": 0,
+      "unverified_shader_inputs": [],
+      "packaged_texture_hashes": [
+        "9eb119f4698d7b35085d767646406f37ec129174181477dbc317fc9a7f2994d1",
+        "a96065ce7161751c6e914e48ca433272a7773e4765cd177612c4144c94b5684c",
+        "cd01537d9daf0c3e85bfcf6305a9fed9e5adf04b6d30da28161cc5ac357436e9"
+      ],
+      "compiled_texture_hashes": [
+        "9eb119f4698d7b35085d767646406f37ec129174181477dbc317fc9a7f2994d1",
+        "a96065ce7161751c6e914e48ca433272a7773e4765cd177612c4144c94b5684c",
+        "cd01537d9daf0c3e85bfcf6305a9fed9e5adf04b6d30da28161cc5ac357436e9"
+      ],
+      "peak_rss_kib": 998412,
+      "worker_exit": 0,
+      "timeout": false,
+      "wall_seconds": 4.1508865610085195,
+      "cpu_seconds": 3.4701,
+      "receipt_sha256": "c5f477ac6bc002372717400b08c371a32b380ff4000ec2b79714c09200ae0b3e"
+    },
+    "Assets/Object/RoboDojo/Dynamic/conveyor/00001/object.usdz": {
+      "asset": "Assets/Object/RoboDojo/Dynamic/conveyor/00001/object.usdz",
+      "sha256": "0aae06620ed290d1204ce4fc32cbdd2ec42027fe94d99d545b5d5a9c03ede612",
+      "status": "compiled",
+      "native_meshes": 4,
+      "mesh_buffers_compared": 4,
+      "analytical_primitives": {},
+      "source_gltf_materials": 0,
+      "target_geometries": 14,
+      "source_triangles": 722934,
+      "triangles_in_matching_meshes": 722934,
+      "matching_triangle_topology_meshes": 4,
+      "meshes_with_source_uvs": 4,
+      "matching_triangle_uv_meshes": 4,
+      "mesh_differences": [],
+      "gltf_materials_checked": 0,
+      "gltf_texture_bindings": 0,
+      "unverified_shader_inputs": [],
+      "packaged_texture_hashes": [
+        "9eb119f4698d7b35085d767646406f37ec129174181477dbc317fc9a7f2994d1",
+        "a96065ce7161751c6e914e48ca433272a7773e4765cd177612c4144c94b5684c",
+        "cd01537d9daf0c3e85bfcf6305a9fed9e5adf04b6d30da28161cc5ac357436e9"
+      ],
+      "compiled_texture_hashes": [
+        "9eb119f4698d7b35085d767646406f37ec129174181477dbc317fc9a7f2994d1",
+        "a96065ce7161751c6e914e48ca433272a7773e4765cd177612c4144c94b5684c",
+        "cd01537d9daf0c3e85bfcf6305a9fed9e5adf04b6d30da28161cc5ac357436e9"
+      ],
+      "peak_rss_kib": 983268,
+      "worker_exit": 0,
+      "timeout": false,
+      "wall_seconds": 4.085554990990204,
+      "cpu_seconds": 3.455889,
+      "receipt_sha256": "2622cad5b8d2c78a82f4f2b791ed0045afd430fead2fe8c6127277d2526131eb"
+    },
+    "Assets/Object/RoboDojo/Rigid/car/00001/object.usdz": {
+      "asset": "Assets/Object/RoboDojo/Rigid/car/00001/object.usdz",
+      "sha256": "e2d18b2b5350add0718ad3a07fd4324ba02fe4ab9cf00a81ef699dcf9b7dbc25",
+      "status": "compiled",
+      "native_meshes": 2,
+      "mesh_buffers_compared": 2,
+      "analytical_primitives": {},
+      "source_gltf_materials": 6,
+      "target_geometries": 8,
+      "source_triangles": 83432,
+      "triangles_in_matching_meshes": 83432,
+      "matching_triangle_topology_meshes": 2,
+      "meshes_with_source_uvs": 2,
+      "matching_triangle_uv_meshes": 2,
+      "mesh_differences": [],
+      "gltf_materials_checked": 6,
+      "gltf_texture_bindings": 7,
+      "unverified_shader_inputs": [],
+      "packaged_texture_hashes": [
+        "1ebe7985956884b924b5ad788a27b4d809166a787d801cb5e4fa418839f65209",
+        "2e0e704f32a4bc54cd43a0f6b2633c3aea794256ea61f768c5d6887d8b209f95",
+        "69b4a5bde8ee941da3c3337998a6e27dc5620c1654a25df169bee32551372296",
+        "83297ad6976db095b3fa33b02960d80e6f10f267474a25d3f9b71cf2f384d3d0",
+        "885dd1b9e3d4e181c41a599b3bae1c086d078786d1f58ffb5753441441955dc2"
+      ],
+      "compiled_texture_hashes": [
+        "1ebe7985956884b924b5ad788a27b4d809166a787d801cb5e4fa418839f65209",
+        "2e0e704f32a4bc54cd43a0f6b2633c3aea794256ea61f768c5d6887d8b209f95",
+        "69b4a5bde8ee941da3c3337998a6e27dc5620c1654a25df169bee32551372296",
+        "83297ad6976db095b3fa33b02960d80e6f10f267474a25d3f9b71cf2f384d3d0",
+        "885dd1b9e3d4e181c41a599b3bae1c086d078786d1f58ffb5753441441955dc2"
+      ],
+      "peak_rss_kib": 235404,
+      "worker_exit": 0,
+      "timeout": false,
+      "wall_seconds": 0.39781350700650364,
+      "cpu_seconds": 0.367733,
+      "receipt_sha256": "58226b3c160eff9e746a137d3010ae5b70827844a1a6fe951f4163986314ebdb"
+    },
+    "Assets/Object/RoboDojo/Rigid/car/00005/object.usdz": {
+      "asset": "Assets/Object/RoboDojo/Rigid/car/00005/object.usdz",
+      "sha256": "1ef9c2360520d3439966a6f17299bc281bf2b15148f0e23e2bf8751f66731d81",
+      "status": "compiled",
+      "native_meshes": 2,
+      "mesh_buffers_compared": 2,
+      "analytical_primitives": {},
+      "source_gltf_materials": 23,
+      "target_geometries": 25,
+      "source_triangles": 1270072,
+      "triangles_in_matching_meshes": 1270072,
+      "matching_triangle_topology_meshes": 2,
+      "meshes_with_source_uvs": 2,
+      "matching_triangle_uv_meshes": 2,
+      "mesh_differences": [],
+      "gltf_materials_checked": 23,
+      "gltf_texture_bindings": 13,
+      "unverified_shader_inputs": [
+        "per_texture_transform"
+      ],
+      "packaged_texture_hashes": [
+        "17b2a8a18845abf18c56e356d1280b087e2ddee57c5e1aa20b16f16fd6bba041",
+        "203cd57eb8b4946d2fcdcee1c1be71004d38dab7baa121c916d47359ed3b8f05",
+        "5310401aa6b010984c0daff586e8c8ac88959cce0f260de6687b0eec9112cd9e",
+        "70782a981132b451b8441a87e420993a1e2f6c44be4eef407f633cb2b3025cdf",
+        "719f95f111a84146b3f42b3eac6c1cdd7f175812fea1542316e507d065540c70",
+        "760c408fc650c1c0386b92c4a74ec053495cb057db5ce26e3bde2ec51b3e6d87",
+        "7e6de0013158bbfd47eb28b6579c439bc01b062af00fa3ddf5ce39b82628737b",
+        "a75204ac2c7a827970b545f299998c7c7834ee681b7dabe7d8f069328ae41546",
+        "a903bfe23aa4fc89706c0166614f542f5dc7ab0a59d5b49188efb5853217a3af",
+        "b691ec54da4fe112898d6f830be0f41897e2dcef535f26a3ebc1ce6daae35e4d",
+        "f5725cf6a9155978b30f8c02dcbde2d4738b58772707712397ae064bd3bc7ee5"
+      ],
+      "compiled_texture_hashes": [
+        "17b2a8a18845abf18c56e356d1280b087e2ddee57c5e1aa20b16f16fd6bba041",
+        "203cd57eb8b4946d2fcdcee1c1be71004d38dab7baa121c916d47359ed3b8f05",
+        "5310401aa6b010984c0daff586e8c8ac88959cce0f260de6687b0eec9112cd9e",
+        "70782a981132b451b8441a87e420993a1e2f6c44be4eef407f633cb2b3025cdf",
+        "719f95f111a84146b3f42b3eac6c1cdd7f175812fea1542316e507d065540c70",
+        "760c408fc650c1c0386b92c4a74ec053495cb057db5ce26e3bde2ec51b3e6d87",
+        "7e6de0013158bbfd47eb28b6579c439bc01b062af00fa3ddf5ce39b82628737b",
+        "a75204ac2c7a827970b545f299998c7c7834ee681b7dabe7d8f069328ae41546",
+        "a903bfe23aa4fc89706c0166614f542f5dc7ab0a59d5b49188efb5853217a3af",
+        "b691ec54da4fe112898d6f830be0f41897e2dcef535f26a3ebc1ce6daae35e4d",
+        "f5725cf6a9155978b30f8c02dcbde2d4738b58772707712397ae064bd3bc7ee5"
+      ],
+      "peak_rss_kib": 1068376,
+      "worker_exit": 0,
+      "timeout": false,
+      "wall_seconds": 2.9815077090024715,
+      "cpu_seconds": 5.5493939999999995,
+      "receipt_sha256": "5f5ac9ce38eb708c6ddf3083e9a8198ce1288748ed1d9d1a32f60dcb75887bb4"
+    }
+  },
+  "variants": [
+    {
+      "configuration": "align_blocks",
+      "eval_seed": 0,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "align_blocks",
+      "eval_seed": 1,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "align_blocks",
+      "eval_seed": 2,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "arrange_largest_number",
+      "eval_seed": 0,
+      "referenced": 31,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "arrange_largest_number",
+      "eval_seed": 1,
+      "referenced": 32,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "arrange_largest_number",
+      "eval_seed": 2,
+      "referenced": 32,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "arrange_largest_number_random",
+      "eval_seed": 0,
+      "referenced": 192,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "arrange_largest_number_random",
+      "eval_seed": 1,
+      "referenced": 199,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "arrange_largest_number_random",
+      "eval_seed": 2,
+      "referenced": 193,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "build_tower",
+      "eval_seed": 0,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "build_tower",
+      "eval_seed": 1,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "build_tower",
+      "eval_seed": 2,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "classify_objects",
+      "eval_seed": 0,
+      "referenced": 20,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "classify_objects",
+      "eval_seed": 1,
+      "referenced": 20,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "classify_objects",
+      "eval_seed": 2,
+      "referenced": 20,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "classify_objects_by_language",
+      "eval_seed": 0,
+      "referenced": 27,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "classify_objects_by_language",
+      "eval_seed": 1,
+      "referenced": 27,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "classify_objects_by_language",
+      "eval_seed": 2,
+      "referenced": 27,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "cover_blocks",
+      "eval_seed": 0,
+      "referenced": 5,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "cover_blocks",
+      "eval_seed": 1,
+      "referenced": 5,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "cover_blocks",
+      "eval_seed": 2,
+      "referenced": 5,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "deposit_coin",
+      "eval_seed": 0,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "deposit_coin",
+      "eval_seed": 1,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "deposit_coin",
+      "eval_seed": 2,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fasten_screws",
+      "eval_seed": 0,
+      "referenced": 11,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fasten_screws",
+      "eval_seed": 1,
+      "referenced": 11,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fasten_screws",
+      "eval_seed": 2,
+      "referenced": 11,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fill_egg_holder",
+      "eval_seed": 0,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fill_egg_holder",
+      "eval_seed": 1,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fill_egg_holder",
+      "eval_seed": 2,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fill_pen_holder",
+      "eval_seed": 0,
+      "referenced": 7,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fill_pen_holder",
+      "eval_seed": 1,
+      "referenced": 7,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fill_pen_holder",
+      "eval_seed": 2,
+      "referenced": 7,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fold_clothes",
+      "eval_seed": 0,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fold_clothes",
+      "eval_seed": 1,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fold_clothes",
+      "eval_seed": 2,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fold_clothes_random",
+      "eval_seed": 0,
+      "referenced": 173,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fold_clothes_random",
+      "eval_seed": 1,
+      "referenced": 178,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "fold_clothes_random",
+      "eval_seed": 2,
+      "referenced": 172,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "general_pickup",
+      "eval_seed": 0,
+      "referenced": 182,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "general_pickup",
+      "eval_seed": 1,
+      "referenced": 192,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "general_pickup",
+      "eval_seed": 2,
+      "referenced": 192,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "hang_mugs",
+      "eval_seed": 0,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "hang_mugs",
+      "eval_seed": 1,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "hang_mugs",
+      "eval_seed": 2,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "hang_mugs_random",
+      "eval_seed": 0,
+      "referenced": 175,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "hang_mugs_random",
+      "eval_seed": 1,
+      "referenced": 179,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "hang_mugs_random",
+      "eval_seed": 2,
+      "referenced": 176,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "imitate_sorting_sequence",
+      "eval_seed": 0,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "imitate_sorting_sequence",
+      "eval_seed": 1,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "imitate_sorting_sequence",
+      "eval_seed": 2,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "insert_key",
+      "eval_seed": 0,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "insert_key",
+      "eval_seed": 1,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "insert_key",
+      "eval_seed": 2,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "insert_tubes",
+      "eval_seed": 0,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "insert_tubes",
+      "eval_seed": 1,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "insert_tubes",
+      "eval_seed": 2,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_kong",
+      "eval_seed": 0,
+      "referenced": 43,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_kong",
+      "eval_seed": 1,
+      "referenced": 43,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_kong",
+      "eval_seed": 2,
+      "referenced": 43,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_toast",
+      "eval_seed": 0,
+      "referenced": 5,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_toast",
+      "eval_seed": 1,
+      "referenced": 5,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_toast",
+      "eval_seed": 2,
+      "referenced": 5,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_toast_random",
+      "eval_seed": 0,
+      "referenced": 173,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_toast_random",
+      "eval_seed": 1,
+      "referenced": 167,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "make_toast_random",
+      "eval_seed": 2,
+      "referenced": 163,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "match_and_pick_from_conveyor",
+      "eval_seed": 0,
+      "referenced": 12,
+      "compiled": 1,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "match_and_pick_from_conveyor",
+      "eval_seed": 1,
+      "referenced": 11,
+      "compiled": 1,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "match_and_pick_from_conveyor",
+      "eval_seed": 2,
+      "referenced": 11,
+      "compiled": 1,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "organize_table",
+      "eval_seed": 0,
+      "referenced": 19,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "organize_table",
+      "eval_seed": 1,
+      "referenced": 19,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "organize_table",
+      "eval_seed": 2,
+      "referenced": 19,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pack_objects_into_box",
+      "eval_seed": 0,
+      "referenced": 22,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pack_objects_into_box",
+      "eval_seed": 1,
+      "referenced": 22,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pack_objects_into_box",
+      "eval_seed": 2,
+      "referenced": 22,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pack_objects_into_box_random",
+      "eval_seed": 0,
+      "referenced": 21,
+      "compiled": 2,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pack_objects_into_box_random",
+      "eval_seed": 1,
+      "referenced": 22,
+      "compiled": 2,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pack_objects_into_box_random",
+      "eval_seed": 2,
+      "referenced": 22,
+      "compiled": 2,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pick_from_conveyor_by_image",
+      "eval_seed": 0,
+      "referenced": 32,
+      "compiled": 1,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pick_from_conveyor_by_image",
+      "eval_seed": 1,
+      "referenced": 33,
+      "compiled": 1,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pick_from_conveyor_by_image",
+      "eval_seed": 2,
+      "referenced": 33,
+      "compiled": 1,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_Xylophone",
+      "eval_seed": 0,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_Xylophone",
+      "eval_seed": 1,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_Xylophone",
+      "eval_seed": 2,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_stacking_toy",
+      "eval_seed": 0,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_stacking_toy",
+      "eval_seed": 1,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_stacking_toy",
+      "eval_seed": 2,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_tic_tac_toe",
+      "eval_seed": 0,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_tic_tac_toe",
+      "eval_seed": 1,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "play_tic_tac_toe",
+      "eval_seed": 2,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "plug_in_charger",
+      "eval_seed": 0,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "plug_in_charger",
+      "eval_seed": 1,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "plug_in_charger",
+      "eval_seed": 2,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_balls_into_vase",
+      "eval_seed": 0,
+      "referenced": 8,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_balls_into_vase",
+      "eval_seed": 1,
+      "referenced": 8,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_balls_into_vase",
+      "eval_seed": 2,
+      "referenced": 8,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_by_language",
+      "eval_seed": 0,
+      "referenced": 10,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_by_language",
+      "eval_seed": 1,
+      "referenced": 10,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_by_language",
+      "eval_seed": 2,
+      "referenced": 10,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_liquid_into_cup",
+      "eval_seed": 0,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_liquid_into_cup",
+      "eval_seed": 1,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_liquid_into_cup",
+      "eval_seed": 2,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_liquid_into_cup_random",
+      "eval_seed": 0,
+      "referenced": 150,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_liquid_into_cup_random",
+      "eval_seed": 1,
+      "referenced": 162,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "pour_liquid_into_cup_random",
+      "eval_seed": 2,
+      "referenced": 154,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "press_by_number",
+      "eval_seed": 0,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "press_by_number",
+      "eval_seed": 1,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "press_by_number",
+      "eval_seed": 2,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "push_T",
+      "eval_seed": 0,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "push_T",
+      "eval_seed": 1,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "push_T",
+      "eval_seed": 2,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "push_T_random",
+      "eval_seed": 0,
+      "referenced": 163,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "push_T_random",
+      "eval_seed": 1,
+      "referenced": 164,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "push_T_random",
+      "eval_seed": 2,
+      "referenced": 165,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "put_bottles_into_dustbin",
+      "eval_seed": 0,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "put_bottles_into_dustbin",
+      "eval_seed": 1,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "put_bottles_into_dustbin",
+      "eval_seed": 2,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "solve_equation",
+      "eval_seed": 0,
+      "referenced": 37,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "solve_equation",
+      "eval_seed": 1,
+      "referenced": 37,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "solve_equation",
+      "eval_seed": 2,
+      "referenced": 37,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size",
+      "eval_seed": 0,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size",
+      "eval_seed": 1,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size",
+      "eval_seed": 2,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size_random",
+      "eval_seed": 0,
+      "referenced": 173,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size_random",
+      "eval_seed": 1,
+      "referenced": 177,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sort_nesting_dolls_by_size_random",
+      "eval_seed": 2,
+      "referenced": 179,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks",
+      "eval_seed": 0,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks",
+      "eval_seed": 1,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks",
+      "eval_seed": 2,
+      "referenced": 16,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks_by_language",
+      "eval_seed": 0,
+      "referenced": 7,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks_by_language",
+      "eval_seed": 1,
+      "referenced": 7,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks_by_language",
+      "eval_seed": 2,
+      "referenced": 7,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks_random",
+      "eval_seed": 0,
+      "referenced": 183,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks_random",
+      "eval_seed": 1,
+      "referenced": 183,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_blocks_random",
+      "eval_seed": 2,
+      "referenced": 182,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_bowls",
+      "eval_seed": 0,
+      "referenced": 9,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_bowls",
+      "eval_seed": 1,
+      "referenced": 9,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_bowls",
+      "eval_seed": 2,
+      "referenced": 9,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_bowls_random",
+      "eval_seed": 0,
+      "referenced": 172,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_bowls_random",
+      "eval_seed": 1,
+      "referenced": 170,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "stack_bowls_random",
+      "eval_seed": 2,
+      "referenced": 170,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_laptop_and_headphones",
+      "eval_seed": 0,
+      "referenced": 10,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_laptop_and_headphones",
+      "eval_seed": 1,
+      "referenced": 10,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_laptop_and_headphones",
+      "eval_seed": 2,
+      "referenced": 10,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_laptop_and_headphones_random",
+      "eval_seed": 0,
+      "referenced": 158,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_laptop_and_headphones_random",
+      "eval_seed": 1,
+      "referenced": 161,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_laptop_and_headphones_random",
+      "eval_seed": 2,
+      "referenced": 157,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_tools_in_toolbox",
+      "eval_seed": 0,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_tools_in_toolbox",
+      "eval_seed": 1,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "store_tools_in_toolbox",
+      "eval_seed": 2,
+      "referenced": 6,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "swap_T",
+      "eval_seed": 0,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "swap_T",
+      "eval_seed": 1,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "swap_T",
+      "eval_seed": 2,
+      "referenced": 3,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "swap_blocks",
+      "eval_seed": 0,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "swap_blocks",
+      "eval_seed": 1,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "swap_blocks",
+      "eval_seed": 2,
+      "referenced": 4,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sweep_blocks",
+      "eval_seed": 0,
+      "referenced": 13,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sweep_blocks",
+      "eval_seed": 1,
+      "referenced": 13,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sweep_blocks",
+      "eval_seed": 2,
+      "referenced": 13,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sweep_blocks_random",
+      "eval_seed": 0,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sweep_blocks_random",
+      "eval_seed": 1,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    },
+    {
+      "configuration": "sweep_blocks_random",
+      "eval_seed": 2,
+      "referenced": 12,
+      "compiled": 0,
+      "mesh_differences": 0
+    }
+  ],
+  "memory_limit_bytes": 3221225472,
+  "after_worker_exit": {
+    "coordinator_rss_kib": 52052,
+    "scope_anon_bytes": 36294656,
+    "scope_swap_bytes": 0,
+    "scope_swap_peak_bytes": 0,
+    "scope_current_bytes": 1086160896,
+    "scope_peak_bytes": 2001510400,
+    "scope_memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "mxf.robodojo.native-convex-regression.v1",
+  "source_revision": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "task": "organize_table",
+  "eval_seed": 0,
+  "layout_sha256": "cd6d072a7445eb95c0b33df67f4b2e99ff14f051e0186c4200c9fb0b75de41e6",
+  "source_scene": {
+    "path": "runs/robodojo-verified-20261204/paired-scenes/96b3fe8618db1969/robodojo-organize_table-organize_table-0-dd2710b436/attempt-0001/scene/native.json",
+    "sha256": "c26ac2981f23d8c59d85f97e8e4e8c779987fe159f4510e861ae9aa291840ea4"
+  },
+  "original_hulls": {
+    "path": "runs/robodojo-verified-20261204/paired-scenes/96b3fe8618db1969/robodojo-organize_table-organize_table-0-dd2710b436/attempt-0001/scene/native-collision-hulls.npz",
+    "sha256": "bced98942fac2c9c753cddd9e01bdb76a44ad9d62033b6e4294d4a38a15f383d"
+  },
+  "interrupted_worker_memory": {
+    "path": "runs/robodojo-verified-20261204/paired-scenes/96b3fe8618db1969/robodojo-organize_table-organize_table-0-dd2710b436/attempt-0001.memory.json",
+    "sha256": "d19df3aa4779d1ffcd395ade910e76a672c0998b38fa302fcfe5f17f72baadb4"
+  },
+  "native_prim": "/World/envs/env_0/rigid/alarm/alarm_0_2/collision/model",
+  "native_hull_sha256": "258a5e2324cacb589317cd36cfb4b829b1f7d0ca79dbed85ab16ed8f5c20c204",
+  "source_vertices": 8,
+  "source_fan_triangles": 12,
+  "linear_transform_row_vectors": [
+    [
+      0.9999999867805285,
+      -5.421850908562942e-06,
+      -0.00016251014874251582
+    ],
+    [
+      5.306983869392186e-06,
+      0.9999997501871942,
+      -0.0007068220316110985
+    ],
+    [
+      0.0001625139404290624,
+      0.000706821159826454,
+      0.9999997369964997
+    ]
+  ],
+  "non_supporting_fan_triangles": 2,
+  "max_original_vertex_outside_fan_plane_m": 0.0008585074526353494,
+  "solver_input_geometry": {
+    "implementation": {
+      "path": "mxf/robodojo_convex_cover.py",
+      "sha256": "2ca10fc277a32cf593461856f074641fb0f0114b38a6eb7c17ec4da31ca05f9b"
+    },
+    "supporting_triangles": 12,
+    "box_colliders": 179,
+    "compute_seconds": 0.08369000999664422,
+    "reported_max_outward_error_m": 0.0004996683417301057,
+    "independent_max_outward_error_m": 0.0004996683417301058,
+    "tolerance_m": 0.0005,
+    "reference": "scipy.spatial.ConvexHull on original vertices; trimesh.triangles.closest_point at each exterior box corner",
+    "volume_m3": 9.553323321544796e-08,
+    "covered_samples": 5640,
+    "samples": 5640
+  },
+  "full_layout_retest": {
+    "status": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/3936c934a8d877ba/robodojo-organize_table-organize_table-0-9ebf3f79f7/status.json",
+      "sha256": "487662ce42931c5653c0bdbfb3a13de1311ba491765646d85e486d2ef9436478"
+    },
+    "native": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/3936c934a8d877ba/robodojo-organize_table-organize_table-0-9ebf3f79f7/attempt-0001/scene/native.json",
+      "sha256": "37892f0ccd34f280c5d8016417d58a9e15cd1fb25c6ff5d421a4a67eb069dd31"
+    },
+    "target": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/3936c934a8d877ba/robodojo-organize_table-organize_table-0-9ebf3f79f7/attempt-0001/motrixsim/result.json",
+      "sha256": "0bb46d10f29f30ef92275d5ec24d8c7ab826181575ea1c86db14433baf732344"
+    },
+    "memory": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/3936c934a8d877ba/robodojo-organize_table-organize_table-0-9ebf3f79f7/attempt-0001.memory.json",
+      "sha256": "8faf31f7be4bd1d06a94061670d81a113d74423d14489d97d2973eb8ac87cd3c"
+    },
+    "layout_sha256": "cd6d072a7445eb95c0b33df67f4b2e99ff14f051e0186c4200c9fb0b75de41e6",
+    "affected_piece": {
+      "name": "/World/envs/env_0/rigid/alarm/alarm_0_2/collision/model/physx_hull_11",
+      "mesh_sha256": "258a5e2324cacb589317cd36cfb4b829b1f7d0ca79dbed85ab16ed8f5c20c204",
+      "vertices": 8,
+      "faces": 12,
+      "cover": {
+        "boxes": 179,
+        "max_outward_error_m": 0.0004996683417301068,
+        "mesh_linear": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "native_shape_readback": {
+      "sha256": "85c6968ad974b67a7acf7e564b1a7148ce506d78c2a6873fe5282f5a8b40294b",
+      "matched_shapes": 8,
+      "compiled_hulls": 404,
+      "solver_shapes": {
+        "exact_hulls": 389,
+        "covered_native_hulls": 15,
+        "box_colliders": 1410,
+        "max_outward_error_m": 0.0004998875635343824
+      },
+      "unverified_shapes": []
+    },
+    "contact_surfaces": {
+      "configured_pairs": 9690,
+      "compiled_collider_pairs": {
+        "support": 3230,
+        "finger": 6460
+      },
+      "excluded_by_compiler": 0,
+      "unresolved_pairs": 0,
+      "requested_pairs": 9690,
+      "skipped": {},
+      "unmapped_source_shapes": []
+    },
+    "control_probe": {
+      "status": "executed",
+      "actions": 2,
+      "physics_ticks": 20,
+      "trace_sha256": "a0c0884245a8671644a6af0ba8f75c5c82a033c77fe91858c02448bd252c23f1",
+      "placement_readback": {
+        "physics_ticks": 20,
+        "accepted_contact_points": 93,
+        "windows_with_pinch": 0,
+        "windows_with_support": 2,
+        "min_impulse_ns": 1e-05
+      }
+    },
+    "live_scorer": {
+      "status": "matched",
+      "actions": 2,
+      "physics_ticks": 20,
+      "scores": [
+        {
+          "success": false,
+          "task_failed": false,
+          "progress_score": 0.0,
+          "episode_score": 0.0
+        },
+        {
+          "success": false,
+          "task_failed": false,
+          "progress_score": 0.0,
+          "episode_score": 0.0
+        }
+      ],
+      "source_sha256": "0b1b4ff6da0842f959362b808be8297e3a9815bb5a372356e7d4f1228a01eca5",
+      "trace_sha256": "b03c86eb8cbacbde4b90ae6bb8a710db090de06b7deb03b452ce13a16fe5e8e4"
+    },
+    "actual_gpu_job_memory_bytes": 7924420608,
+    "scope_swap_peak_bytes": 0,
+    "scope_memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0
+    },
+    "cleanup": {
+      "path": "runs/robodojo-verified-20261204/paired-scenes/3936c934a8d877ba/robodojo-organize_table-organize_table-0-9ebf3f79f7/attempt-0001/motrixsim.cleanup.json",
+      "sha256": "9834cbf6a7835b5ab28930459d0e4bff40aafd88d24a3aec5f8e487368d2cb4f"
+    }
+  }
+}

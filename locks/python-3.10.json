@@ -1,0 +1,6 @@
+{
+  "name": "cpython-3.10.12+20230726-x86_64-unknown-linux-gnu-install_only.tar.gz",
+  "size": 26421382,
+  "sha256": "a476dbca9184df9fc69fe6309cda5ebaf031d27ca9e529852437c94ec1bc43d3",
+  "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20230726/cpython-3.10.12%2B20230726-x86_64-unknown-linux-gnu-install_only.tar.gz"
+}

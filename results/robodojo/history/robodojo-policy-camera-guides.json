@@ -1,0 +1,310 @@
+{
+  "schema": "mxf.robodojo.native-camera-guides.v1",
+  "release": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "pour_liquid_into_cup": {
+    "old_preview": {
+      "file": "runs/robodojo-verified-20261204/paired-scenes/d6a3c56572f7f9e1/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-462a87b259/status.json",
+      "sha256": "23172efd4e0e367c5220b98bc34b9dd3afab7c58293ad3571450f6e685745d72"
+    },
+    "old_camera_warmup": {
+      "file": "runs/robodojo-verified-20261204/paired-scenes/d6a3c56572f7f9e1/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-462a87b259/attempt-0001/motrixsim/camera-warmup.json",
+      "sha256": "e256b3883301bc380b80c9bb298bc06cf008fbc23fce04f6b0519c2f01c4a7dd"
+    },
+    "old_head_unstable_captures": 447,
+    "current_preview": {
+      "file": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/status.json",
+      "sha256": "772d14803645c1759a3b8745f0223f9978db8243c4c3004377a1c737971bfd9f"
+    },
+    "current_check": {
+      "native": {
+        "file": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/attempt-0001/scene/native.json",
+        "sha256": "f0f680026e8e7e60b7dd6d12374bb04cea4a1c5505e61cd5149eb1059df998f9"
+      },
+      "target": {
+        "file": "runs/robodojo-verified-20261204/paired-scenes/3a8e9f2645de05d5/robodojo-pour_liquid_into_cup-pour_liquid_into_cup-0-6630c82c2f/attempt-0001/motrixsim/result.json",
+        "sha256": "46d968778481442e8040f34f4fc42d1aca99e05b418a82dcd47e4684223e2006"
+      },
+      "layout_sha256": "7a264438d63b8918e96e93b75295489fb71fb7ac98811f0cb09ff3d37e6b0da1",
+      "hidden_shapes": {
+        "/World/envs/env_0/robot0/base_link/collisions/base_link/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/base_link/collisions/base_link/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link1/collisions/link1/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link1/collisions/link1/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link2/collisions/link2/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link2/collisions/link2/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link3/collisions/link3/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link3/collisions/link3/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link4/collisions/link4/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link4/collisions/link4/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link5/collisions/link5/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link5/collisions/link5/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link6/collisions/link6/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link6/collisions/link6/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link7/collisions/link7/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link7/collisions/link7/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot0/link8/collisions/link8/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot0/link8/collisions/link8/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/base_link/collisions/base_link/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/base_link/collisions/base_link/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link1/collisions/link1/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link1/collisions/link1/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link2/collisions/link2/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link2/collisions/link2/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link3/collisions/link3/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link3/collisions/link3/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link4/collisions/link4/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link4/collisions/link4/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link5/collisions/link5/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link5/collisions/link5/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link6/collisions/link6/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link6/collisions/link6/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link7/collisions/link7/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link7/collisions/link7/node_STL_BINARY_/mesh"
+        ],
+        "/World/envs/env_0/robot1/link8/collisions/link8/node_STL_BINARY_/mesh": [
+          "/World/envs/env_0/robot1/link8/collisions/link8/node_STL_BINARY_/mesh"
+        ]
+      },
+      "policy_actions": null,
+      "end_reason": null,
+      "initial_target_rgb": {
+        "cam_head": "2da07386532b0a36e98a8482ec5e6737f671938933530f20251a98e6c3e361a5",
+        "cam_left_wrist": "c6607dc5aa82bcaee348c8aa1b18b32b9190c5ac83df2de255c660e5063af2ef",
+        "cam_right_wrist": "068c29b6c39b922b519887818a2b589de4b9dde0c8bdf8311412c3684fc689b9"
+      }
+    }
+  },
+  "align_blocks": {
+    "sequence": {
+      "file": "runs/robodojo-verified-20261204/protocol-streams/guide-visibility-align-20261205/align_blocks/0/sequence.json",
+      "sha256": "8c18d0037eadc72d7e3c1435a06f7d895dd86151b415566edbad62a1dbbc4807"
+    },
+    "policy_sha256": "23106c245c6f49207dd6855d788dccdb9ef4899f5ae7733d6760d3ef0a07feea",
+    "slots": [
+      {
+        "native": {
+          "file": "runs/robodojo-verified-20261204/protocol-streams/guide-visibility-align-20261205/align_blocks/0/candidate-0000/scene/native.json",
+          "sha256": "3e64446213702ad870f916c150d92bc3bd9ca45a5c70c9e785221d9d343914f2"
+        },
+        "target": {
+          "file": "runs/robodojo-verified-20261204/protocol-streams/guide-visibility-align-20261205/align_blocks/0/candidate-0000/motrixsim/result.json",
+          "sha256": "1dcba353a3fc2f654d92858e4743371ff82a35ab5065fa58570ae404d75aa7c8"
+        },
+        "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+        "hidden_shapes": {
+          "/World/envs/env_0/robot0/base_link/collisions/base_link/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/base_link/collisions/base_link/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link1/collisions/link1/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link1/collisions/link1/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link2/collisions/link2/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link2/collisions/link2/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link3/collisions/link3/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link3/collisions/link3/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link4/collisions/link4/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link4/collisions/link4/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link5/collisions/link5/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link5/collisions/link5/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link6/collisions/link6/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link6/collisions/link6/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link7/collisions/link7/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link7/collisions/link7/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link8/collisions/link8/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link8/collisions/link8/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/base_link/collisions/base_link/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/base_link/collisions/base_link/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link1/collisions/link1/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link1/collisions/link1/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link2/collisions/link2/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link2/collisions/link2/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link3/collisions/link3/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link3/collisions/link3/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link4/collisions/link4/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link4/collisions/link4/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link5/collisions/link5/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link5/collisions/link5/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link6/collisions/link6/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link6/collisions/link6/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link7/collisions/link7/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link7/collisions/link7/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link8/collisions/link8/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link8/collisions/link8/node_STL_BINARY_/mesh"
+          ]
+        },
+        "policy_actions": 200,
+        "end_reason": "horizon",
+        "initial_target_rgb": {
+          "cam_head": "74d2deeb7c19d2957a3e428ce39e910f16fa053c50649bfaabbbae044440a547",
+          "cam_left_wrist": "4e663290b7a763c43697f9e7070e36d9a2c6c85ab6a8c89bfc0f8a2cc25cba1d",
+          "cam_right_wrist": "253f06c330d43d88056eeda7cd2db61fefec1e86e5c60e7c031dc06b1e9af3ca"
+        }
+      },
+      {
+        "native": {
+          "file": "runs/robodojo-verified-20261204/protocol-streams/guide-visibility-align-20261205/align_blocks/0/candidate-0001/scene/native.json",
+          "sha256": "a4df110ddd1a4f92951c979c7dbe66ac1788609b561dfaaee80e565d6d8a1922"
+        },
+        "target": {
+          "file": "runs/robodojo-verified-20261204/protocol-streams/guide-visibility-align-20261205/align_blocks/0/candidate-0001/motrixsim/result.json",
+          "sha256": "e75cd763370918401661555a02aab5d21b0861768c0694051d46516acae0e53a"
+        },
+        "layout_sha256": "f26d42837e961cd13f61b33dbb3f8bf3baa2bdae82b55f496f29cb87acdc2051",
+        "hidden_shapes": {
+          "/World/envs/env_0/robot0/base_link/collisions/base_link/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/base_link/collisions/base_link/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link1/collisions/link1/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link1/collisions/link1/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link2/collisions/link2/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link2/collisions/link2/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link3/collisions/link3/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link3/collisions/link3/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link4/collisions/link4/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link4/collisions/link4/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link5/collisions/link5/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link5/collisions/link5/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link6/collisions/link6/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link6/collisions/link6/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link7/collisions/link7/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link7/collisions/link7/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot0/link8/collisions/link8/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot0/link8/collisions/link8/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/base_link/collisions/base_link/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/base_link/collisions/base_link/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link1/collisions/link1/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link1/collisions/link1/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link2/collisions/link2/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link2/collisions/link2/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link3/collisions/link3/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link3/collisions/link3/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link4/collisions/link4/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link4/collisions/link4/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link5/collisions/link5/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link5/collisions/link5/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link6/collisions/link6/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link6/collisions/link6/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link7/collisions/link7/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link7/collisions/link7/node_STL_BINARY_/mesh"
+          ],
+          "/World/envs/env_0/robot1/link8/collisions/link8/node_STL_BINARY_/mesh": [
+            "/World/envs/env_0/robot1/link8/collisions/link8/node_STL_BINARY_/mesh"
+          ]
+        },
+        "policy_actions": 200,
+        "end_reason": "horizon",
+        "initial_target_rgb": {
+          "cam_head": "a0cf7f14093ebb57695ce709cc06cc7e71fb33e6b5eb8baab76ccdaa0d5ff099",
+          "cam_left_wrist": "132618d240306b22d310c647eae5a8d8c3d222cb0bcde50cf67ed47a3dc4cdcd",
+          "cam_right_wrist": "d0768b6baf163cd016a935bceac6e659edbcfb681fa5415e15adf7894be78e1f"
+        }
+      }
+    ],
+    "independent_training_checkpoints_same_official_layout": {
+      "eval_seed": 0,
+      "layout": 0,
+      "runs": {
+        "1": {
+          "checkpoint_sha256": "e35d3f111610d3cac24e8de41757c348e548b2ba977e3bc270b771b2eb838170",
+          "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+          "native_sha256": "e4caf071f388d5bd204fbfc44ab82c94685cd0d701b5d34dbd901eaa53dcac83",
+          "trace_sha256": "345e771ada73df256817f2f3b5e37563dc835b8c4a3dfbbcf8f4e6be59b0eb79",
+          "actions": 200,
+          "forwards": 4,
+          "physics_ticks": 2000,
+          "end_reason": "horizon",
+          "path": "runs/robodojo-verified-20261204/d310f7e9c0227412/robodojo-align_blocks-align_blocks-0-0cff743025/attempt-0001/platform-result.json",
+          "manifest_sha256": "2f534dcd202349958017b78328c570ba72ac91876b2eb790955909b54e6922b2"
+        },
+        "2": {
+          "checkpoint_sha256": "d53fccde6ef00281ea670d916dc529f3291900287e2863f7fbcb2eb0691eb9f4",
+          "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+          "native_sha256": "2f8758d68d0def9f8e490e9b77185ddf3a77e63e0e30ad58a58c3873e5a6e6c1",
+          "trace_sha256": "3c21d1a3ad6dcabc39c35e2a1d4e5508978272ce492981192d1a73434687a9a9",
+          "actions": 200,
+          "forwards": 4,
+          "physics_ticks": 2000,
+          "end_reason": "horizon",
+          "path": "runs/robodojo-verified-20261204/d310f7e9c0227412/robodojo-align_blocks-align_blocks-0-c24838402b/attempt-0001/platform-result.json",
+          "manifest_sha256": "c02065620d0260c2857c13a86caa56aa3256a3eea6857febbba95cc405ae3bcd"
+        },
+        "0": {
+          "checkpoint_sha256": "23106c245c6f49207dd6855d788dccdb9ef4899f5ae7733d6760d3ef0a07feea",
+          "layout_sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+          "native_sha256": "3e64446213702ad870f916c150d92bc3bd9ca45a5c70c9e785221d9d343914f2",
+          "trace_sha256": "9a845634352ada886b727a42d76d22b434a81ad2565408226225f27590db3e03",
+          "actions": 200,
+          "forwards": 4,
+          "physics_ticks": 2000,
+          "end_reason": "horizon",
+          "path": "runs/robodojo-verified-20261204/protocol-streams/guide-visibility-align-20261205/align_blocks/0/candidate-0000/platform-result.json",
+          "manifest_sha256": "d438959dfdde18cbbeb14e35b284cdfbb64456b086e64fa4832fd0b94b1aae47"
+        }
+      },
+      "matched_native_reset": {
+        "fields": [
+          "layout_object_inventory",
+          "robots",
+          "objects",
+          "reward_rules",
+          "instruction",
+          "source_revision",
+          "last_commanded_gripper",
+          "native_success_at_reset"
+        ],
+        "state_sha256": "3e1a7d5bd3afdf3ef94f660280a246551d8ea60c9b319afb0f3f324ea53c7835",
+        "training_seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

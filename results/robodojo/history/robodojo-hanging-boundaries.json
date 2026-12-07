@@ -1,0 +1,183 @@
+{
+  "source": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "method": "released point predicate on archived native object transforms",
+  "checks": {
+    "hang_mugs": {
+      "archived_layout_sha256": "9953486b414f9961dc9475a7fd2455c42235ef779ae76ff17be22c826c87dbe4",
+      "archived_native_revision": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+      "task_sha256": "adee53f8776cae41a21697314528bb0c62a1a9e657eb4eac44ed74f56b6ad7a5",
+      "cases": [
+        {
+          "case": "negative",
+          "mugs": [
+            false,
+            false,
+            false
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "close_but_axes_match_only_a_different_support",
+          "mugs": [
+            false,
+            true,
+            true
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "angle_outside",
+          "mugs": [
+            false,
+            true,
+            true
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "distance_outside",
+          "mugs": [
+            false,
+            true,
+            true
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "angle_inside",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "distance_inside",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "opposite_x_allowed",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "complete",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "fresh_episode",
+          "mugs": [
+            false,
+            false,
+            false
+          ],
+          "expected_all": false
+        }
+      ]
+    },
+    "hang_mugs_random": {
+      "archived_layout_sha256": "322947448ddd706afea86e9ea5a75831aef095b87a3bbe20959f8b51d93e5613",
+      "archived_native_revision": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+      "task_sha256": "066332297588f40a9429c17c6c0ae2ad20741d40b310aded729fcdab869428a2",
+      "cases": [
+        {
+          "case": "negative",
+          "mugs": [
+            false,
+            false,
+            false
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "close_but_axes_match_only_a_different_support",
+          "mugs": [
+            false,
+            true,
+            true
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "angle_outside",
+          "mugs": [
+            false,
+            true,
+            true
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "distance_outside",
+          "mugs": [
+            false,
+            true,
+            true
+          ],
+          "expected_all": false
+        },
+        {
+          "case": "angle_inside",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "distance_inside",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "opposite_x_allowed",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "complete",
+          "mugs": [
+            true,
+            true,
+            true
+          ],
+          "expected_all": true
+        },
+        {
+          "case": "fresh_episode",
+          "mugs": [
+            false,
+            false,
+            false
+          ],
+          "expected_all": false
+        }
+      ]
+    }
+  },
+  "parser_sha256": "6bc6f99c067b1ecab668071937745e0ef7b76be0afcb1ba4ee50f25ca3ab510e"
+}

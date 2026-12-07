@@ -1,0 +1,292 @@
+{
+  "schema": "mxf.robodojo.settled-cloth-plane.v1",
+  "fixture": "isolated_plane_fixture",
+  "rows": [
+    {
+      "task": "fold_clothes",
+      "source_at_native_capture": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "probe_sha256": "be426b8bf7efa28ece1d543ba797f4f00ec4a2acfb9da324f4738337d0f555c4",
+      "raw": "runs/robodojo-verified-20261204/settled-plane-reference/fold_clothes/gpu-particle-probe.json",
+      "gpu_positions_sha256": "7ea168146cd59cb791509b10fea83f0c1dba7e8228be288148951e74a807bb32",
+      "solver_versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "labels": {
+        "target": {
+          "points": 9665,
+          "first_index": 0,
+          "material": {
+            "law": "VBD stretch, area and bending",
+            "mass_kg": 96.6500015258789,
+            "triangles": 19000,
+            "source_stretch_shear_bend": [
+              100000000.0,
+              5000.0,
+              5000.0
+            ]
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 3.094118118286133,
+          "max_shape_change_m": 2.255235195159912,
+          "min_height_above_probe_plane_m": -2.665414810180664
+        }
+      },
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "native_dt": 0.004,
+      "source_velocity_initialization": true,
+      "vbd_response_routes": [
+        {
+          "name": "vbd_triangle_plane",
+          "plane_point": [
+            0.0,
+            0.0,
+            0.728891909122467
+          ],
+          "plane_normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "vbd_contact_samples": [
+        {
+          "tick": 10,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 20,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 30,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 40,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 50,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 60,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 70,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 80,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 90,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 100,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        }
+      ],
+      "control_patch_final": {
+        "tick": 400,
+        "min_z": 0.0,
+        "max_z": 0.0,
+        "contacts": 2,
+        "contact_status": 0,
+        "invalid_solver_state": 0
+      }
+    },
+    {
+      "task": "fold_clothes_random",
+      "source_at_native_capture": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "probe_sha256": "e2d252460932c663a3c01700d18d1b010a4e9284b3eab333247f033c537fada2",
+      "raw": "runs/robodojo-verified-20261204/settled-plane-reference/fold_clothes_random/gpu-particle-probe.json",
+      "gpu_positions_sha256": "45f9549b60a6f1e5cb2441e56e9e6d669c85b65ee8143f3e9d6dc2325031f03d",
+      "solver_versions": {
+        "motrixsim-core": "1.0.0",
+        "motrixsim-gpu": "1.0.0",
+        "warp-lang": "1.17.0"
+      },
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "labels": {
+        "target": {
+          "points": 8613,
+          "first_index": 0,
+          "material": {
+            "law": "VBD stretch, area and bending",
+            "mass_kg": 86.12999725341797,
+            "triangles": 17056,
+            "source_stretch_shear_bend": [
+              100000000.0,
+              5000.0,
+              5000.0
+            ]
+          },
+          "native_velocity_readback": true,
+          "max_motion_m": 2.644007921218872,
+          "max_shape_change_m": 0.5223603844642639,
+          "min_height_above_probe_plane_m": -0.6159284114837646
+        }
+      },
+      "physics_ticks": 100,
+      "gpu_substeps_per_tick": 4,
+      "native_dt": 0.004,
+      "source_velocity_initialization": true,
+      "vbd_response_routes": [
+        {
+          "name": "vbd_triangle_plane",
+          "plane_point": [
+            0.0,
+            0.0,
+            0.7289567589759827
+          ],
+          "plane_normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "vbd_contact_samples": [
+        {
+          "tick": 10,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 20,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 30,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 40,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 50,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 60,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 70,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 80,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 90,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        },
+        {
+          "tick": 100,
+          "contacts": 0,
+          "contact_status": 1,
+          "max_correction_m": 0.0,
+          "invalid_solver_state": 1,
+          "failed_solver_blocks": 0
+        }
+      ],
+      "control_patch_final": {
+        "tick": 400,
+        "min_z": 0.0,
+        "max_z": 0.0,
+        "contacts": 2,
+        "contact_status": 0,
+        "invalid_solver_state": 0
+      }
+    }
+  ]
+}

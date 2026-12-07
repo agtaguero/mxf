@@ -1,0 +1,76 @@
+[
+  {
+    "benchmark": "robocasa",
+    "destination": "assets/robocasa",
+    "group": "textures",
+    "name": "robocasa-textures.zip",
+    "url": "https://utexas.box.com/shared/static/4i85ileasdvstmlln5sbvzptz7keuoy1.zip"
+  },
+  {
+    "benchmark": "robocasa",
+    "destination": "assets/robocasa",
+    "group": "generative_textures",
+    "name": "robocasa-generative_textures.zip",
+    "url": "https://utexas.box.com/shared/static/ebaad09k82tmfmlq6ohdkmrh8izl9vn5.zip"
+  },
+  {
+    "benchmark": "robocasa",
+    "destination": "assets/robocasa",
+    "group": "fixtures_lightwheel",
+    "name": "robocasa-fixtures_lightwheel.zip",
+    "url": "https://utexas.box.com/shared/static/idbncsadpnaz1jfl4i6m8qejawk7p9pi.zip"
+  },
+  {
+    "benchmark": "robocasa",
+    "destination": "assets/robocasa/objects",
+    "group": "objaverse",
+    "name": "robocasa-objaverse.zip",
+    "url": "https://utexas.box.com/shared/static/03eionyo8fk3a9dsksq9jb8du5lqfw8h.zip"
+  },
+  {
+    "benchmark": "robocasa",
+    "destination": "assets/robocasa/objects",
+    "group": "aigen_objs",
+    "name": "robocasa-aigen_objs.zip",
+    "url": "https://utexas.box.com/shared/static/nwi1vrn5pgbo95kushkasa3nx1i012ff.zip"
+  },
+  {
+    "benchmark": "robocasa",
+    "destination": "assets/robocasa/objects",
+    "group": "objects_lightwheel",
+    "name": "robocasa-objects_lightwheel.zip",
+    "url": "https://utexas.box.com/shared/static/vckqvvkh1z8t69k8qcpcmee6k66stii4.zip"
+  },
+  {
+    "benchmark": "robotwin",
+    "destination": "assets/robotwin",
+    "name": "embodiments.zip",
+    "sha256": "85ffeff55a5066def5931224a85cfa3f8abaa1fbf779bd17789a7fb3f85bc789",
+    "size": 219847741,
+    "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/resolve/3dc3b798668feb99ac61cc9086d84cbcc3d79186/embodiments.zip"
+  },
+  {
+    "benchmark": "robotwin",
+    "destination": "assets/robotwin",
+    "name": "objects.zip",
+    "sha256": "6aa56b3cf1e1064f7c809308144da36b00815f8b137fef2d7e4de856f8becf27",
+    "size": 3737778549,
+    "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/resolve/3dc3b798668feb99ac61cc9086d84cbcc3d79186/objects.zip"
+  },
+  {
+    "benchmark": "robotwin",
+    "destination": "assets/robotwin",
+    "name": "background_texture.zip",
+    "sha256": "54ede0fb5b783e0faa2bc98720d3affd6ca3bb9280b225b48c1aafaf31473070",
+    "size": 10970687027,
+    "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/resolve/3dc3b798668feb99ac61cc9086d84cbcc3d79186/background_texture.zip"
+  },
+  {
+    "benchmark": "robotwin",
+    "destination": "weights/robotwin",
+    "name": "robotwin-checkpoint.tar.gz",
+    "sha256": "957b07d4319746c70ed5173c2b0ae11b96872410d139931de603d9b4c974ee1c",
+    "size": 12443100901,
+    "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/resolve/a967b852afa21a9cbf19a198f7e653109042e87c/cotrain_ckpt/Pi_05/RoboTwin-lerobot_v30-aloha_agilex-joint-0.tar.gz"
+  }
+]

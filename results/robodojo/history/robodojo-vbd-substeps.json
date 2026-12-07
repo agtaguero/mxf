@@ -1,0 +1,833 @@
+{
+  "schema": "mxf.robodojo.vbd-substep-study.v1",
+  "release": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "gpu_uuid": "GPU-22041cfc-342e-18c0-e2e4-1ec90be54dd2",
+  "cases": [
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "native",
+      "dt": 0.001,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.03297299146652222,
+          "max_displacement_m": 0.02376519702374935,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03198486566543579,
+          "max_displacement_m": 0.025495227426290512,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.029973983764648438,
+          "max_displacement_m": 0.027478298172354698,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.02774268388748169,
+          "max_displacement_m": 0.029421841725707054,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "native",
+      "dt": 0.00025,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.03488117456436157,
+          "max_displacement_m": 0.010304412804543972,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03261256217956543,
+          "max_displacement_m": 0.015696238726377487,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.031147003173828125,
+          "max_displacement_m": 0.019760752096772194,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.028265774250030518,
+          "max_displacement_m": 0.02425312250852585,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "native",
+      "dt": 6.25e-05,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.035109102725982666,
+          "max_displacement_m": 0.009999195113778114,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.033270299434661865,
+          "max_displacement_m": 0.016998903825879097,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.03189057111740112,
+          "max_displacement_m": 0.01915513537824154,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.030342459678649902,
+          "max_displacement_m": 0.022848738357424736,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "native",
+      "dt": 1.5625e-05,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.0360417366027832,
+          "max_displacement_m": 0.00740483682602644,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03385871648788452,
+          "max_displacement_m": 0.013136085122823715,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.032919466495513916,
+          "max_displacement_m": 0.015949944034218788,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.0316048264503479,
+          "max_displacement_m": 0.020618978887796402,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "zero_prestress_control",
+      "dt": 0.001,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.040002644062042236,
+          "max_displacement_m": 1.2222231816849671e-05,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.039996445178985596,
+          "max_displacement_m": 3.3355478080920875e-05,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.039980173110961914,
+          "max_displacement_m": 6.431560177588835e-05,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.03995424509048462,
+          "max_displacement_m": 0.00010687136818887666,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "zero_velocity_control",
+      "dt": 0.001,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.03489720821380615,
+          "max_displacement_m": 0.011338441632688046,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03294050693511963,
+          "max_displacement_m": 0.01450525876134634,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.030620098114013672,
+          "max_displacement_m": 0.02188381925225258,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.0276641845703125,
+          "max_displacement_m": 0.02829643338918686,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes",
+      "layout_sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/550f3426d482b5d3/robodojo-fold_clothes-fold_clothes-0-ebcc1616b9/attempt-0001/scene",
+      "native_sha256": "6682c38f39f409ab8ecdb39ba3b487ccb08fa3b9a135a8316a0961ded95867be",
+      "mode": "softer_membrane_control",
+      "dt": 0.001,
+      "points": 9665,
+      "triangles": 19000,
+      "mass_kg": 96.6500015258789,
+      "stretch": 10000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": -1.1921279430389404,
+          "max_displacement_m": 1.595724105834961,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 49
+        },
+        {
+          "microstep": 2,
+          "min_height_m": -1.5999996662139893,
+          "max_displacement_m": 2.4595985412597656,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": -1.706271767616272,
+          "max_displacement_m": 2.5194666385650635,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": -2.079728364944458,
+          "max_displacement_m": 2.7613043785095215,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "native",
+      "dt": 0.001,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.036980271339416504,
+          "max_displacement_m": 0.013623989187180996,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.034488022327423096,
+          "max_displacement_m": 0.018307099118828773,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.03263545036315918,
+          "max_displacement_m": 0.024453677237033844,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.031272709369659424,
+          "max_displacement_m": 0.021652881056070328,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "native",
+      "dt": 0.00025,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.036990344524383545,
+          "max_displacement_m": 0.009068654850125313,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03442072868347168,
+          "max_displacement_m": 0.014210102148354053,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.03229290246963501,
+          "max_displacement_m": 0.0206945538520813,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.026058614253997803,
+          "max_displacement_m": 0.0304397139698267,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "native",
+      "dt": 6.25e-05,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.03704500198364258,
+          "max_displacement_m": 0.012126113288104534,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.034707069396972656,
+          "max_displacement_m": 0.011822953820228577,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.032777249813079834,
+          "max_displacement_m": 0.016006886959075928,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.030721068382263184,
+          "max_displacement_m": 0.020768748596310616,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "native",
+      "dt": 1.5625e-05,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.03765910863876343,
+          "max_displacement_m": 0.007018390577286482,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03573441505432129,
+          "max_displacement_m": 0.009419391863048077,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.033920109272003174,
+          "max_displacement_m": 0.011730626225471497,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.03225046396255493,
+          "max_displacement_m": 0.013629281893372536,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "zero_prestress_control",
+      "dt": 0.001,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.040002405643463135,
+          "max_displacement_m": 2.396615491306875e-05,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.039993226528167725,
+          "max_displacement_m": 3.257218122598715e-05,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.039970338344573975,
+          "max_displacement_m": 6.42824888927862e-05,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.03993040323257446,
+          "max_displacement_m": 0.0001055980465025641,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "zero_velocity_control",
+      "dt": 0.001,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 100000000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": 0.03690445423126221,
+          "max_displacement_m": 0.009134458377957344,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 2,
+          "min_height_m": 0.03416883945465088,
+          "max_displacement_m": 0.020511219277977943,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": 0.03212183713912964,
+          "max_displacement_m": 0.022923637181520462,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": 0.030604183673858643,
+          "max_displacement_m": 0.02512664906680584,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    },
+    {
+      "task": "fold_clothes_random",
+      "layout_sha256": "07ca5300ad2f59cfdcccd961d4e530119896c2bc7a817e519ba5bbf103fbd4f5",
+      "scene": "runs/robodojo-verified-20261204/paired-scenes/702bdec073da8cc0/robodojo-fold_clothes-fold_clothes_random-0-d738659c87/attempt-0001/scene",
+      "native_sha256": "001eb2ddae57422781d71d9c5647177db9279bc9b977ffee40e3249ac22858d0",
+      "mode": "softer_membrane_control",
+      "dt": 0.001,
+      "points": 8613,
+      "triangles": 17056,
+      "mass_kg": 86.12999725341797,
+      "stretch": 10000.0,
+      "samples": [
+        {
+          "microstep": 0,
+          "min_height_m": 0.04000002145767212,
+          "max_displacement_m": 0.0,
+          "contacts": 0,
+          "status": 0,
+          "invalid": 0,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 1,
+          "min_height_m": -1.1215741634368896,
+          "max_displacement_m": 1.5777398347854614,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 60
+        },
+        {
+          "microstep": 2,
+          "min_height_m": -1.4670016765594482,
+          "max_displacement_m": 1.9171929359436035,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 3,
+          "min_height_m": -1.893636703491211,
+          "max_displacement_m": 2.218632936477661,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        },
+        {
+          "microstep": 4,
+          "min_height_m": -2.032580852508545,
+          "max_displacement_m": 3.1832773685455322,
+          "contacts": 0,
+          "status": 1,
+          "invalid": 1,
+          "failed_blocks": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1135 @@
+{
+  "schema": "mxf.robocasa.physical-regression.v1",
+  "same_state_cases": [
+    {
+      "task": "CoolBakedCookies",
+      "split": "pretrain",
+      "seed": 0,
+      "xml_sha256": "8270191b05fb2678000dad4283ac32b8e4a12d9ddfbae1180b12c8c2afc3d927",
+      "reset_sha256": "1d8cc373ae532e311134606faeba7e24d54dc84903f75ce7f689ae528f021233",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/CoolBakedCookies.pretrain.0.json",
+        "sha256": "fa7da1d9b78ddf8f17bb163ddac6b43b7d7d409910a94aeac004d0a4c8385d28",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 75,
+          "worst": "fridgefrenchdoor_left_group_1_freezer1",
+          "max": 1.1578753529306596e-06
+        },
+        "center_m": {
+          "count": 75,
+          "worst": "stack_1_left_group_1_1_hingedoor",
+          "max": 7.258739130609803e-07
+        },
+        "inertia_kg_m2": {
+          "count": 75,
+          "worst": "fridgefrenchdoor_left_group_1_freezer0",
+          "max": 1.5613195460950635e-06
+        },
+        "max_position_m": {
+          "count": 1720,
+          "worst": "geom/hingecabinet_3_left_group_1_right_door_handle_g2",
+          "max": 5.890304028126123e-06
+        },
+        "rotation": {
+          "count": 1449,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.745804306316437e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/CoolBakedCookies.pretrain.0.json",
+        "sha256": "d19a23566b830579aacf9682eac13334a4b343e6c608d7e76d503fcc2f85747d",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 75,
+          "worst": "fridgefrenchdoor_left_group_1_freezer1",
+          "max": 1.1578753529306596e-06
+        },
+        "center_m": {
+          "count": 75,
+          "worst": "stack_1_left_group_1_1_hingedoor",
+          "max": 7.258739130609803e-07
+        },
+        "inertia_kg_m2": {
+          "count": 75,
+          "worst": "fridgefrenchdoor_left_group_1_freezer0",
+          "max": 1.5613195460950635e-06
+        },
+        "max_position_m": {
+          "count": 2011,
+          "worst": "geom/hingecabinet_3_left_group_1_right_door_handle_g2",
+          "max": 5.890304028126123e-06
+        },
+        "rotation": {
+          "count": 1740,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.745804306316437e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 291,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.504709593629145e-05,
+            "fingers_m": 1.5965461274240755e-06,
+            "eef_m": 8.684874410341825e-05,
+            "base_m": 2.319707635511925e-05,
+            "torso_m": 1.93832413768175e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "CoolBakedCookies",
+      "split": "target",
+      "seed": 0,
+      "xml_sha256": "406a8a4089a869e75f5a09008fc0554f1a37b500f751065cb09692ecc87c6a88",
+      "reset_sha256": "7a5e95cd8c2afb897177a3b7a336904a4368ae4f239f4641cb4c6e5e6a59a772",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/CoolBakedCookies.target.0.json",
+        "sha256": "62f68afe01e6655f335eaa1184ce78eee72adcf3d2ddb898056e018bf932a253",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 79,
+          "worst": "fridge_main_group_fridge_right_door",
+          "max": 1.871198541891772e-06
+        },
+        "center_m": {
+          "count": 79,
+          "worst": "top_left_group_hingeleftdoor",
+          "max": 3.7969744179355835e-07
+        },
+        "inertia_kg_m2": {
+          "count": 79,
+          "worst": "fridge_main_group_freezer1",
+          "max": 1.8034684696743852e-06
+        },
+        "max_position_m": {
+          "count": 1870,
+          "worst": "geom/fridge_main_group_g83",
+          "max": 5.39741400508138e-06
+        },
+        "rotation": {
+          "count": 1571,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.450257776733579e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/CoolBakedCookies.target.0.json",
+        "sha256": "80b65a519b216aabd24143a68c9c5e0af13f2e8c37d1b45acb13c43cda9a926b",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 79,
+          "worst": "fridge_main_group_fridge_right_door",
+          "max": 1.871198541891772e-06
+        },
+        "center_m": {
+          "count": 79,
+          "worst": "top_left_group_hingeleftdoor",
+          "max": 3.7969744179355835e-07
+        },
+        "inertia_kg_m2": {
+          "count": 79,
+          "worst": "fridge_main_group_freezer1",
+          "max": 1.8034684696743852e-06
+        },
+        "max_position_m": {
+          "count": 2219,
+          "worst": "geom/fridge_main_group_g83",
+          "max": 5.39741400508138e-06
+        },
+        "rotation": {
+          "count": 1920,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.450257776733579e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 349,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.508780414327732e-05,
+            "fingers_m": 1.5719141262700298e-06,
+            "eef_m": 8.661511991903126e-05,
+            "base_m": 2.3059467046948612e-05,
+            "torso_m": 1.9262051392915293e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "OpenDrawer",
+      "split": "pretrain",
+      "seed": 0,
+      "xml_sha256": "aab4080f76e88af549ed34ec8598cb67554680302b3a3ed1bf20a4b707d69298",
+      "reset_sha256": "3f3584445f912ffb8e44cf1ca9a2579a9e3fcd40e4cc4cb875d2866cac725ca2",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/OpenDrawer.pretrain.0.json",
+        "sha256": "88a6f020e2ea1b66b923907e1e1d123e7ef1597a5d57f39bd74440ad9fd09595",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 76,
+          "worst": "fridgebottomfreezer_right_group_1_fridge_door",
+          "max": 1.4007787498826474e-06
+        },
+        "center_m": {
+          "count": 76,
+          "worst": "mobilebase0_base",
+          "max": 8.34689316868389e-07
+        },
+        "inertia_kg_m2": {
+          "count": 76,
+          "worst": "fridgebottomfreezer_right_group_1_freezer0",
+          "max": 4.912730148909361e-06
+        },
+        "max_position_m": {
+          "count": 1784,
+          "worst": "geom/stack_8_right_group_1_1_left_door_handle_g1",
+          "max": 7.3073149268933034e-06
+        },
+        "rotation": {
+          "count": 1477,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 5.245965746358827e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/OpenDrawer.pretrain.0.json",
+        "sha256": "51c7f26562bb669919bb7a94aa1c6f71a7c67cb1ba8440cb28c079327ca194b5",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 76,
+          "worst": "fridgebottomfreezer_right_group_1_fridge_door",
+          "max": 1.4007787498826474e-06
+        },
+        "center_m": {
+          "count": 76,
+          "worst": "mobilebase0_base",
+          "max": 8.34689316868389e-07
+        },
+        "inertia_kg_m2": {
+          "count": 76,
+          "worst": "fridgebottomfreezer_right_group_1_freezer0",
+          "max": 4.912730148909361e-06
+        },
+        "max_position_m": {
+          "count": 2066,
+          "worst": "geom/stack_8_right_group_1_1_left_door_handle_g1",
+          "max": 7.3073149268933034e-06
+        },
+        "rotation": {
+          "count": 1759,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 5.245965746358827e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 282,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.204033558004836e-05,
+            "fingers_m": 1.5867077097393711e-06,
+            "eef_m": 9.136659686470594e-05,
+            "base_m": 2.7291791961925327e-05,
+            "torso_m": 1.9588058423151533e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "OpenDrawer",
+      "split": "target",
+      "seed": 0,
+      "xml_sha256": "5da9ccd0b70868e07aece6161f2cbd91f9748b3237845074bc1f822af893966b",
+      "reset_sha256": "cc377ce9b56866d7e3401c9c728ba8c4f4fff8fd3c2c8864cd775e98369ff18c",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/OpenDrawer.target.0.json",
+        "sha256": "9636cb4326650d1881b3191b1d746a770ee3746e270ed9f1fbd03f5a3c98fc29",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 79,
+          "worst": "fridge_left_group_freezer1",
+          "max": 5.414394834701852e-07
+        },
+        "center_m": {
+          "count": 79,
+          "worst": "mobilebase0_base",
+          "max": 8.343863793552894e-07
+        },
+        "inertia_kg_m2": {
+          "count": 79,
+          "worst": "fridge_left_group_freezer0",
+          "max": 1.2515949894265077e-06
+        },
+        "max_position_m": {
+          "count": 2027,
+          "worst": "geom/toaster_oven_main_group_g16",
+          "max": 6.100510135430841e-06
+        },
+        "rotation": {
+          "count": 1672,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 5.263769412788832e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/OpenDrawer.target.0.json",
+        "sha256": "710eeb27f52f4596258b1a4f66624b1e1a68fb73e8324e4359e3f28ed701b161",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 79,
+          "worst": "fridge_left_group_freezer1",
+          "max": 5.414394834701852e-07
+        },
+        "center_m": {
+          "count": 79,
+          "worst": "mobilebase0_base",
+          "max": 8.343863793552894e-07
+        },
+        "inertia_kg_m2": {
+          "count": 79,
+          "worst": "fridge_left_group_freezer0",
+          "max": 1.2515949894265077e-06
+        },
+        "max_position_m": {
+          "count": 2335,
+          "worst": "geom/toaster_oven_main_group_g16",
+          "max": 6.100510135430841e-06
+        },
+        "rotation": {
+          "count": 1980,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 5.263769412788832e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 308,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.30137336391562e-05,
+            "fingers_m": 1.6012627734318663e-06,
+            "eef_m": 9.396085229473883e-05,
+            "base_m": 2.8590003613881976e-05,
+            "torso_m": 1.9086223143878727e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "OpenOven",
+      "split": "pretrain",
+      "seed": 0,
+      "xml_sha256": "ed330da683d8297b75bb3850d2897d58f59e0324182fc528e4f33f9ec24410e1",
+      "reset_sha256": "77b8ce3ac3fce5018e2bcf8a13bf390eb33e10b6505935b849da42afcfae7dea",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/OpenOven.pretrain.0.json",
+        "sha256": "cf870b4607cb79020f289ee395d248ef3933098c22fc53b6dd2d30f9f7a12493",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 107,
+          "worst": "fridge_1_left_group_1_fridge_door",
+          "max": 1.4007787498826474e-06
+        },
+        "center_m": {
+          "count": 107,
+          "worst": "fridge_cabinet_left_group_1_hingeleftdoor",
+          "max": 7.596755697281132e-07
+        },
+        "inertia_kg_m2": {
+          "count": 107,
+          "worst": "fridge_1_left_group_1_freezer0",
+          "max": 4.912730150685718e-06
+        },
+        "max_position_m": {
+          "count": 2775,
+          "worst": "geom/paper_towel_main_group_1_reg_bbox",
+          "max": 4.991654735665764e-06
+        },
+        "rotation": {
+          "count": 2244,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.686224471806e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/OpenOven.pretrain.0.json",
+        "sha256": "d622545492c65305a6b60396a5f93a027db33e36ff21c715551f884b36b4bf9e",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 107,
+          "worst": "fridge_1_left_group_1_fridge_door",
+          "max": 1.4007787498826474e-06
+        },
+        "center_m": {
+          "count": 107,
+          "worst": "fridge_cabinet_left_group_1_hingeleftdoor",
+          "max": 7.596755697281132e-07
+        },
+        "inertia_kg_m2": {
+          "count": 107,
+          "worst": "fridge_1_left_group_1_freezer0",
+          "max": 4.912730150685718e-06
+        },
+        "max_position_m": {
+          "count": 3183,
+          "worst": "geom/paper_towel_main_group_1_reg_bbox",
+          "max": 4.991654735665764e-06
+        },
+        "rotation": {
+          "count": 2652,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.686224471806e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 408,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.271826362306334e-05,
+            "fingers_m": 1.647607474966617e-06,
+            "eef_m": 8.755989721720425e-05,
+            "base_m": 2.296280188929245e-05,
+            "torso_m": 1.9112784074797767e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "OpenOven",
+      "split": "target",
+      "seed": 0,
+      "xml_sha256": "10ae1d8a974b190306f244bc37a93c6863eb48102b8ff79de0203cc400bfe8ec",
+      "reset_sha256": "975d7578ecddfbd1fd12a8963bf69015627b6cc7dae14ee973492f7c23dd9af0",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/OpenOven.target.0.json",
+        "sha256": "45e9bd66dd67e386b93d6cc81f980a09e446fba178256da78e96f300148abbfb",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 120,
+          "worst": "fridge_right_group_freezer_door",
+          "max": 9.352180043720182e-07
+        },
+        "center_m": {
+          "count": 120,
+          "worst": "fridge_cab_right_group_hingeleftdoor",
+          "max": 1.4454584287837413e-06
+        },
+        "inertia_kg_m2": {
+          "count": 120,
+          "worst": "fridge_right_group_fridge_door",
+          "max": 8.730324774219866e-07
+        },
+        "max_position_m": {
+          "count": 3330,
+          "worst": "geom/cab_2_right_group_right_door_handle_g5",
+          "max": 6.142690718273045e-06
+        },
+        "rotation": {
+          "count": 2704,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.466296747662746e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/OpenOven.target.0.json",
+        "sha256": "4a891ef98ed188b70522d9f8e28395cdd8a6ebe9d2025d7ecb4861db212856ed",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 120,
+          "worst": "fridge_right_group_freezer_door",
+          "max": 9.352180043720182e-07
+        },
+        "center_m": {
+          "count": 120,
+          "worst": "fridge_cab_right_group_hingeleftdoor",
+          "max": 1.4454584287837413e-06
+        },
+        "inertia_kg_m2": {
+          "count": 120,
+          "worst": "fridge_right_group_fridge_door",
+          "max": 8.730324774219866e-07
+        },
+        "max_position_m": {
+          "count": 3800,
+          "worst": "geom/cab_2_right_group_right_door_handle_g5",
+          "max": 6.142690718273045e-06
+        },
+        "rotation": {
+          "count": 3174,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.466296747662746e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 470,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.338766869850356e-05,
+            "fingers_m": 1.6389929770911638e-06,
+            "eef_m": 9.251917714925284e-05,
+            "base_m": 2.5855665403362593e-05,
+            "torso_m": 1.9364228769893992e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "PackFoodByTemp",
+      "split": "pretrain",
+      "seed": 0,
+      "xml_sha256": "29ae51156ed86e4c945b80d82d00d3a2312a8f649ad38cc6f7cb0f9a2945fdfa",
+      "reset_sha256": "d79c201b081a944d33022d4886435886aa9633d96b9326b0ab2f987dcb7bf207",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/PackFoodByTemp.pretrain.0.json",
+        "sha256": "c59ac6a7774081fc82b8354fe4cc9de93129d0f9c1cc17dfad1474845df4e850",
+        "differences": [
+          "moving_body_mass_kg",
+          "moving_body_com_m",
+          "moving_body_inertia_kg_m2"
+        ],
+        "moving_mass_kg": {
+          "count": 112,
+          "worst": "fridge_right_group_fridge_drawer0",
+          "max": 2.3103452086675063
+        },
+        "center_m": {
+          "count": 112,
+          "worst": "fridge_right_group_fridge_drawer0",
+          "max": 0.299853087428502
+        },
+        "inertia_kg_m2": {
+          "count": 112,
+          "worst": "fridge_right_group_fridge_drawer0",
+          "max": 0.5883993960288885
+        },
+        "max_position_m": {
+          "count": 2755,
+          "worst": "geom/hood_main_group_g8",
+          "max": 5.965249531597061e-06
+        },
+        "rotation": {
+          "count": 2198,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.625982445549681e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/PackFoodByTemp.pretrain.0.json",
+        "sha256": "28fc65fe2b7b551aeb28190ad4f47c17bde9c8c5643571aca8784e7d45223a1c",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 112,
+          "worst": "dishwasher_main_group_door",
+          "max": 1.5292774619979355e-06
+        },
+        "center_m": {
+          "count": 112,
+          "worst": "cab_1_right_group_hingeleftdoor",
+          "max": 1.5061807301930408e-06
+        },
+        "inertia_kg_m2": {
+          "count": 112,
+          "worst": "fridge_right_group_freezer_door",
+          "max": 2.548078059660952e-06
+        },
+        "max_position_m": {
+          "count": 3224,
+          "worst": "geom/hood_main_group_g8",
+          "max": 5.965249531597061e-06
+        },
+        "rotation": {
+          "count": 2667,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.625982445549681e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 469,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.075285636022916e-05,
+            "fingers_m": 1.6401808636545834e-06,
+            "eef_m": 9.048646507192615e-05,
+            "base_m": 2.5163791013138592e-05,
+            "torso_m": 1.9312993238608826e-05
+          }
+        }
+      }
+    },
+    {
+      "task": "PackFoodByTemp",
+      "split": "target",
+      "seed": 0,
+      "xml_sha256": "a3fcc5c1f74a6dd111db8d647691595e00241a9f09903b5f2972fb8a601a826b",
+      "reset_sha256": "3cafe8a5d48c676341215585e7e123fc7a89f6085a9265f6769a3de1bf0abadb",
+      "original": {
+        "file": "runs/readiness-20261203/kitchen-physical/PackFoodByTemp.target.0.json",
+        "sha256": "3f8781542c1318c59f10b102c2acd6c93c800e27185ed690f85d38323d8c5684",
+        "differences": [
+          "moving_body_mass_kg",
+          "moving_body_com_m",
+          "moving_body_inertia_kg_m2"
+        ],
+        "moving_mass_kg": {
+          "count": 106,
+          "worst": "hot0_container_main",
+          "max": 0.4466717196220899
+        },
+        "center_m": {
+          "count": 106,
+          "worst": "hot0_container_main",
+          "max": 0.025685047439094284
+        },
+        "inertia_kg_m2": {
+          "count": 106,
+          "worst": "hot0_container_main",
+          "max": 0.0073486787739871825
+        },
+        "max_position_m": {
+          "count": 2721,
+          "worst": "geom/oven_right_group_g25",
+          "max": 7.2048555791233095e-06
+        },
+        "rotation": {
+          "count": 2258,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.732669118268085e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "corrected": {
+        "file": "runs/readiness-20261203/kitchen-inertias/PackFoodByTemp.target.0.json",
+        "sha256": "a6d741d24c260e072525380e454fff3a9d0003a862a419d9a382a28899740314",
+        "differences": [],
+        "moving_mass_kg": {
+          "count": 106,
+          "worst": "dishwasher_left_group_door",
+          "max": 5.207110547189586e-07
+        },
+        "center_m": {
+          "count": 106,
+          "worst": "side_bottom_right_group_3_hingeleftdoor",
+          "max": 1.1650361524950803e-06
+        },
+        "inertia_kg_m2": {
+          "count": 106,
+          "worst": "fridge_right_group_freezer_door",
+          "max": 1.7245355898865e-06
+        },
+        "max_position_m": {
+          "count": 3222,
+          "worst": "geom/oven_right_group_g25",
+          "max": 7.2048555791233095e-06
+        },
+        "rotation": {
+          "count": 2759,
+          "worst": "body/gripper0_right_finger_joint1_tip",
+          "max": 4.732669118268085e-06
+        },
+        "scope_memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "mesh_frames_checked": 501,
+        "importer_sha256": "95a6148d1b50700c09a62fff8ef3ab871881e9ef6e83adb04b04a589c7f97796",
+        "paired_controls": {
+          "actions": 2,
+          "ticks_per_engine": 50,
+          "max_abs_difference": {
+            "arm_rad": 8.082073923492555e-05,
+            "fingers_m": 1.6369533136113834e-06,
+            "eef_m": 8.889111534049476e-05,
+            "base_m": 2.3724602684627172e-05,
+            "torso_m": 1.9117547135423583e-05
+          }
+        }
+      }
+    }
+  ],
+  "opendrawer": [
+    {
+      "split": "pretrain",
+      "seed": 0,
+      "xml_sha256": "aab4080f76e88af549ed34ec8598cb67554680302b3a3ed1bf20a4b707d69298",
+      "reset_sha256": "3f3584445f912ffb8e44cf1ca9a2579a9e3fcd40e4cc4cb875d2866cac725ca2",
+      "task_source_sha256": "7b29347c1af004d0af54c22c746e8e9c840d221ba4a55682f6df050de05fb8c3",
+      "conformance_sha256": "6b105051e1d8293184a796ba66bac82195ca42c2b5e416ab4fbdacef6271fc6c",
+      "platform_result_sha256": "c1069d2b8b8a0e15675b326b7428ebe9a62d19cf158214762247363c7f3579dc",
+      "rules": [
+        {
+          "case": "negative",
+          "fraction": -0.0,
+          "requested_fraction": 0,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "wrong_drawer",
+          "fraction": -0.0,
+          "requested_fraction": 0,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "partial",
+          "fraction": 0.5000000198682149,
+          "requested_fraction": 0.5,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "below_threshold",
+          "fraction": 0.9498999877409501,
+          "requested_fraction": 0.9499,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "threshold",
+          "fraction": 0.9499999609860507,
+          "requested_fraction": 0.95,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "above_threshold",
+          "fraction": 0.950100024541219,
+          "requested_fraction": 0.9501,
+          "native": true,
+          "adapter": true,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "complete",
+          "fraction": 1.0000000397364297,
+          "requested_fraction": 1,
+          "native": true,
+          "adapter": true,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "fresh_episode",
+          "fraction": -0.0,
+          "requested_fraction": 0,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        }
+      ],
+      "positive": {
+        "backend": "motrixsim",
+        "controller": "fixture_pose_feedback",
+        "seed": 0,
+        "steps": 112,
+        "success": true,
+        "initial_opening": 2.9556073252134603e-06,
+        "max_opening": 0.9661667274706291,
+        "final_opening": 0.9661667274706291,
+        "handle_contact_steps": 41,
+        "bilateral_contact_steps": 37,
+        "phases": [
+          {
+            "phase": "align",
+            "last_step": 1
+          },
+          {
+            "phase": "approach",
+            "last_step": 51
+          },
+          {
+            "phase": "insert",
+            "last_step": 65
+          },
+          {
+            "phase": "squeeze",
+            "last_step": 80
+          },
+          {
+            "phase": "pull",
+            "last_step": 112
+          }
+        ],
+        "state_sha256": "3f3584445f912ffb8e44cf1ca9a2579a9e3fcd40e4cc4cb875d2866cac725ca2"
+      },
+      "replayed_actions": [
+        {
+          "step": 1,
+          "eef_m": 2.442983712858348e-05,
+          "base_m": 3.0914074134564257e-06,
+          "fingers_m": 3.986060619354248e-07
+        },
+        {
+          "step": 2,
+          "eef_m": 2.682001452792245e-05,
+          "base_m": 3.815628474540525e-06,
+          "fingers_m": 2.7585774660110474e-06
+        },
+        {
+          "step": 3,
+          "eef_m": 3.0796845219999575e-05,
+          "base_m": 2.81217720796715e-06,
+          "fingers_m": 6.921589374542236e-06
+        },
+        {
+          "step": 4,
+          "eef_m": 9.693360266273645e-05,
+          "base_m": 3.4678431052658214e-06,
+          "fingers_m": 1.1980533599853516e-05
+        },
+        {
+          "step": 5,
+          "eef_m": 0.0001623517098524216,
+          "base_m": 6.278890323428907e-06,
+          "fingers_m": 1.870095729827881e-05
+        }
+      ],
+      "policy_results": [
+        {
+          "backend": "mujoco",
+          "policy_identity": "663ebdbbf49df753504616fcda1723d2a3869e65eb8331d1eeea0ef96760be7a",
+          "steps": 226,
+          "forwards": 46,
+          "end_reason": "success",
+          "success": true
+        },
+        {
+          "backend": "motrixsim",
+          "policy_identity": "663ebdbbf49df753504616fcda1723d2a3869e65eb8331d1eeea0ef96760be7a",
+          "steps": 177,
+          "forwards": 36,
+          "end_reason": "success",
+          "success": true
+        }
+      ]
+    },
+    {
+      "split": "target",
+      "seed": 0,
+      "xml_sha256": "5da9ccd0b70868e07aece6161f2cbd91f9748b3237845074bc1f822af893966b",
+      "reset_sha256": "cc377ce9b56866d7e3401c9c728ba8c4f4fff8fd3c2c8864cd775e98369ff18c",
+      "task_source_sha256": "7b29347c1af004d0af54c22c746e8e9c840d221ba4a55682f6df050de05fb8c3",
+      "conformance_sha256": "24de5b7c7f58c8c9301b7a85fa7fd5fea76e64123fcb612a7cbd8485a988c48d",
+      "platform_result_sha256": "1cc5cc49aa94854c82e1e4979714ee150a28d56eff381591c3804ce278d27da2",
+      "rules": [
+        {
+          "case": "negative",
+          "fraction": -0.0,
+          "requested_fraction": 0,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "wrong_drawer",
+          "fraction": -0.0,
+          "requested_fraction": 0,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "partial",
+          "fraction": 0.5000000198682149,
+          "requested_fraction": 0.5,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "below_threshold",
+          "fraction": 0.9498999877409501,
+          "requested_fraction": 0.9499,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "threshold",
+          "fraction": 0.9499999609860507,
+          "requested_fraction": 0.95,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "above_threshold",
+          "fraction": 0.950100024541219,
+          "requested_fraction": 0.9501,
+          "native": true,
+          "adapter": true,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "complete",
+          "fraction": 1.0000000397364297,
+          "requested_fraction": 1,
+          "native": true,
+          "adapter": true,
+          "native_done": false,
+          "adapter_done": false
+        },
+        {
+          "case": "fresh_episode",
+          "fraction": -0.0,
+          "requested_fraction": 0,
+          "native": false,
+          "adapter": false,
+          "native_done": false,
+          "adapter_done": false
+        }
+      ],
+      "positive": {
+        "backend": "motrixsim",
+        "controller": "fixture_pose_feedback",
+        "seed": 0,
+        "steps": 162,
+        "success": true,
+        "initial_opening": 1.9161714100956678e-07,
+        "max_opening": 0.9645106214465516,
+        "final_opening": 0.9645106214465516,
+        "handle_contact_steps": 39,
+        "bilateral_contact_steps": 33,
+        "phases": [
+          {
+            "phase": "align",
+            "last_step": 53
+          },
+          {
+            "phase": "approach",
+            "last_step": 101
+          },
+          {
+            "phase": "insert",
+            "last_step": 115
+          },
+          {
+            "phase": "squeeze",
+            "last_step": 130
+          },
+          {
+            "phase": "pull",
+            "last_step": 162
+          }
+        ],
+        "state_sha256": "cc377ce9b56866d7e3401c9c728ba8c4f4fff8fd3c2c8864cd775e98369ff18c"
+      },
+      "replayed_actions": [
+        {
+          "step": 1,
+          "eef_m": 2.9644786231531387e-05,
+          "base_m": 3.3885646828536737e-06,
+          "fingers_m": 4.2654573917388916e-07
+        },
+        {
+          "step": 2,
+          "eef_m": 5.2024826933161204e-05,
+          "base_m": 7.020455602451977e-06,
+          "fingers_m": 4.069879651069641e-06
+        },
+        {
+          "step": 3,
+          "eef_m": 0.00011364603604094444,
+          "base_m": 1.1093511699802248e-05,
+          "fingers_m": 1.5176832675933838e-05
+        },
+        {
+          "step": 4,
+          "eef_m": 0.00022371568901186038,
+          "base_m": 1.601846411918719e-05,
+          "fingers_m": 3.569014370441437e-05
+        },
+        {
+          "step": 5,
+          "eef_m": 0.0003609088842649066,
+          "base_m": 2.167675970153644e-05,
+          "fingers_m": 6.651133298873901e-05
+        }
+      ],
+      "policy_results": [
+        {
+          "backend": "mujoco",
+          "policy_identity": "663ebdbbf49df753504616fcda1723d2a3869e65eb8331d1eeea0ef96760be7a",
+          "steps": 750,
+          "forwards": 150,
+          "end_reason": "horizon",
+          "success": false
+        },
+        {
+          "backend": "motrixsim",
+          "policy_identity": "663ebdbbf49df753504616fcda1723d2a3869e65eb8331d1eeea0ef96760be7a",
+          "steps": 750,
+          "forwards": 150,
+          "end_reason": "horizon",
+          "success": false
+        }
+      ]
+    }
+  ]
+}

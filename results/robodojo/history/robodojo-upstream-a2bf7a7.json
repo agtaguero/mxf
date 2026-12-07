@@ -1,0 +1,65 @@
+{
+  "schema": "mxf.robodojo.verified-update.v1",
+  "previous_source": "87c83151bcd040c9d22dfeb81873321b60e4f477",
+  "source": "a2bf7a7e640eea2d9df9e8d8b967c809d079ad13",
+  "commit_date": "2026-12-04T17:52:02+08:00",
+  "changed_paths": {
+    "env/reward_manager/func_parser.py": {
+      "previous_sha256": "965fec9cca7a57e3efb807733293a5ed381e7ec25406010f21f4a4ffe73d3ea1",
+      "current_sha256": "6bc6f99c067b1ecab668071937745e0ef7b76be0afcb1ba4ee50f25ca3ab510e",
+      "changed_methods": [
+        "is_A_functional_point_close_to_B_functional_point",
+        "is_pointA_close_to_pointB"
+      ]
+    },
+    "env/reward_manager/reward_manager.py": {
+      "previous_sha256": "5a519d10eaa3f5bfeb81c7cf3d6f1df50f4fa9fafc6606c6a64ad7423aa6b7aa",
+      "current_sha256": "ab7376b905bef9f9a9b556b22f9081827a7480d8eb21ad4597a358912007f6ba",
+      "changed_methods": [
+        "is_A_functional_point_close_to_B_functional_point",
+        "is_pointA_close_to_pointB"
+      ]
+    },
+    "task/RoboDojo/tasks/hang_mugs.py": {
+      "previous_sha256": "ff2ff3b2f3180afb0e6bb151c7bf08395df6931ed4170aec367fb8f7fb62b7de",
+      "current_sha256": "adee53f8776cae41a21697314528bb0c62a1a9e657eb4eac44ed74f56b6ad7a5",
+      "changed_methods": [
+        "_mug_checks",
+        "run_reward"
+      ]
+    },
+    "task/RoboDojo/tasks/hang_mugs_random.py": {
+      "previous_sha256": "ed95404aaf6244dbb93b899a143750c7a52e17ef4af04aadecee48e46f65d312",
+      "current_sha256": "066332297588f40a9429c17c6c0ae2ad20741d40b310aded729fcdab869428a2",
+      "changed_methods": [
+        "_mug_checks",
+        "run_reward"
+      ]
+    }
+  },
+  "configurations": 54,
+  "configurations_calling_changed_predicates": {
+    "hang_mugs": [
+      "is_A_functional_point_close_to_B_functional_point"
+    ],
+    "hang_mugs_random": [
+      "is_A_functional_point_close_to_B_functional_point"
+    ],
+    "store_laptop_and_headphones": [
+      "is_A_functional_point_close_to_B_functional_point"
+    ],
+    "store_laptop_and_headphones_random": [
+      "is_A_functional_point_close_to_B_functional_point"
+    ],
+    "store_tools_in_toolbox": [
+      "is_A_functional_point_close_to_B_functional_point"
+    ],
+    "swap_blocks": [
+      "is_pointA_close_to_pointB"
+    ]
+  },
+  "assets": "7289160159f99f9a65d3dc56921b053e14676326",
+  "asset_inventory_sha256": "09d0cfbc77b5883a2273a80332b960d59ec879fc1beca54c5da12a317cf7c152",
+  "previous_xpolicylab": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e",
+  "xpolicylab": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e"
+}

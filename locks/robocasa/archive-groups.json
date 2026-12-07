@@ -1,0 +1,8 @@
+{
+  "aigen_objs": "objects/aigen_objs",
+  "fixtures_lightwheel": "fixtures",
+  "generative_textures": "generative_textures",
+  "objaverse": "objects/objaverse",
+  "objects_lightwheel": "objects/lightwheel",
+  "textures": "textures"
+}

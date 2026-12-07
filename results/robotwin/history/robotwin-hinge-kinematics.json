@@ -1,0 +1,1618 @@
+{
+  "schema": "mxf.robotwin.official-hinge-kinematics.v1",
+  "fixture": "forward kinematics from both engines with the original joint hierarchy, fixed base, asset scale and authored contact points. Visual and collision meshes omitted in this isolated kinematics comparison.",
+  "driver": "runs/readiness-20261203/hinge-kinematics/verify_models.py",
+  "driver_sha256": "ae6384c4bfce3cdc21fb5c183ea902e7267e5eeb0a297b19a06a84c67a70e35d",
+  "assets_per_family": {
+    "015_laptop": 11,
+    "044_microwave": 2,
+    "056_switch": 8
+  },
+  "angles": 168,
+  "contact_point_measurements": 512,
+  "maxima": {
+    "link_position_max_m": 5.960464477539063e-08,
+    "link_rotation_max_entry": 4.76837158203125e-07,
+    "contact_point_max_m": 9.162901015357743e-08
+  },
+  "rows": [
+    {
+      "asset": "assets/robotwin/objects/015_laptop/10040/mobility.urdf",
+      "urdf_sha256": "cacdd0d3a5a21d5dd186793ff088e32a8ff32b78b042e221053456f04da8f05c",
+      "config_sha256": "bc3e443667917a43009995caf3c1131ce89f70b8fc85890328927c0f5bea3bbf",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -2.3387413024902344,
+        0.7539822459220886
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -2.3387413024902344,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.4589134094861793e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.7201966047286987,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.4589134094861793e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -1.101651906967163,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.0392791473098476e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.7923794984817505,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.4589134094861793e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.48310714960098267,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.4589134094861793e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": -0.17383477091789246,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.024998737410331e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.5993461012840271,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.4589134094861793e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.7539823055267334,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.173400113099632e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-10040.json",
+      "sha256": "999de9794e9943b291b5b0e8c75f9fec6109aa1bc3fed99260d51d733f600fc5"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/10098/mobility.urdf",
+      "urdf_sha256": "82ccd27a859ba3dd67d9d076e3b6cc450235804730040cdea8d1923cbabdf04b",
+      "config_sha256": "345227f7c09ce2b6a676d2f23f000257c5a3d944ab3ca0027f9b4faab26705b1",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.5833626985549927,
+        1.1184070110321045
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.5833626985549927,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 1.5227914746552077e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.0430086851119995,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 1.3316022008771602e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.5026547908782959,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.7709704465603645e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.23247778415679932,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 6.737170564663061e-09
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.037699200212955475,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 8.141658806916095e-09
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.3078761696815491,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.169635048832888e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.9833186268806458,
+          "link_position_max_m": 3.725290298461914e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 5.9341354711217635e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.118407130241394,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.1541335372179972e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-10098.json",
+      "sha256": "3511a5350bdcaf704cb79e4e6576218d94ebb0afde6a427d9f048e79468e4dfb"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/10101/mobility.urdf",
+      "urdf_sha256": "03d9f046607233b4c838970853870c240ec806e583107a998b6ac7d413f97574",
+      "config_sha256": "1e0c9ddddcb08e8008fc012a02133784a7a4cc748a2b7e8d536a30f8307eab60",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -2.0923006534576416,
+        1.0367255210876465
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -2.0923006534576416,
+          "link_position_max_m": 4.470348358154297e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 4.578405212596309e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.466495394706726,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.474316066487108e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.8406901955604553,
+          "link_position_max_m": 4.470348358154297e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 7.207365783483534e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.5277875661849976,
+          "link_position_max_m": 4.470348358154297e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 5.7283734836818875e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.214884951710701,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 2.910670783459471e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.09801767021417618,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 4.857580443203041e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.88027423620224,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.3410615576891944e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.0367255210876465,
+          "link_position_max_m": 4.470348358154297e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 6.140461400473199e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-10101.json",
+      "sha256": "75b06f081b9eebc6a21161f5640929c4c772e72b9df3ad733cb5b0146b6b9252"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/10125/mobility.urdf",
+      "urdf_sha256": "189af7f1ebccda8605b92c6ecdb747d4be0e1f8d7e7243b7c3cf7f10a74936ce",
+      "config_sha256": "7b3b6066141f71f5ae0ef0d1ea6b3d7da86d1ec3f9e5d9361f54808c0c203885",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.9666370153427124,
+        -0.0
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.9666370153427124,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.1842861823247773e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.5733096599578857,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 8.839374825082622e-09
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -1.1799821853637695,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.5244673031134532e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.9833185076713562,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.3111318870851474e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.7866548299789429,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 2.7373427355156174e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": -0.5899910926818848,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.3160842139814923e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": -0.09833185374736786,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.9976417897388014e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 8.839374825082622e-09
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-10125.json",
+      "sha256": "f9135c58aff102be21ed40ee42a82b723bdde524bec371285ebbd961a06d0549"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/10211/mobility.urdf",
+      "urdf_sha256": "6fc4fda5594433446325a466a995d6efb4644bcf4eeef575578637c9337c0ad8",
+      "config_sha256": "1ff401d53125ae4a027421958597f18f3533efabdf88ffcdc93db2c12806a3fb",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.8346900939941406,
+        0.471238911151886
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.8346900939941406,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 2.5675045921465492e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.3735042810440063,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 8.189494991203998e-09
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.9123185276985168,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 4.76837158203125e-07,
+          "contact_point_max_m": 6.456734215521603e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.6817256212234497,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 1.806211550132408e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.45113271474838257,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 8.260692028457294e-09
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": -0.22053983807563782,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.265526751513788e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.35594239830970764,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 9.808141628379986e-09
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.4712388515472412,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 7.624267699045957e-09
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-10211.json",
+      "sha256": "a9302c7726563b51404debfa77bf1a2e0d073321bed83b2b70f1c84c6d5e3641"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/9748/mobility.urdf",
+      "urdf_sha256": "5c9c0b81a92f17e98553295c2a3cee25d3b0e0324f663a4d9165e994f78100ba",
+      "config_sha256": "73df80528fddefc593c88d3c7b8b08fb46910e8600017d64154f673561c9ff04",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -2.0923006534576416,
+        0.9801769256591797
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -2.0923006534576416,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 3.0677398626585276e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.4778051376342773,
+          "link_position_max_m": 4.470348358154297e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 4.7011446501555756e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.8633096218109131,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.4901161193847656e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.556061863899231,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 7.2803058482301135e-09
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.24881410598754883,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 3.31113496331093e-13
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.0584336519241333,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.4901161193847656e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.8265530467033386,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 3.067733498393033e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.9801769256591797,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 6.028039031474613e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-9748.json",
+      "sha256": "2fdbeb1881cb10843963caf913d93b5ebc87da38c4f2f8d8edc916b32dcad13b"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/9912/mobility.urdf",
+      "urdf_sha256": "467f8e264421c8f0dca92836f18a04df68e677664147404fcd8ba9339bd4ad6c",
+      "config_sha256": "4939370b8c33d8ee4457f3d882c3a983771f99c4103303b42f7bb53e975bf6b9",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.8500490188598633,
+        -0.0
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.8500490188598633,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.4901161193847656e-07,
+          "contact_point_max_m": 1.730520191722906e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.4800392389297485,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.9021382342017185e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -1.1100294589996338,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.4901161193847656e-07,
+          "contact_point_max_m": 2.1744592035387732e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.9250245094299316,
+          "link_position_max_m": 1.1175870895385742e-08,
+          "link_rotation_max_entry": 1.4901161193847656e-07,
+          "contact_point_max_m": 1.785934722100253e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.7400196194648743,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.4901161193847656e-07,
+          "contact_point_max_m": 2.8401821607634506e-09
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": -0.5550147294998169,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 4.928696577366806e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": -0.09250245243310928,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 1.4901161193847656e-07,
+          "contact_point_max_m": 2.2388504643797996e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 1.4901161193847656e-07,
+          "contact_point_max_m": 9.556725259458554e-09
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-9912.json",
+      "sha256": "972c5e1aba95d34ffa20e46234ec1990ff4b8d271ed282a4720c0ab3202ddb32"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/9960/mobility.urdf",
+      "urdf_sha256": "5ac97bd600bae9c56e3d00edcce8167535994981ac6e3d7b111ede822cb77fff",
+      "config_sha256": "096d73117b87662985ca25aa1477bb90c01b419100394e5f4dbf1dd6fcd3bdeb",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.832595705986023,
+        0.6981316804885864
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.832595705986023,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.3570469652630749e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.326450228691101,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 1.2281816452741623e-07,
+          "contact_point_max_m": 2.104829558032412e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.8203047513961792,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.7344653947490257e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.5672320127487183,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1932570487260818e-07,
+          "contact_point_max_m": 1.8875999923795086e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.3141592741012573,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1932570487260818e-07,
+          "contact_point_max_m": 1.7543436268565355e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": -0.06108653545379639,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1932570487260818e-07,
+          "contact_point_max_m": 1.711395428245669e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.571595311164856,
+          "link_position_max_m": 1.1175870895385742e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.7849914147647203e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.6981316804885864,
+          "link_position_max_m": 1.1175870895385742e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.7191004625797027e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-9960.json",
+      "sha256": "270c956b2ca8f4ea36027a7ced6b95df292abb36125376ebb2bb55acfd374ef9"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/9968/mobility.urdf",
+      "urdf_sha256": "96fb142f1bd18644cef657bbfcbb229425c7ae5d7e86fb1eecb6555c1f860d60",
+      "config_sha256": "3680ae47948c5c71bed0567b5ecf4152b253c6dd5ae8e8d532b838947f2a3695",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.8472564220428467,
+        1.2629202604293823
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.8472564220428467,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.9047971946660238e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.2252211570739746,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.993747330594799e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.603185772895813,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 5.960464477539063e-08,
+          "contact_point_max_m": 2.4432903006214873e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.29216814041137695,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 5.960464477539063e-08,
+          "contact_point_max_m": 4.01073564494973e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.018849516287446022,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 6.01867213845253e-08,
+          "contact_point_max_m": 3.891562418687763e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.3298671841621399,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.8728697983599674e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 1.10741126537323,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.1876588817661685e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.2629201412200928,
+          "link_position_max_m": 3.725290298461914e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.461658495666808e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-9968.json",
+      "sha256": "36d1e3acf6f8c2f3cc93944151d658f0f58bb3b330367014c52bd5e13dea8ce2"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/9992/mobility.urdf",
+      "urdf_sha256": "d1cf65bb8540aa01ee1ddc7ae0bb401118868a6598f4788de6dc27637a0589a9",
+      "config_sha256": "7875fec2841fd22d5ebc0a38f6a106842524588cf102e94995b74d28f9a7ada9",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_0",
+        "link_1"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.8661060333251953,
+        1.0367255210876465
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.8661060333251953,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.471243475637727e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.2855397462844849,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 5.7299113445436504e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.7049733996391296,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.648756067024312e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.4146902561187744,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.4804757739397587e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": -0.124407097697258,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.31120980526722e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.16587606072425842,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 5.437291280772567e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.8915839195251465,
+          "link_position_max_m": 2.9802322387695312e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.6733166985515216e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.0367255210876465,
+          "link_position_max_m": 1.862645149230957e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 3.063090776086619e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-9992.json",
+      "sha256": "c65ab0ee6949de98f0297d639f783cbfe828091ff986da4b4618e1f8d0c405b8"
+    },
+    {
+      "asset": "assets/robotwin/objects/015_laptop/9996/mobility.urdf",
+      "urdf_sha256": "3b14f65b17dd7b74956069ccb6837feac73b6c7ff7301b73243a5464962dfa13",
+      "config_sha256": "2101e10b2ada69ea454083e3f8dec9e8d6c276f15467ffbf84a547847d17766a",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 4,
+      "joint_range_rad": [
+        -1.809557318687439,
+        1.3383184671401978
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -1.809557318687439,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 3.585591912269592e-08,
+          "contact_point_max_m": 5.8958416363418716e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": -1.1799821853637695,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 6.944051596414328e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": -0.5504069924354553,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 8.099530297003947e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": -0.2356194257736206,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 3.597233444452286e-08,
+          "contact_point_max_m": 7.072425969491301e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.0791681557893753,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 3.206514520570636e-08,
+          "contact_point_max_m": 6.018412707893884e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.3939557373523712,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 5.960464477539063e-08,
+          "contact_point_max_m": 5.4485914705929495e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 1.180924654006958,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 3.888271749019623e-08,
+          "contact_point_max_m": 6.738933046723122e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.3383184671401978,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 4.40943248930407e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/015_laptop-9996.json",
+      "sha256": "3afb22d95a12ed9186b10ff3d5e8c567c7560d8485211f7535980b15cf532d7d"
+    },
+    {
+      "asset": "assets/robotwin/objects/044_microwave/7167/mobility.urdf",
+      "urdf_sha256": "99a142371cbcfe78e9ba6442fb1be560e84973e94868786ceae88101cd424d31",
+      "config_sha256": "ce0d260e91f7d6400b2abd6edb4a92f24510870aa99adc3e3e8fced86b61c798",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_3",
+        "link_0",
+        "link_1",
+        "link_2"
+      ],
+      "contact_points_per_angle": 6,
+      "joint_range_rad": [
+        0.0,
+        1.5707963705062866
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 6.006850114687196e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.3141592741012573,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 3.5762786865234375e-07,
+          "contact_point_max_m": 9.162901015357743e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.6283185482025146,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 8.68622772727472e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.7853981852531433,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 6.833170808528168e-08
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.942477822303772,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 4.8141716480133344e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 1.0995573997497559,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.9103830456733704e-11,
+          "contact_point_max_m": 6.006967986746831e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 1.49225652217865,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 7.43738207287559e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.5707963705062866,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 7.537965139494958e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/044_microwave-7167.json",
+      "sha256": "6116bfb387b84bcbf4d1517b96a13e889c89c84cf29a021e5e0d80d1a00f7526"
+    },
+    {
+      "asset": "assets/robotwin/objects/044_microwave/7310/mobility.urdf",
+      "urdf_sha256": "662ee506eb1e25f125841246d93e76b07f2b2cdbf62bddf3eae63cdfefebcd37",
+      "config_sha256": "f4a74be583cf1a5d51fe7de68a2c308e5ff64cf05e7d085ddafa66eca26d4dd3",
+      "source_scale": 0.15,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 6,
+      "joint_range_rad": [
+        0.0,
+        1.5707963705062866
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 1.4901161193847656e-08
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.3141592741012573,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 1.8806760807704004e-08
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.6283185482025146,
+          "link_position_max_m": 2.2351741790771484e-08,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 3.137446905140079e-08
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.7853981852531433,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 7.275957614183426e-12,
+          "contact_point_max_m": 7.450115895180521e-09
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.942477822303772,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 1.645266348397007e-08
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 1.0995573997497559,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 2.745985433681359e-08
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 1.49225652217865,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 3.5762786865234375e-07,
+          "contact_point_max_m": 4.103986409541447e-08
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 1.5707963705062866,
+          "link_position_max_m": 1.4901161193847656e-08,
+          "link_rotation_max_entry": 2.980232238769531e-07,
+          "contact_point_max_m": 5.133639125023791e-08
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/044_microwave-7310.json",
+      "sha256": "d4e5bc0282e95a51c0cf78b263e4a444fb88ee0fd3736951e0a552e4dc29e046"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100880/mobility.urdf",
+      "urdf_sha256": "04143ba514a3c345df03fc9c53507e4bf375d52630a6fef9d71e87f676a2b836",
+      "config_sha256": "23eb9762cd1f4cff77dc9419b6dd90d920e62c81b47802f4ba29ffbb2c0bdcfd",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.5410520434379578
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.10821040719747543,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.21642081439495087,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.2705260217189789,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.3246312141418457,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.3787364363670349,
+          "link_position_max_m": 5.960464477539063e-08,
+          "link_rotation_max_entry": 5.960464477539063e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.5139994621276855,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 5.960464477539063e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.5410520434379578,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100880.json",
+      "sha256": "0a56474c36a178e11d0a6ff54585cf7eb1a0e2a15cb5af170911ece777d4dd10"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100901/mobility.urdf",
+      "urdf_sha256": "1637bed901c9613081e8c34ae5265ab32544bd06247c242ab7307ce10a7effd9",
+      "config_sha256": "6f714a298568dbdf1263994c98f623c77f23214c37cf6b63ef601a2323ccfc49",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.22689279913902283
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.045378558337688446,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 7.450580596923828e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.09075711667537689,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 7.450580596923828e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.11344639956951141,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.13613568246364594,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.15882496535778046,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.21554815769195557,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.22689279913902283,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100901.json",
+      "sha256": "e7a988d3e7eba3f7df6ef05d7845b5f974a3075bd4ad1517393f8d335529ea1a"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100905/mobility.urdf",
+      "urdf_sha256": "74c39ca72ae7fed335efae42bd27ed4efd7031649a90737cfd9c0fb1dfb80eb7",
+      "config_sha256": "de4d6754f02fd7424739fb5a4053229ecfdd5ba4d776ce1a8b686e8297d30a96",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.19198621809482574
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.03839724510908127,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 3.725290298461914e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.07679449021816254,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.09599310904741287,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.11519172787666321,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 7.450580596923828e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.13439035415649414,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.18238690495491028,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.19198621809482574,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100905.json",
+      "sha256": "f4aa2ab634ef3552cd6219e39f5f7266a28bd3b700a56e283c1fc84263b18504"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100906/mobility.urdf",
+      "urdf_sha256": "4faf6411df21f561a734f19416657e7359183e6563f7e4da37e65acbac313399",
+      "config_sha256": "cca44e525eea0836ac964c9580486ae93a9b49e05ac84227d5f3d14da6219177",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.12217304855585098
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.024434609338641167,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.04886921867728233,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 3.725290298461914e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.06108652427792549,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.07330382615327835,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.08552113175392151,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.1160643994808197,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.12217304855585098,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100906.json",
+      "sha256": "847f5e78395531a153cda4cef610ae39f6ad5b22fc31172cfdb1652a68684319"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100907/mobility.urdf",
+      "urdf_sha256": "39b65a3ed794f4ecafbf640c903e890dba2df69cd48cd9d886d17ca6beda4922",
+      "config_sha256": "c32649a0b5f2d818212e29699428b03faa30a232568b9558363164177e25266e",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        -0.03141592815518379,
+        0.414690226316452
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": -0.03141592815518379,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.05780530348420143,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.14702653884887695,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.19163715839385986,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.23624777793884277,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.2808583974838257,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.39238491654396057,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.1920928955078125e-07,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.414690226316452,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100907.json",
+      "sha256": "b4ea826e390e70607445bd1c9351aa846fd9c29f1bbabc01ac1b7fa5e44b92da"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100914/mobility.urdf",
+      "urdf_sha256": "8ed074324745f418e21127fbfc0b0565ea5ae856899f70755e2713f367391f0f",
+      "config_sha256": "9cebcbc75262b310ad3f2e520357961c7f6ee3e0ec0ce447dd2c551b9a455b4d",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.24434609711170197
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.04886921867728233,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 3.725290298461914e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.09773843735456467,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.12217304855585098,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.1466076523065567,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.17104226350784302,
+          "link_position_max_m": 7.450580596923828e-09,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.2321287989616394,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.24434609711170197,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100914.json",
+      "sha256": "6d9dce3a6109ee09532b63f356f6e7d20c634ccc2de0414798778e2fd25a7015"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100933/mobility.urdf",
+      "urdf_sha256": "bfaeee3e8867d216ad5bbb7471461555c074f69bf5fb4a8a3e5d0d472ff048b4",
+      "config_sha256": "7291c97e6b05b89fa7e4743bf255be608c2a98c85fe3c916fae77f8543866e3d",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.3839724361896515
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.07679449021816254,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 1.4901161193847656e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.15358898043632507,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.19198621809482574,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.23038345575332642,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.2687807083129883,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.36477380990982056,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.3839724361896515,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100933.json",
+      "sha256": "066888f66298b91d77c79fd00665be92fad147583499d0a3dccaabe0f154a386"
+    },
+    {
+      "asset": "assets/robotwin/objects/056_switch/100937/mobility.urdf",
+      "urdf_sha256": "6e48b3f5e0fbe21cfcd63bda47d54fd3937c0d5ff6af85c072cbb562b3468932",
+      "config_sha256": "80a3f7794989de70d9c2d96ef05838a5a30370fff3f08389b59d3944dc50961c",
+      "source_scale": 0.08,
+      "links": [
+        "base",
+        "link_1",
+        "link_0"
+      ],
+      "contact_points_per_angle": 1,
+      "joint_range_rad": [
+        0.0,
+        0.5759586691856384
+      ],
+      "measurements": [
+        {
+          "fraction": 0.0,
+          "q_rad": 0.0,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.2,
+          "q_rad": 0.1151917353272438,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 7.450580596923828e-09,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.4,
+          "q_rad": 0.2303834706544876,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "q_rad": 0.2879793345928192,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.384185791015625e-07,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.6,
+          "q_rad": 0.345575213432312,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.7,
+          "q_rad": 0.4031710624694824,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 2.9802322387695312e-08,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 0.95,
+          "q_rad": 0.5471607446670532,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 0.0,
+          "contact_point_max_m": 0.0
+        },
+        {
+          "fraction": 1.0,
+          "q_rad": 0.5759586691856384,
+          "link_position_max_m": 0.0,
+          "link_rotation_max_entry": 5.960464477539063e-08,
+          "contact_point_max_m": 0.0
+        }
+      ],
+      "receipt": "runs/readiness-20261203/hinge-kinematics/056_switch-100937.json",
+      "sha256": "4a6af15f95a8366f765862440e3ea7c16abc0797a86cc9d3f7d63c638567fe21"
+    }
+  ]
+}

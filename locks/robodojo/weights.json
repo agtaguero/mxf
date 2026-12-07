@@ -1,0 +1,368 @@
+[
+  {
+    "path": "weights/robodojo-seed0/_CHECKPOINT_METADATA",
+    "sha256": "611068068c5c4b85052e57cc1f89766349182ab736ff96dfc1b2612bb16e427e",
+    "size": 426,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/_CHECKPOINT_METADATA"
+  },
+  {
+    "path": "weights/robodojo-seed0/assets/arx_x5_sim/norm_stats.json",
+    "sha256": "ad7dea3e3d2bcdb348945fe03422ab1adccd03baf67318b1a1d153dfe8694db5",
+    "size": 3407,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/assets/arx_x5_sim/norm_stats.json"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/_METADATA",
+    "sha256": "f7b1dbf26ce9466c9d444c3a7f60dfe21767b3abc3380a455e841972eae4f274",
+    "size": 23491,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/_METADATA"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/_sharding",
+    "sha256": "77b1fa6b2c8d2a16a94d19eb268bed916c6913565421fdf6312453ac6c4fc621",
+    "size": 18258,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/_sharding"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/array_metadatas/process_0",
+    "sha256": "2b650291cb689bb0504470bf03a071c40ae96e203667b89cead0c6adb2d6288f",
+    "size": 9058,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/array_metadatas/process_0"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/d/e9268d0868cc79dc08071adee3ba67f5",
+    "sha256": "9482acdbb1250cf3344fad3c8be7f587ba3770441198e7d60f357702486ac2c8",
+    "size": 42398,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/d/e9268d0868cc79dc08071adee3ba67f5"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/manifest.ocdbt",
+    "sha256": "634fea47615fa13f4c0852dc13b05d897ee1694a473d9d0605d02b834fd2befe",
+    "size": 120,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/manifest.ocdbt"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/0a05b3b4870f64154af3641ef1c1eecf",
+    "sha256": "429161d8ab2ac9d13b72095d8b5be5ffba8f99302b12bb2cae149d1ee0a148b0",
+    "size": 2284789865,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/0a05b3b4870f64154af3641ef1c1eecf"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/1fbec215d6341f33f041c6145ee3756f",
+    "sha256": "cdf1415e6f30a9827e52e6d5442b5f819dadbaba7c8e941773290cfc2742f249",
+    "size": 1200,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/1fbec215d6341f33f041c6145ee3756f"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/3749fcdb2abf24595f8ca06ee208e773",
+    "sha256": "23ddd7f53b976bd27b1a62a83ad1499925a8a2e90a5b0545affd63c7bbd52bbc",
+    "size": 560077054,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/3749fcdb2abf24595f8ca06ee208e773"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/42eb48ef345d0e30b95bc9e2a194adc8",
+    "sha256": "41eb65bde7e3d16f63ac71ac80bc4547bdcf3107c41af70ac5174992bd38b709",
+    "size": 2520305970,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/42eb48ef345d0e30b95bc9e2a194adc8"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/5dd44e9e6c20354d58016a470210b404",
+    "sha256": "d096237d5373dc120004174e89dc44a341fdffdcc7457d568d0b841700ff2ade",
+    "size": 109402,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/5dd44e9e6c20354d58016a470210b404"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/a66e531837010ca0fb32ecd927335e53",
+    "sha256": "522d9057a70c021327d3c76132377aa0e6c323feb4dea4db0b8ccb16fc7980f4",
+    "size": 2343282541,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/a66e531837010ca0fb32ecd927335e53"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/ce1637cf430319dc033526f7e32d833e",
+    "sha256": "93e3eb49cbbcae7b3e424c4e19a11262ee118355a4676a62681ec2e26fccbc16",
+    "size": 2165726013,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/ce1637cf430319dc033526f7e32d833e"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/d7a5b27d8a8c4f63cc9dfe9d12d5e2d3",
+    "sha256": "437c63711361d678a44b06455d0124a50ec79d9ee0bafe2ada78e41d79360fa6",
+    "size": 232,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/d7a5b27d8a8c4f63cc9dfe9d12d5e2d3"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/d931aec2d1d586717a28915e6c710676",
+    "sha256": "1a8834dd2a575ce5f8bfa7be2fbd554cca261cdf997d928c5a719e77174b1d83",
+    "size": 2240108427,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/d931aec2d1d586717a28915e6c710676"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/d/fbf78c71d75f5d3cb7ef11cd9cde9ab0",
+    "sha256": "9c268e5dfc2248b4c75ae5ccbf2f23a196b2cd55ee798707c0bef5d4b3f6b653",
+    "size": 326494172,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/d/fbf78c71d75f5d3cb7ef11cd9cde9ab0"
+  },
+  {
+    "path": "weights/robodojo-seed0/params/ocdbt.process_0/manifest.ocdbt",
+    "sha256": "b2117af3ce683fba15add35bdd5596df488e816ec4c5bcef1a82161a965115bd",
+    "size": 368,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-0/59999/params/ocdbt.process_0/manifest.ocdbt"
+  },
+  {
+    "path": "weights/robodojo-seed1/_CHECKPOINT_METADATA",
+    "sha256": "638a0e6935135ec9d436776f4af4dda56dc5962a7e2cd34a1a6ad9114695f41f",
+    "size": 426,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/_CHECKPOINT_METADATA"
+  },
+  {
+    "path": "weights/robodojo-seed1/assets/arx_x5_sim/norm_stats.json",
+    "sha256": "ad7dea3e3d2bcdb348945fe03422ab1adccd03baf67318b1a1d153dfe8694db5",
+    "size": 3407,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/assets/arx_x5_sim/norm_stats.json"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/_METADATA",
+    "sha256": "f7b1dbf26ce9466c9d444c3a7f60dfe21767b3abc3380a455e841972eae4f274",
+    "size": 23491,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/_METADATA"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/_sharding",
+    "sha256": "77b1fa6b2c8d2a16a94d19eb268bed916c6913565421fdf6312453ac6c4fc621",
+    "size": 18258,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/_sharding"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/array_metadatas/process_0",
+    "sha256": "2b650291cb689bb0504470bf03a071c40ae96e203667b89cead0c6adb2d6288f",
+    "size": 9058,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/array_metadatas/process_0"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/d/89285a5911edebedd5797c11667f33da",
+    "sha256": "9f59a60a396b467a1786cadf9361bad7d5915b2975e92c6fe889cf0dc0812c80",
+    "size": 41261,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/d/89285a5911edebedd5797c11667f33da"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/manifest.ocdbt",
+    "sha256": "9f5648e8fbf427b078cfd3cd13e50f755a0dcc5ddac3adb4eb8f0bc2c582ad2d",
+    "size": 120,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/manifest.ocdbt"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/1aee732b00629ab2fed18ca4fd614579",
+    "sha256": "6cfb78dfb5f8e501163cbb50280fe49a4a89b96684cc787d858ace7c4eea9adf",
+    "size": 2205136951,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/1aee732b00629ab2fed18ca4fd614579"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/43ced751db472f885d6a154e21e88ee2",
+    "sha256": "83beecb701e6dc3238b0c395cad40429cfc36b0bda251867654e631acb611b6d",
+    "size": 2190423430,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/43ced751db472f885d6a154e21e88ee2"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/4427867c6a53e33584db42764f9ddd5f",
+    "sha256": "29a4bca4e2305c33b1712b80df3debbf323f9128a4a86fa4573215c9a83883a4",
+    "size": 2240070479,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/4427867c6a53e33584db42764f9ddd5f"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/5d00ca52ba2b67a4fad5e015e0ad5375",
+    "sha256": "50b8906e9cc8d2fff4cb39a95657c0386280b6dad14e836ef7e78b266690570e",
+    "size": 1096,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/5d00ca52ba2b67a4fad5e015e0ad5375"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/614a274e624cbc0fef88d04577d6e026",
+    "sha256": "52c99bc9bfb841eaa319510c336c207e83682d8e1abd2dee690ca5d50b6b2be2",
+    "size": 2294926271,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/614a274e624cbc0fef88d04577d6e026"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/6613df0d65b57fcf45f3079de6deba83",
+    "sha256": "1e99d5876e6b8db2e12c43c8079f6b98cffac2c26bbd84e59cc505e983d146d2",
+    "size": 217,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/6613df0d65b57fcf45f3079de6deba83"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/bd18bc8b33942a045e5791a3fdcc759b",
+    "sha256": "36b28e8f3b5b76f6b1a5847f2bd85fced4cb67d3aff91ec9bb92283b7f6c3a50",
+    "size": 41244,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/bd18bc8b33942a045e5791a3fdcc759b"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/d42134e5c665a1d7f33d13219fb7d3d0",
+    "sha256": "d713cf200fe39dca51e3f81d1885d0d9fa585343c0a46e36591db24ed4952f2d",
+    "size": 989916396,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/d42134e5c665a1d7f33d13219fb7d3d0"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/e094b8adf136f87e427199cf442771dc",
+    "sha256": "e4dcf8ae72a07b2c8251c1c11c8eb9a7c549003e8fb13fd73a43477cbfce5c97",
+    "size": 694,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/e094b8adf136f87e427199cf442771dc"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/d/e221003166e0afc41006c94699b38609",
+    "sha256": "ee885467103b820631df38c4d1c663ebf63743aaf54e2c81f0d4e66b866cd79b",
+    "size": 2520150842,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/d/e221003166e0afc41006c94699b38609"
+  },
+  {
+    "path": "weights/robodojo-seed1/params/ocdbt.process_0/manifest.ocdbt",
+    "sha256": "075aa04004d44724b58723c2d0c88de8b24390d6bf832c1c6f52f0a62726fbb0",
+    "size": 344,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-1/59999/params/ocdbt.process_0/manifest.ocdbt"
+  },
+  {
+    "path": "weights/robodojo-seed2/_CHECKPOINT_METADATA",
+    "sha256": "ca057b9e49e91667f97794fa1127cae906b9a29fe7540583f988e5cd56ee871a",
+    "size": 426,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/_CHECKPOINT_METADATA"
+  },
+  {
+    "path": "weights/robodojo-seed2/assets/arx_x5_sim/norm_stats.json",
+    "sha256": "ad7dea3e3d2bcdb348945fe03422ab1adccd03baf67318b1a1d153dfe8694db5",
+    "size": 3407,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/assets/arx_x5_sim/norm_stats.json"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/_METADATA",
+    "sha256": "f7b1dbf26ce9466c9d444c3a7f60dfe21767b3abc3380a455e841972eae4f274",
+    "size": 23491,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/_METADATA"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/_sharding",
+    "sha256": "77b1fa6b2c8d2a16a94d19eb268bed916c6913565421fdf6312453ac6c4fc621",
+    "size": 18258,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/_sharding"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/array_metadatas/process_0",
+    "sha256": "2b650291cb689bb0504470bf03a071c40ae96e203667b89cead0c6adb2d6288f",
+    "size": 9058,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/array_metadatas/process_0"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/d/d20925706847d9aa1b3f8975657dd8db",
+    "sha256": "cc1b767e55737c1c8a729058c3f77c8ccce3402c32eed5f240834f193a1258f0",
+    "size": 41420,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/d/d20925706847d9aa1b3f8975657dd8db"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/manifest.ocdbt",
+    "sha256": "56cfb55d1aa813e696101697c94253d485da2d3817e717e242259e331618f6ed",
+    "size": 120,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/manifest.ocdbt"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/1121abfc013780b3234a792a8f8d864f",
+    "sha256": "af057ba646d33fc11f83073e55e98fb66c98a58a3537f36f5160b4c07b8183d7",
+    "size": 2240131011,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/1121abfc013780b3234a792a8f8d864f"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/2258f0b11848410778f637b49f2165ed",
+    "sha256": "cbc74e4777b10fc6f62c42529c8f6a45c15d6a19b307a671a98f6088054df468",
+    "size": 113023953,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/2258f0b11848410778f637b49f2165ed"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/2e1fd4da5a5790c8b35773cdbe4a64e0",
+    "sha256": "1e99d5876e6b8db2e12c43c8079f6b98cffac2c26bbd84e59cc505e983d146d2",
+    "size": 217,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/2e1fd4da5a5790c8b35773cdbe4a64e0"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/343b9bf086462536a1857a285c8d8f8a",
+    "sha256": "1872f07327804bf06c2b27087f74fafdf521c1c83586de0a1d9a86602c5c8b09",
+    "size": 560078364,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/343b9bf086462536a1857a285c8d8f8a"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/365e9e525bb0e4fd4b204dc21b61a2e0",
+    "sha256": "00aacb1d2df498efb5efa7b47a08c8dcb777fc6c4ce08b7e03c9ad5a8a59b314",
+    "size": 1120093130,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/365e9e525bb0e4fd4b204dc21b61a2e0"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/4e7e51e46590cdcc635b2fb4458b40ca",
+    "sha256": "9d277e638ca05cd979234ba434660b37d77677d78474553540fc1514e9ce1aaa",
+    "size": 1114976039,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/4e7e51e46590cdcc635b2fb4458b40ca"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/51e2c9fb3b93b205eb74ba8afad3ef94",
+    "sha256": "c612b1abfa030e3fc002715d0b3996f0dbae737b9ab9f9fd029d113f3e64a048",
+    "size": 5578,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/51e2c9fb3b93b205eb74ba8afad3ef94"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/5dd8709edb353c8f006315a649769d4f",
+    "sha256": "a2e6de08f86e1739af38bd834c6c1d839ef46c9aefbeb2eb615039df1a2ddd42",
+    "size": 343788108,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/5dd8709edb353c8f006315a649769d4f"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/8568400b1d9aad3772bc4ea5eb3e43f0",
+    "sha256": "8e1b15b1eb729e6d10a48a156785e9713e7eb21a61c2617a1ce4ae3e79411596",
+    "size": 40864,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/8568400b1d9aad3772bc4ea5eb3e43f0"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/aa36e6f3f00dc6c071b61cf74ae1ee2a",
+    "sha256": "50b8906e9cc8d2fff4cb39a95657c0386280b6dad14e836ef7e78b266690570e",
+    "size": 1096,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/aa36e6f3f00dc6c071b61cf74ae1ee2a"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/b406f85e628081256bd2160095a2fb05",
+    "sha256": "9f46d6acade2b0eca87c4c7b8aa67f1ff0eb2824c06bf57ca6b390eb36d70e95",
+    "size": 1680447332,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/b406f85e628081256bd2160095a2fb05"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/bccac9b7ff11a3d65f440183349e0cb6",
+    "sha256": "35a2a655991bb3db55f21e5ba866d116288c6219d039c52d993f465ae574046f",
+    "size": 244705136,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/bccac9b7ff11a3d65f440183349e0cb6"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/c7ed2fbbe47d4ad52255024dcf2d5bf8",
+    "sha256": "cb4537bf18d8c34cf5773d57e3a080913d4673d94ba6a1c7e7b98208c59150de",
+    "size": 2191332464,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/c7ed2fbbe47d4ad52255024dcf2d5bf8"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/dbacb492c822af0f38289a15c7d17e5a",
+    "sha256": "3c397ab04cac35bf28a028029f516e5bcd546d6ee7257f5a40325e8aee1507ce",
+    "size": 1783160110,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/dbacb492c822af0f38289a15c7d17e5a"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/e089164939da7a10c13af2b2c09a055e",
+    "sha256": "f1432b5b5113a91596108d61bbd7c35a312319312a4c087d5ca5c01cdb998f44",
+    "size": 489357229,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/e089164939da7a10c13af2b2c09a055e"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/eaf28c80c38136f0743db19975639a5d",
+    "sha256": "5f69891d9a1491d25880b518eb22917ba753cfdb595d189b28a14c705b59cdd8",
+    "size": 41411,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/eaf28c80c38136f0743db19975639a5d"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/d/ed7d868aa8ba78650300e275b87affdd",
+    "sha256": "c6e028ecfebe9127070191ab7b30de16916fe93cb9d6b35d9660e130e2fd77f8",
+    "size": 560072632,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/d/ed7d868aa8ba78650300e275b87affdd"
+  },
+  {
+    "path": "weights/robodojo-seed2/params/ocdbt.process_0/manifest.ocdbt",
+    "sha256": "dd45f2a45d99c97dee486b171760c0ef8e592d4606e0709f748674e776dfbe7f",
+    "size": 767,
+    "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/63fcc045f2e974902eb7800d29de48004cf86016/ckpt/RoboDojo/Pi_05/RoboDojo-sim-arx_x5-joint-2/59999/params/ocdbt.process_0/manifest.ocdbt"
+  }
+]

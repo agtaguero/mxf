@@ -1,6 +1,13 @@
-.venv/
-.cache/
+/.runtime/
+/upstream/
+/assets/
+/weights/
+/runs/
+/.cache/
+/.venv/
+/kit-runtime/
+/tmp/
 .ruff_cache/
-runs/
+.pytest_cache/
 __pycache__/
 *.pyc
