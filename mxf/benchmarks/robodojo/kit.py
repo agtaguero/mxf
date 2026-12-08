@@ -14,6 +14,28 @@ from mxf.resources import digest, file_digest, read_lock
 EXTENSIONS = Path(".runtime/isaac-extensions")
 
 
+def verify_launcher(source):
+    from importlib.util import find_spec
+
+    # Finding the subpackage imports isaaclab and reads its extension.toml.
+    app = find_spec("isaaclab.app")
+    expected = Path(source).resolve() / "isaaclab/app"
+    if (app is None or not app.origin or Path(app.origin).resolve().parent != expected
+            or not (expected / "app_launcher.py").is_file()):
+        raise ImportError(f"IsaacLab launcher missing from {expected}")
+
+    # Importing AppLauncher also imports Kit. Preserve its first-launch
+    # license prompt for users who have not yet accepted the agreement.
+    isaacsim = find_spec("isaacsim")
+    if isaacsim is None or not isaacsim.origin:
+        raise ImportError("Isaac Sim is missing from the RoboDojo environment")
+    agreement = Path(isaacsim.origin).parent / "kit/EULA_ACCEPTED"
+    accepted = {"1", "y", "yes"}
+    if (os.environ.get("OMNI_KIT_ACCEPT_EULA", "").lower() in accepted
+            or agreement.is_file() and agreement.read_text().strip().lower() in accepted):
+        from isaaclab.app import AppLauncher  # noqa: F401
+
+
 def tree_digest(directory):
     if not directory.is_dir():
         return None

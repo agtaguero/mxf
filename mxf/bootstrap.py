@@ -4,7 +4,6 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import fcntl
-import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -13,12 +12,13 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 import zipfile
 
 from .paths import ROOT, project_file
-from .resources import Missing, BENCHMARKS, file_digest, read_lock, verified
+from .resources import Missing, BENCHMARKS, file_digest, read_lock, source_matches, verified
 
 
 UV_WHEEL = (
@@ -40,19 +40,35 @@ def fetch(url, destination, checksum, size, offline):
     if destination.is_file() and (size is None or destination.stat().st_size == size):
         if checksum is None or file_digest(destination) == checksum:
             return
+    partial = destination.with_name(destination.name + ".part")
+    if (checksum and partial.is_file() and (partial.stat().st_size == size or (offline and size is None))
+            and file_digest(partial) == checksum):
+        partial.replace(destination)
+        return
     if offline:
+        name = destination.relative_to(ROOT) if destination.is_relative_to(ROOT) else destination
         raise Missing(
-            f"{destination.relative_to(ROOT)}  {size if size is not None else 'unknown'} bytes"
+            f"{name}  {size if size is not None else 'unknown'} bytes"
         )
     if not url.startswith("https://"):
         raise ValueError("Release downloads require HTTPS")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    partial = destination.with_name(destination.name + ".part")
     offset = partial.stat().st_size if partial.exists() else 0
     if size is not None and offset >= size:
         offset = 0
     headers = {"Range": f"bytes={offset}-"} if offset else {}
-    with urlopen(Request(url, headers=headers), timeout=120) as response:
+    try:
+        response = urlopen(Request(url, headers=headers), timeout=120)
+    except HTTPError as error:
+        if error.code != 416 or not offset:
+            raise
+        error.close()
+        if checksum and size is None and file_digest(partial) == checksum:
+            partial.replace(destination)
+            return
+        offset = 0
+        response = urlopen(Request(url), timeout=120)
+    with response:
         append = bool(offset and response.status == 206)
         if append and not response.headers.get("Content-Range", "").startswith(
             f"bytes {offset}-"
@@ -119,25 +135,8 @@ class Installer:
         name = spec["destination"]
         folder = project_file(name, self.root)
         pinned = self.source_files[name]
-
-        def matches(directory):
-            for filename, checksum in pinned.items():
-                file = directory / filename
-                if not file.is_file() or file_digest(file) != checksum:
-                    return False
-            for filename, object_id in self.git_assets.get(name, {}).items():
-                file = directory / filename
-                if not file.is_file():
-                    return False
-                sha = hashlib.sha1(f"blob {file.stat().st_size}\0".encode())
-                with file.open("rb") as stream:
-                    for block in iter(lambda: stream.read(2**20), b""):
-                        sha.update(block)
-                if sha.hexdigest() != object_id:
-                    return False
-            return bool(pinned)
-
-        if folder.is_dir() and matches(folder):
+        assets = self.git_assets.get(name, {})
+        if folder.is_dir() and source_matches(folder, pinned, assets):
             return
         if folder.exists() and any(folder.iterdir()):
             raise Missing(f"{name} differs from source revision {spec['revision']}")
@@ -174,7 +173,7 @@ class Installer:
                 != spec["revision"]
             ):
                 raise ValueError(f"Unexpected release for {name}")
-            if not matches(repo):
+            if not source_matches(repo, pinned, assets):
                 raise ValueError(f"Source digest mismatch: {name}")
             shutil.rmtree(repo / ".git")
             repo.replace(folder)

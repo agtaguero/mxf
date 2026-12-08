@@ -87,8 +87,19 @@ def source_paths(root, spec):
 
 
 def pin_source_paths(root, site, spec):
-    paths = source_paths(root, spec)
-    payload = "".join(os.path.relpath(path, site) + "\n" for path in paths)
+    lines = []
+    for package, path in zip(spec["local"], source_paths(root, spec), strict=True):
+        relative = os.path.relpath(path, site)
+        if canonical(package).startswith("isaaclab"):
+            # IsaacLab reads extension metadata and Kit apps from its source tree.
+            # CPython supplies sitedir when processing this .pth, including after a move.
+            lines.append(
+                "import os, sys; sys.path.insert(sys.path.index(sitedir), "
+                f"os.path.normpath(os.path.join(sitedir, {relative!r})))"
+            )
+        else:
+            lines.append(relative)
+    payload = "".join(line + "\n" for line in lines)
     target = site / "mxf_sources.pth"
     if not target.exists() or target.read_text() != payload:
         target.write_text(payload)
@@ -339,6 +350,12 @@ def install_env(installer, name, spec):
     if name == "robodojo":
         from mxf.benchmarks.robodojo.kit import install_extensions
 
+        subprocess.run(
+            [python, "-E", "-s", "-B", "-c",
+             "import sys; from mxf.benchmarks.robodojo.kit import verify_launcher; verify_launcher(sys.argv[1])",
+             project_file(spec["local"]["isaaclab"], installer.root)],
+            cwd=installer.root, check=True,
+        )
         install_extensions(installer)
     print(f"Verified environment {name} (Python {spec['python']})", flush=True)
 

@@ -5,7 +5,6 @@ import json
 import logging
 import math
 import os
-from pathlib import Path
 import select
 import signal
 import subprocess
@@ -15,6 +14,7 @@ from .policy_protocol import (PolicyError, PolicyTimeout, PolicyRemoteError,
     is_sha256 as _sha, json_bytes as _json, validate_rng as _validate_rng)
 from .processes import process_identity
 from .environment import allowed_environment
+from mxf.paths import ROOT
 
 
 class JsonPolicyTransport(ABC):
@@ -79,7 +79,7 @@ class JsonPolicyTransport(ABC):
             self.process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                             stderr=self._stderr, start_new_session=True, bufsize=0,
                                             close_fds=True, pass_fds=inherited,
-                                            cwd=Path(__file__).resolve().parents[2],
+                                            cwd=ROOT,
                                             env=allowed_environment(PYTHONDONTWRITEBYTECODE="1"))
             self.process_identity = process_identity(self.process.pid)
             if process_started:

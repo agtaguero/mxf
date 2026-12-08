@@ -3,7 +3,16 @@
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent.parent
+def checkout_root():
+    package_root = Path(__file__).resolve().parent.parent
+    cwd = Path.cwd()
+    for path in (package_root, cwd, *cwd.parents):
+        if (path / "bootstrap.sh").is_file() and (path / "locks/sources.json").is_file():
+            return path
+    return package_root
+
+
+ROOT = checkout_root()
 
 
 def project_file(relative, root=ROOT):
