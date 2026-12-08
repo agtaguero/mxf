@@ -1,1 +1,0 @@
-../mxf/benchmarks/libero/scripts/libero-campaign.sh

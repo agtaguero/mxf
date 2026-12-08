@@ -56,7 +56,6 @@ mxf/
   runtime/                     环境构建、子进程、资源限制和策略通信
 resources/                     RoboCasa 资产来源说明、RoboDojo 烘焙材质与校验记录
 tests/                         场景、控制、评分、离线构建和路径可迁移性回归
-results/                       已发布的 LIBERO 配对成绩和跨基准历史验收摘要
 upstream/                      按提交重建的第三方源码
 assets/                        按发布清单重建的场景与机器人资产
 weights/                       本工程使用的策略权重和分词器
@@ -64,7 +63,9 @@ weights/                       本工程使用的策略权重和分词器
 runs/                          本次评测的场景、轨迹、日志和配对结果
 ```
 
-安装器在当前 checkout 中生成 `upstream/`、`assets/`、`weights/` 和 `.runtime/`，评测结果写入 `runs/`。原有 LIBERO 批量命令可以从 `scripts/` 使用，其实现与诊断均归属 `mxf/benchmarks/libero/`。已有 2,000 个 LIBERO 配对回合的正式成绩及其验证记录保存在 [LIBERO 报告](results/libero-pi05/report.md)。其他基准的历史验收范围和结论见 [历史记录](results/README.md)。
+安装器在当前 checkout 中生成 `upstream/`、`assets/`、`weights/` 和 `.runtime/`。评测默认写入 `runs/`，根目录的 `results/` 可用于本机归档，两个目录均由 Git 忽略。LIBERO 的批量评测和重试工具见[基准脚本目录](mxf/benchmarks/libero/scripts/)。
+
+提交 `b679411` 归档了已发布的 2,000 个 LIBERO 配对回合及跨基准历史验收记录。[LIBERO 报告](https://github.com/agtaguero/mxf/blob/b679411c8dc173f685f16c87ff3c69fdc08cb785/results/libero-pi05/report.md) · [历史验收摘要](https://github.com/agtaguero/mxf/blob/b679411c8dc173f685f16c87ff3c69fdc08cb785/results/README.md)
 
 完整 LIBERO 对照可把四组输出放在同一个活动目录。以下命令会运行两侧各 2,000 个回合，完成后生成逐回合明细和汇总。
 

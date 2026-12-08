@@ -3,10 +3,14 @@
 /assets/
 /weights/
 /runs/
+/results/
 /.cache/
 /.venv/
 /kit-runtime/
 /tmp/
+/build/
+/dist/
+*.egg-info/
 .ruff_cache/
 .pytest_cache/
 __pycache__/

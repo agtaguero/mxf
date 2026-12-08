@@ -1,1 +1,0 @@
-../mxf/benchmarks/libero/scripts/spatial-campaign.sh
