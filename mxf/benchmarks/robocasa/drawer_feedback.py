@@ -55,10 +55,10 @@ def geometry(env, backend):
         pairs = getattr(getattr(env, "source_score", None), "last_contact_pairs", None)
         if pairs is None:
             query = m.get_contact_query(data)
-            pairs = [(bar, m.geom_names[k]) for i, bar in enumerate(m.geom_names)
-                     if bar and bar.startswith(prefix + "_door_handle_g") for k in query.contacting_geoms(i)]
+            pairs = [(bar, env.contact_names[k]) for i, bar in enumerate(env.contact_names)
+                     if isinstance(bar, str) and bar.startswith(prefix + "_door_handle_g") for k in query.contacting_geoms(i)]
         tips = {finger for a, b in pairs for finger, bar in ((a, b), (b, a))
-                if finger and "finger" in finger and bar and bar.startswith(prefix + "_door_handle_")}
+                if isinstance(finger, str) and "finger" in finger and isinstance(bar, str) and bar.startswith(prefix + "_door_handle_")}
     return handle, -fixture[:, 1], site, site_rot, base, origin, sorted(tips)
 
 

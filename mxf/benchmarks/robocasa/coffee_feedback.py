@@ -47,7 +47,7 @@ def pose_readers(env, backend):
 
     def contacts(name):
         query = env.model.get_contact_query(env.data)
-        return {env.model.geom_names[i] for i in query.contacting_geoms(env.model.get_geom(name).index)}
+        return {env.contact_names[i] for part in env.contact_indices([name]) for i in query.contacting_geoms(part)}
 
     return geom, tool, contacts
 

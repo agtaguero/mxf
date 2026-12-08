@@ -5,9 +5,9 @@ from mxf.paths import ROOT
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from mxf.runtime.mjcf import bundle_xml
+from contextlib import contextmanager
+from mxf.runtime.mjcf import asset_references, bundle_xml
 import hashlib
-from functools import lru_cache
 import inspect
 import json
 import os
@@ -30,18 +30,50 @@ def file_hash(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-@lru_cache(maxsize=1)
+def scene_asset_hashes(tree, folder):
+    compiler = tree.find("compiler")
+    directories = compiler.attrib if compiler is not None else {}
+    paths = {}
+    for element, _, filename in asset_references(tree):
+        kind = "texturedir" if element.tag == "texture" else "meshdir"
+        base = directories.get(kind, directories.get("assetdir", ""))
+        path = (folder / base / filename).resolve(strict=True)
+        if paths.setdefault(filename, path) != path:
+            raise ValueError(f"Ambiguous kitchen asset path {filename}")
+    return {name: file_hash(path) for name, path in paths.items()}
+
+
 def importer_identity():
-    base = ROOT / "mxf/benchmarks/robocasa"
-    modules = ("motrix.py", "drawer_feedback.py", "evaluation.py", "materials.py", "tasks.py",
-               "diagnostics/conformance.py", "diagnostics/door_fixtures.py", "scoring.py")
-    manifest = [(name, file_hash(base / name)) for name in modules]
-    manifest.append(("native_case_sampler", hashlib.sha256(inspect.getsource(check_case).encode()).hexdigest()))
-    manifest.append(("headless_reset", hashlib.sha256(inspect.getsource(headless_env).encode()).hexdigest()))
-    manifest.append(("control_probe", hashlib.sha256(inspect.getsource(control_probe).encode()).hexdigest()))
-    manifest.append(("native_controls", hashlib.sha256(inspect.getsource(compare_native_controls).encode()).hexdigest()))
-    manifest.append(("native_rule_replay", hashlib.sha256(inspect.getsource(replay_native_rules).encode()).hexdigest()))
+    from importlib import metadata
+    import motrixsim
+
+    manifest = [str(ROOT), sys.executable, sys.version, os.environ.get("PYTHONPATH"), motrixsim.__file__]
+    for directory in ("mxf", "upstream/robocasa/robocasa", "upstream/robosuite/robosuite"):
+        manifest.extend((str(p.relative_to(ROOT)), file_hash(p)) for p in sorted((ROOT / directory).rglob("*.py")))
+    for package in ("motrixsim", "motrixsim-core", "mujoco", "robocasa", "robosuite"):
+        dist = metadata.distribution(package)
+        manifest.append((package, dist.version, dist.read_text("RECORD")))
+        if package in ("motrixsim-core", "mujoco"):
+            manifest.extend((str(p), file_hash(dist.locate_file(p))) for p in sorted(dist.files or ())
+                            if ".so" in p.suffixes or p.suffix == ".py")
     return hashlib.sha256(json.dumps(manifest).encode()).hexdigest()
+
+
+def worker_environment(args):
+    return {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, (args.project_root.resolve(), args.overlay.resolve()))),
+            "PYTHONNOUSERSITE": "1", "NUMBA_CACHE_DIR": str(args.cache.resolve()),
+            "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"}
+
+
+def requested_importer(args):
+    check = subprocess.run([str(args.python.absolute()), "-B", "-c",
+                            "from mxf.benchmarks.robocasa.diagnostics.preflight import importer_identity; "
+                            "print(importer_identity())"], env=worker_environment(args), cwd=args.project_root,
+                           capture_output=True, text=True, timeout=args.timeout)
+    result = re.search(r"^[a-f0-9]{64}$", check.stdout, re.MULTILINE)
+    if check.returncode or result is None:
+        raise RuntimeError(f"Cannot identify the requested kitchen importer: {check.stderr[-1000:]}")
+    return result.group()
 
 
 def control_probe(wrapper, target, scene):
@@ -176,22 +208,30 @@ def reset_difference(sample, reference_file):
     return result
 
 
+@contextmanager
 def headless_env(task, split, seed):
-    import gymnasium as gym
-    import robocasa  # noqa: F401 - registers the upstream Gym task
+    from mxf.benchmarks.robocasa.sampling import make_kitchen
+    from robosuite.environments.base import MujocoEnv
     import robosuite
     from unittest.mock import patch
-    np.random.seed(seed)
     make = robosuite.make
+    reset_internal = MujocoEnv._reset_internal
 
     def physics_only(**kwargs):
         kwargs.update(has_offscreen_renderer=False, use_camera_obs=False)
         return make(**kwargs)
 
-    # Keep the upstream split and sampler, including all camera geometry. Only
-    # the separate RGB acceptance pass needs an OpenGL context or pixel arrays.
-    with patch.object(robosuite, "make", physics_only):
-        return gym.make(f"robocasa/{task}", split=split, seed=seed, enable_render=False)
+    def headless_reset(env):
+        # Creating the offscreen context runs mj_forward once per new MjSim.
+        # Preserve that call before reset settling, including its contact warm start.
+        if not getattr(env.sim, "_mxf_render_forwarded", False):
+            env.sim.forward()
+            env.sim._mxf_render_forwarded = True
+        return reset_internal(env)
+
+    with patch.object(robosuite, "make", physics_only), patch.object(MujocoEnv, "_reset_internal", headless_reset):
+        with make_kitchen(task, split, seed, enable_render=False) as wrapped:
+            yield wrapped
 
 
 def check_case(task, split, seed, parent, *, compare_physics=False, reference_scene=None):
@@ -201,22 +241,14 @@ def check_case(task, split, seed, parent, *, compare_physics=False, reference_sc
     from mxf.benchmarks.robocasa.evaluation import export_scene
 
     _, cameras, _, _ = PandaOmronKeyConverter.get_camera_config()
-    wrapped = headless_env(task, split, seed)
-    try:
+    with headless_env(task, split, seed) as wrapped:
         observation, _ = wrapped.reset()
         env = wrapped.unwrapped.env
         with tempfile.TemporaryDirectory(dir=parent) as tmp:
             folder = Path(tmp)
             config = export_scene(env, observation, folder, seed, split, task)
             xml = ET.parse(folder / "scene.xml")
-            asset_files = {}
-            for el in xml.findall("./asset/*"):
-                filename = el.get("file")
-                if filename:
-                    asset = Path(filename)
-                    if not asset.is_absolute():
-                        raise ValueError(f"Unresolved compiled asset {filename}")
-                    asset_files[filename] = file_hash(asset)
+            asset_files = scene_asset_hashes(xml, folder)
             target = MotrixDrawer(folder, cameras=False, ambient_scale=4)
             try:
                 ordered = sorted(asset_files.items())
@@ -228,11 +260,18 @@ def check_case(task, split, seed, parent, *, compare_physics=False, reference_sc
                 physical = {}
                 if compare_physics:
                     from mxf.benchmarks.robocasa.diagnostics.conformance import compare_scene
+                    from mxf.benchmarks.robocasa.diagnostics.controller_commands import compare_commands
+                    from mxf.benchmarks.robocasa.io import STATE_FIELDS, vector
                     physical = {"same_state_scene": compare_scene(env, target, folder, asset_files),
                                 "control_probe": control_probe(wrapped.unwrapped, target, config),
+                                "controller_commands": compare_commands(wrapped.unwrapped, target),
+                                "initial_observation_max_abs": {
+                                    name: float(np.abs(vector(observation[name], width, name)
+                                                       - vector(target.initial[name], width, name)).max())
+                                    for name, width in STATE_FIELDS},
                                 "source_sha256": file_hash(Path(inspect.getfile(type(env))))}
                     physical["control_probe"]["reference"] = {k: config[k] for k in (
-                        "xml_sha256", "initial_state_sha256", "instruction", "physics_dt", "arm_joints", "gripper_joints",
+                        "xml_sha256", "initial_state_sha256", "reset_state_sha256", "instruction", "physics_dt", "arm_joints", "gripper_joints",
                         "eef_site", "base_site")}
                 receipt = {
                     "status": "compiled", "xml_sha256": config["xml_sha256"],
@@ -249,50 +288,69 @@ def check_case(task, split, seed, parent, *, compare_physics=False, reference_sc
                 }
             finally:
                 target.close()
-    finally:
-        wrapped.close()
     return receipt
 
 
-def run_case(args, task, split):
+def matches_case(record, task, split, seed):
+    return (type(record.get("seed")) is int and record["seed"] == seed
+            and record.get("task") == task and record.get("split") == split)
+
+
+def run_case(args, task, split, identity=None):
     from mxf.evidence import scene_discrepancies
 
     def outcome(value):
         probe = value.get("control_probe", {})
-        if args.compare_physics and (probe.get("status") != "executed" or
+        if args.compare_physics and (value.get("controller_commands", {}).get("matched") is not True or
+                                     probe.get("status") != "executed" or
                                      probe.get("native_comparison", {}).get("status") != "executed" or
                                      probe.get("same_state_rule_replay", {}).get("status") != "matched"):
             return "control_probe_failed"
-        return "physical_mismatch" if args.compare_physics and scene_discrepancies(value["same_state_scene"]) else "compiled"
+        if args.compare_physics:
+            scene = value["same_state_scene"]
+            reset = scene["reset"]
+            if (scene_discrepancies(scene) or scene["native_materials"]["differences"]
+                    or scene["material_readback"]["differences"]
+                    or not reset["initial_ctrl_matches_cast"]
+                    or max(reset["max_abs_qpos_error"], reset["max_abs_qvel_error"]) > 1e-5
+                    or max(value["initial_observation_max_abs"].values()) > 2e-5):
+                return "physical_mismatch"
+        return "compiled"
 
+    identity = identity or requested_importer(args)
     dest = args.output / f"{task}.{split}.{args.seed}.json"
     if dest.exists():
         saved = json.loads(dest.read_text())
         same_reference = not args.reference_scene or saved.get("reference_reset", {}).get("reference_file_sha256") == file_hash(args.reference_scene)
         has_physics = saved.get("same_state_scene", {}).get("inertial_binding") == "native_all_bodies.v2"
-        if same_reference and saved["status"] == "compiled" and saved.get("importer_sha256") == importer_identity() and (
-                not args.compare_physics or (has_physics and outcome(saved) != "control_probe_failed")):
+        if (matches_case(saved, task, split, args.seed) and same_reference and saved.get("status") == "compiled"
+                and saved.get("importer_sha256") == identity
+                and (not args.compare_physics or (has_physics and outcome(saved) != "control_probe_failed"))):
             return outcome(saved)
     with tempfile.NamedTemporaryFile(dir=dest.parent, prefix=f".{dest.stem}.", suffix=".case", delete=False) as staged:
         intermediate = Path(staged.name)
     case_args = ["--task", task, "--split", split, "--seed", str(args.seed), "--output", str(intermediate),
                  "--parent-pid", str(os.getpid())]
     case_args.extend(["--project-root", str(args.project_root.resolve())])
-    runner = [str(args.python), "-B", "-m", "mxf.benchmarks.robocasa.diagnostics.preflight"]
+    runner = [str(args.python.absolute()), "-B", "-m", "mxf.benchmarks.robocasa.diagnostics.preflight"]
     cmd = [*runner, "case", *case_args]
     if args.compare_physics:
         cmd.append("--compare-physics")
     if args.reference_scene:
         cmd.extend(["--reference-scene", str(args.reference_scene.resolve(strict=True))])
-    env = {**os.environ, "PYTHONPATH": str(args.overlay.resolve()), "NUMBA_CACHE_DIR": str(args.cache.resolve()),
-           "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "RAYON_NUM_THREADS": "1"}
+    env = worker_environment(args)
     log = dest.with_suffix(".log")
     try:
+        # MotrixSim 0.10.1 keeps native model handles alive after Python GC.
+        # Use a fresh interpreter per scene so its exit releases the compiled model.
         with log.open("w") as file:
-            process = subprocess.run(cmd, stdout=file, stderr=subprocess.STDOUT, timeout=args.timeout, env=env)
+            process = subprocess.run(cmd, stdout=file, stderr=subprocess.STDOUT, timeout=args.timeout, env=env,
+                                     cwd=args.project_root)
         if process.returncode == 0:
             value = json.loads(intermediate.read_bytes())
-            if value["importer_sha256"] != importer_identity():
+            if not matches_case(value, task, split, args.seed):
+                raise ValueError("Kitchen worker returned a different task, split or seed")
+            if value["importer_sha256"] != identity:
                 raise ValueError("Kitchen importer changed during the sweep")
             if args.compare_physics and value["control_probe"]["status"] == "executed":
                 # The original sampler uses process-wide counters. Start each engine's
@@ -301,7 +359,7 @@ def run_case(args, task, split):
                     try:
                         for mode in ("native-controls", "native-rules"):
                             native = subprocess.run([*runner, mode, *case_args], stdout=file,
-                                                    stderr=subprocess.STDOUT, timeout=args.timeout, env=env)
+                                                    stderr=subprocess.STDOUT, timeout=args.timeout, env=env, cwd=args.project_root)
                             if native.returncode:
                                 raise RuntimeError(f"Original {mode} worker exited {native.returncode}; see {log.name}")
                             value = json.loads(intermediate.read_bytes())
@@ -322,7 +380,7 @@ def run_case(args, task, split):
     finally:
         intermediate.unlink(missing_ok=True)
     write_json(dest, {"task": task, "split": split, "seed": args.seed, "status": "failed",
-                      "error": error[:1000], "importer_sha256": importer_identity(), "after_worker_exit": memory_after_worker()})
+                      "error": error[:1000], "importer_sha256": identity, "after_worker_exit": memory_after_worker()})
     return "failed"
 
 
@@ -331,7 +389,8 @@ def main():
     parser.add_argument("operation", choices=("case", "native-controls", "native-rules", "sweep"))
     parser.add_argument("--project-root", type=Path, default=ROOT)
     parser.add_argument("--python", type=Path)
-    parser.add_argument("--overlay", type=Path, default=ROOT / ".runtime/overlays/motrix-usd")
+    # The native RoboCasa interpreter and this pinned Motrix wheel both use CPython 3.11.
+    parser.add_argument("--overlay", type=Path)
     parser.add_argument("--cache", type=Path, default=Path(".cache/robocasa-numba"))
     parser.add_argument("--task", action="append")
     parser.add_argument("--split", choices=("pretrain", "target"), action="append")
@@ -356,7 +415,7 @@ def main():
         split, = args.split
         if args.operation in ("native-controls", "native-rules"):
             value = json.loads(args.output.read_bytes())
-            if (value["task"], value["split"], value["seed"], value["importer_sha256"]) != (task, split, args.seed, importer_identity()):
+            if not matches_case(value, task, split, args.seed) or value["importer_sha256"] != importer_identity():
                 raise ValueError("Original control worker received a different kitchen case")
             probe = value["control_probe"]
             try:
@@ -382,15 +441,18 @@ def main():
                                  "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                                  "group_memory_limit_bytes": limit})
         return
-    args.python = args.python or (args.project_root.resolve() / ".runtime/envs/robocasa/bin/python")
+    runtime = args.project_root.resolve() / ".runtime"
+    args.python = args.python or runtime / "envs/robocasa/bin/python"
+    args.overlay = args.overlay or runtime / "overlays/motrix-robotwin"
     args.cache.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
     tasks = [r["native_id"] for r in json.loads((args.project_root / "locks/robocasa/tasks.json")
                                                 .read_text())["tasks"]]
     if args.task and not set(args.task) <= set(tasks):
         parser.error("Unknown RoboCasa task")
+    identity = requested_importer(args)
     with ThreadPoolExecutor(max_workers=min(args.workers, max(1, limit // (3 * GIB)))) as pool:
-        jobs = [pool.submit(run_case, args, task, split) for task in args.task or tasks
+        jobs = [pool.submit(run_case, args, task, split, identity) for task in args.task or tasks
                 for split in args.split or ("pretrain", "target")]
         outcomes = Counter(job.result() for job in jobs)
     print(json.dumps(outcomes), flush=True)

@@ -191,14 +191,15 @@ class MotrixTask:
                 names.append(placement["receptacle"]["body"])
             self.placement_bodies = {name: model.get_link(name) for name in names}
             self.placement_groups = {
-                label: {model.get_geom(name).index for name in geoms if name in model.geom_names}
+                label: env.contact_indices(name for name in geoms if name in model.geom_names)
                 for label, geoms in placement["groups"].items()
             }
             model.reports.contacting_geoms = True
         if self.name in COFFEE_TASKS:
             coffee = cfg["coffee"]
             self.buttons = [model.get_geom(name) for name in coffee["buttons"]]
-            self.gripper_ids = {model.get_geom(name).index for name in coffee["gripper_geoms"]}
+            self.button_ids = env.contact_indices(coffee["buttons"])
+            self.gripper_ids = env.contact_indices(coffee["gripper_geoms"])
             self.pour_site = model.get_site(coffee["pour_site"])
             self.mug = model.get_link(coffee["mug"])
             self.turned_on = coffee["turned_on"]
@@ -209,8 +210,8 @@ class MotrixTask:
             env = self.env
             contacts = env.model.get_contact_query(env.data)
             self.turned_on = any(
-                self.gripper_ids.intersection(contacts.contacting_geoms(button.index))
-                for button in self.buttons
+                self.gripper_ids.intersection(contacts.contacting_geoms(button))
+                for button in self.button_ids
             )
 
     def score(self):

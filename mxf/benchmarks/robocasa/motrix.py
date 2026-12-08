@@ -10,11 +10,16 @@ import xml.etree.ElementTree as ET
 import motrixsim as mx
 from motrixsim import ik, msd, render
 from mxf.geometry import rotation
+from mxf.paths import ROOT, runtime_python
+from mxf.runtime.mjcf import verify_bundle_assets
 import numpy as np
 
 from mxf.benchmarks.libero.motrix import from_rotvec, multiply, stable_camera
 from mxf.benchmarks.robocasa import materials as robocasa_materials
+from mxf.benchmarks.robocasa.collision_surfaces import preserve_convex_surfaces
+from mxf.benchmarks.robocasa.reset import check_restored, original_reset, reset_digest
 from mxf.benchmarks.robocasa.tasks import DRAWER_TASKS, TASKS, MotrixTask
+from mxf.benchmarks.robocasa.visual_meshes import bind_visual_shapes, preserve_wrist_visibility
 
 
 def calibrate_cameras(world, clip):
@@ -48,6 +53,19 @@ def coffee_liquid_group(tree):
     """Reserve one visibility group for the coffee stream sites."""
     used = {int(element.get("group", "0")) for tag in ("geom", "site") for element in tree.iter(tag)}
     return next(group for group in range(7, 1, -1) if group not in used)
+
+
+def base_velocity_command(action, theta, controller, forward_is_y):
+    x, y, yaw = action
+    if controller == "JOINT_VELOCITY_LEGACY":
+        if forward_is_y:
+            x, y = y, x
+        else:
+            theta = -theta
+    elif controller != "JOINT_VELOCITY":
+        raise ValueError(f"Unsupported RoboCasa base controller {controller}")
+    cs, sn = np.cos(theta), np.sin(theta)
+    return [x * cs + y * sn, -x * sn + y * cs, yaw]
 
 
 def repair_collision_face_order(tree, folder):
@@ -108,9 +126,15 @@ def apply_native_inertials(tree, source):
         body.insert(0, ET.Element("inertial", {k: " ".join(f"{x:.16g}" for x in v) for k, v in value.items()}))
 
 
-def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True, coffee_sites=(), materials=None):
+def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True, coffee_sites=(), materials=None,
+                        collision_parts=None):
     tree = ET.parse(folder / "scene.xml")
+    verify_bundle_assets(tree, folder)
+    bind_visual_shapes(tree, folder)
     repair_collision_face_order(tree, folder)
+    parts = preserve_convex_surfaces(tree, folder)
+    if collision_parts is not None:
+        collision_parts.update(parts)
     springs = json.loads((folder / "scene.json").read_text()).get("negative_springs", {})
     if springs:
         actuators = tree.find("actuator")
@@ -150,6 +174,8 @@ def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True
         else:
             raise ValueError(f"Unrecognized compiled actuator {actuator.get('name')}")
     bindings = robocasa_materials.prepare(tree, folder)
+    if calibrated and clip is not None:
+        preserve_wrist_visibility(tree, folder, clip[0])
     adapted = folder / "motrix.xml"
     with tempfile.NamedTemporaryFile(dir=folder, delete=False) as temporary:
         tree.write(temporary, encoding="utf-8")
@@ -162,9 +188,9 @@ def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True
     calibrate_cameras(world, clip if calibrated else None)
     visual = world.visual
     if calibrated:
-        # MotrixSim's scene-scaled near-view fade is separate from camera znear.
-        # On kitchen-sized scenes it fades the actual handle from the wrist view.
-        visual.disable_near_clip = True
+        # The SDK override also forces a 1 mm projection. Use it only for
+        # legacy exports that lack the native metric clipping distances.
+        visual.disable_near_clip = clip is None
     light = visual.ambient_light
     light.brightness *= ambient_scale
     visual.ambient_light = light
@@ -203,20 +229,17 @@ def restore(model, scene):
     return data
 
 
-def reset_checks(env, folder):
-    c, model, data = env.config, env.model, env.data
-    bases = {b.name: b for b in model.floating_bases}
-    pos_error = vel_error = 0.0
-    for name, state in c["joints"].items():
-        if name in bases:
-            base = bases[name]
-            pos = data.dof_pos[base.dof_pos_indices][[0, 1, 2, 6, 3, 4, 5]]
-            vel = np.r_[base.get_global_linear_velocity(data), base.get_local_angular_velocity(data)]
-        else:
-            joint = model.get_joint(name)
-            pos, vel = joint.get_dof_pos(data), joint.get_dof_vel(data)
-        pos_error = max(pos_error, float(np.max(np.abs(pos - state["qpos"]))))
-        vel_error = max(vel_error, float(np.max(np.abs(vel - state["qvel"]))))
+def reset_checks(env, folder, reference):
+    model, data = env.model, env.data
+    controls = {name: model.get_actuator(name).get_ctrl(data) for name in reference["initial_ctrl"]}
+    errors = check_restored(reference, env.joint_state(), controls)
+    base_ori = reference["base_initial_ori"]
+    for field, actual in (("arm_rest", env.rest), ("arm_goal_pos", env.goal_pos),
+                          ("arm_goal_ori", env.goal_ori), ("gripper_memory", env.grip)):
+        if not np.array_equal(actual, reference[field]):
+            raise ValueError(f"Restored kitchen controller differs in {field}")
+    if env.init_yaw != np.arctan2(base_ori[1][0], base_ori[0][0]):
+        raise ValueError("Restored kitchen base heading differs")
     with np.load(folder / "reset-dynamics.npz") as ref:
         order = [model.get_joint(n).dof_vel_index for n in ref["joint_names"].tolist()]
         site_order = list(env.site.dof_vel_indices)
@@ -226,10 +249,9 @@ def reset_checks(env, folder):
         bias = env.chain.get_bias_force(env.prime)[dyn_cols]
         jac = env.site.get_jacobian(data)[:, jac_cols]
         return {
-            "native_joints": len(c["joints"]),
-            "floating_bases": len(bases),
-            "max_abs_qpos_error": pos_error,
-            "max_abs_qvel_error": vel_error,
+            "native_joints": len(reference["joints"]),
+            "floating_bases": len(model.floating_bases),
+            **errors,
             "max_abs_inertia_entry_error": float(np.max(np.abs(mass - ref["mass"]))),
             "max_abs_bias_entry_error": float(np.max(np.abs(bias - ref["bias"]))),
             "max_abs_jacobian_entry_error": float(np.max(np.abs(jac - ref["jacobian"]))),
@@ -237,16 +259,20 @@ def reset_checks(env, folder):
 
 
 class MotrixDrawer:
-    def __init__(self, folder, *, cameras=True, ambient_scale=1.0, calibrated=True):
+    def __init__(self, folder, *, cameras=True, ambient_scale=1.0, calibrated=True, native_python=None):
         c = self.config = json.loads((folder / "scene.json").read_text())
         self.ambient_scale = ambient_scale
         if hashlib.sha256((folder / "scene.xml").read_bytes()).hexdigest() != c["xml_sha256"]:
             raise ValueError("The native MJCF differs from the recorded OpenDrawer reset")
-        self.materials = {}
+        reference = original_reset(folder, c, native_python or runtime_python(ROOT, "robocasa"))
+        self.materials, self.collision_parts = {}, {}
         self.model = model = import_drawer_scene(
             folder, ambient_scale, clip=c.get("camera_clip_m"), calibrated=calibrated,
             coffee_sites=c.get("coffee", {}).get("liquid_sites", ()), materials=self.materials,
+            collision_parts=self.collision_parts,
         )
+        owners = {part: name for name, parts in self.collision_parts.items() for part in parts}
+        self.contact_names = tuple(owners.get(name, name) for name in model.geom_names)
         self.data = restore(model, c)
         self.site = model.get_site(c["eef_site"])
         self.hand = model.get_link(c["eef_body"])
@@ -279,6 +305,10 @@ class MotrixDrawer:
         self.goal_pos, self.goal_ori = np.array(c["arm_goal_pos"]), np.array(c["arm_goal_ori"])
         self.grip = np.array(c["gripper_memory"])
         self.init_yaw = np.arctan2(c["base_initial_ori"][1][0], c["base_initial_ori"][0][0])
+        # The upstream kitchen selects the legacy controller for the PandaOmron,
+        # including the archived resets that predate the controller-type field.
+        self.base_controller = c.get("base_controller", "JOINT_VELOCITY_LEGACY")
+        self.forward_is_y = np.array_equal(model.get_joint("mobilebase0_joint_mobile_forward").axis, [0, 1, 0])
         self.substeps = round(1 / (c["physics_dt"] * c["control_hz"]))
         self.springs = [(model.get_joint(name), model.get_actuator("mxf_signed_spring_" + name),
                          values["stiffness"], values["reference"])
@@ -286,7 +316,8 @@ class MotrixDrawer:
         # step computes the mass/bias cache. The real episode still starts at t=0.
         self.prime = restore(model, c)
         self.physics_step(self.prime)
-        self.reset_checks = reset_checks(self, folder)
+        self.reset_checks = reset_checks(self, folder, reference)
+        self.reset_state_sha256 = reset_digest(reference)
         self.renderer = None
         self.mujoco_cameras = None
         self.source_score = None
@@ -297,6 +328,10 @@ class MotrixDrawer:
         self.initial = self.observe()
         if cameras:
             self.start_cameras()
+
+    def contact_indices(self, names):
+        return {self.model.get_geom(part).index for name in names
+                for part in self.collision_parts.get(name, (name,))}
 
     def start_cameras(self):
         from mxf.benchmarks.robocasa.io import CAMERAS
@@ -334,7 +369,7 @@ class MotrixDrawer:
                     self.initial = current
                     return
                 previous = current
-            raise RuntimeError("OpenDrawer camera assets did not settle")
+            raise RuntimeError(f"Camera assets did not settle for {self.config['task']}")
         except BaseException:
             self.close()
             raise
@@ -454,12 +489,7 @@ class MotrixDrawer:
             [mass[idx, idx] * torso_pd + bias[idx] if self.config["torso_compensation"] else torso_pd],
         )
 
-    def step(self, action):
-        if self.task is None and self.source_score is None:
-            raise ValueError(f"RoboCasa task {self.config['task']} lacks a MotrixSim success predicate")
-        from mxf.benchmarks.robocasa.io import action as check_action
-
-        action = check_action(action)
+    def set_goals(self, action):
         c = self.config
         low, high = np.asarray(c["arm_scale"])
         delta = low + (np.clip(action[:6], -1, 1) + 1) * (high - low) / 2
@@ -476,18 +506,22 @@ class MotrixDrawer:
         self.set_control("right_gripper", self.grip, normalized=True)
         base_rot = self.base.get_rotation_mat(self.data)
         theta = np.arctan2(base_rot[1, 0], base_rot[0, 0]) - self.init_yaw
-        x, y, yaw = action[7:10]
-        self.set_control(
-            "base",
-            [x * np.cos(theta) + y * np.sin(theta), -x * np.sin(theta) + y * np.cos(theta), yaw],
-            normalized=True,
-        )
+        self.set_control("base", base_velocity_command(action[7:10], theta, self.base_controller, self.forward_is_y),
+                         normalized=True)
         low, high = (v[0] for v in c["torso_scale"])
-        torso_goal = (
+        return (
             self.torso.get_dof_pos(self.data).item()
             + low
             + (np.clip(action[10], -1, 1) + 1) * (high - low) / 2
         )
+
+    def step(self, action):
+        if self.task is None and self.source_score is None:
+            raise ValueError(f"RoboCasa task {self.config['task']} lacks a MotrixSim success predicate")
+        from mxf.benchmarks.robocasa.io import action as check_action
+
+        action = check_action(action)
+        torso_goal = self.set_goals(action)
         for _ in range(self.substeps):
             self.servo(torso_goal)
             self.physics_step(self.data)

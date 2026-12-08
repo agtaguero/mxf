@@ -16,7 +16,7 @@ from types import SimpleNamespace
 import uuid
 import xml.etree.ElementTree as ET
 
-from mxf.geometry import rigid_group_properties
+from mxf.geometry import rigid_group_properties, rotation
 import numpy as np
 
 from mxf.records import file_sha256, write_json
@@ -69,10 +69,30 @@ def native_materials(model, tree, folder, target, hashes):
     return {"bindings": len(entries), "binding_sha256": digest, "native_cube_pixel_sha256": cubes, "differences": errors}
 
 
+def compiled_rigid_group(link, data, mapping, inertias):
+    # The last solver link carries the welded group's inertia. Earlier links
+    # in a multi-joint body are virtual. h/m also works for sub-epsilon masses
+    # where Link.center_of_mass reports zero but the solver retains h.
+    row = inertias[mapping.index + mapping.num - 1]
+    mass = row[0]
+    if mapping.ty != "link" or mass <= 0:
+        raise ValueError(f"Missing moving rigid group for {link.name}")
+    center = row[1:4] / mass
+    xx, xy, xz, yy, yz, zz = row[4:]
+    at_origin = np.array([[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]])
+    at_center = at_origin - mass * ((center @ center) * np.eye(3) - np.outer(center, center))
+    # l2h is the high-level link pose expressed in the solver frame.
+    pose = np.asarray(mapping.l2h_transform)
+    frame = link.get_rotation_mat(data).astype(float) @ rotation(pose[3:]).T
+    return mass, frame @ (center - pose[:3]), frame @ at_center @ frame.T
+
+
 def compare_scene(native, target, folder, asset_digests=None):
     import mujoco
-    from mxf.geometry import rotation
-    from mxf.benchmarks.robocasa.diagnostics.preflight import file_hash
+    from motrixsim import GeomCuboid
+    from mxf.benchmarks.robocasa.collision_surfaces import MAX_BOX_ERROR_M, box_corner_error
+    from mxf.benchmarks.robocasa.diagnostics.preflight import scene_asset_hashes
+    from mxf.runtime.mjcf import asset_references
     from mxf.benchmarks.robocasa.io import CAMERAS
 
     model, data = native.sim.model._model, native.sim.data._data
@@ -82,23 +102,42 @@ def compare_scene(native, target, folder, asset_digests=None):
     positions, rotations, masses, centers, inertias, axes, limits = {}, {}, {}, {}, {}, {}, {}
     missing, collision, dimensions = [], [], {}
     source_names = set()
-    mesh_frames = 0
+    mesh_frames = collision_geoms = 0
+    fitted = {g.get("name"): g.get("mesh") for g in ET.parse(folder / "motrix.xml").iterfind(
+        "worldbody//geom[@type='box'][@mesh]")}
+    box_errors = {}
+    verified_parts = set()
+    low = target.model.low
     widths = {int(mujoco.mjtGeom.mjGEOM_BOX): 3, int(mujoco.mjtGeom.mjGEOM_SPHERE): 1,
               int(mujoco.mjtGeom.mjGEOM_CYLINDER): 2, int(mujoco.mjtGeom.mjGEOM_CAPSULE): 2,
               int(mujoco.mjtGeom.mjGEOM_ELLIPSOID): 3}
     for i in range(model.ngeom):
         geom = model.geom(i)
         name = geom.name
+        parts = target.collision_parts.get(name or i, ())
+        if not name and not parts:
+            continue
+        if name:
+            source_names.add(name)
+            other = target.model.get_geom(name)
+            if other is None:
+                missing.append("geom/" + name)
+                continue
+            if parts and (other.collision_group or other.collision_affinity):
+                collision.append(name)
+        expected_mask = (int(model.geom_contype[i]), int(model.geom_conaffinity[i]))
+        if model.geom_contype[i] or model.geom_conaffinity[i]:
+            collision_geoms += 1
+        for part in parts or (name,):
+            actual = target.model.get_geom(part)
+            if actual is None or (any(expected_mask) and not low.get_collider_indices(part)):
+                missing.append("collider/" + part)
+            elif (actual.collision_group, actual.collision_affinity) != expected_mask:
+                collision.append(part)
+            elif parts:
+                verified_parts.add(part)
         if not name:
             continue
-        source_names.add(name)
-        other = target.model.get_geom(name)
-        if other is None:
-            missing.append("geom/" + name)
-            continue
-        if (int(model.geom_contype[i]), int(model.geom_conaffinity[i])) != (
-                other.collision_group, other.collision_affinity):
-            collision.append(name)
         kind = int(model.geom_type[i])
         if kind in widths:
             n = widths[kind]
@@ -108,7 +147,9 @@ def compare_scene(native, target, folder, asset_digests=None):
             rotations["geom/" + name] = float(np.max(np.abs(rotation(pose[3:]) - data.geom_xmat[i].reshape(3, 3))))
         elif kind == int(mujoco.mjtGeom.mjGEOM_MESH):
             idx = int(model.geom_dataid[i])
-            if getattr(other, "mesh_name", None) != model.mesh(idx).name:
+            mesh_name = model.mesh(idx).name
+            fitted_box = fitted.get(name) == mesh_name and isinstance(other, GeomCuboid)
+            if not fitted_box and getattr(other, "mesh_name", None) != mesh_name:
                 missing.append("mesh_binding/" + name)
                 continue
             # MuJoCo stores the compiled mesh in its principal-axis frame.
@@ -116,10 +157,26 @@ def compare_scene(native, target, folder, asset_digests=None):
             compiled = rotation(model.mesh_quat[idx][[1, 2, 3, 0]])
             frame = data.geom_xmat[i].reshape(3, 3) @ compiled.T
             origin = data.geom_xpos[i] - frame @ model.mesh_pos[idx]
+            if fitted_box:
+                # Recover the physical vertices from MuJoCo's compiled arrays.
+                # Check the target box center, extents, rotation and surface bound.
+                adr = model.mesh_vertadr[idx]
+                vertices = model.mesh_vert[adr:adr + model.mesh_vertnum[idx]] @ compiled.T + model.mesh_pos[idx]
+                low_corner, high_corner = vertices.min(axis=0), vertices.max(axis=0)
+                center = (low_corner + high_corner) / 2
+                half_size = np.asarray(other.size)
+                origin += frame @ center
+                size_error = float(np.max(np.abs(half_size - (high_corner - low_corner) / 2)))
+                dimensions["mesh_box/" + name] = size_error
+                box_errors[name] = float(box_corner_error(vertices, center - half_size, center + half_size))
+                if size_error > 1e-6 or box_errors[name] > MAX_BOX_ERROR_M + 1e-7:
+                    missing.append("mesh_box_surface/" + name)
             pose = other.get_pose(target.data)
             positions["mesh/" + name] = float(np.linalg.norm(pose[:3] - origin))
             rotations["mesh/" + name] = float(np.max(np.abs(rotation(pose[3:]) - frame)))
             mesh_frames += 1
+    link_maps = low.link_low_maps
+    inertial_rows = np.asarray(low.link_inertias).reshape(-1, 10)
     for i in range(1, model.nbody):
         name = model.body(i).name
         if not name:
@@ -134,23 +191,14 @@ def compare_scene(native, target, folder, asset_digests=None):
             # The engines may place mass on different fixed children. Compare
             # complete rigid groups in the same world-aligned local frame.
             members = np.flatnonzero(model.body_weldid == i)
-            native_parts, imported_parts = [], []
+            native_parts = []
             for child in members:
                 frame = data.ximat[child].reshape(3, 3)
                 native_parts.append((model.body_mass[child], data.xipos[child] - data.xpos[i],
                                      frame @ np.diag(model.body_inertia[child]) @ frame.T))
-            stack = [link]
-            origin = link.get_position(target.data).astype(float)
-            while stack:
-                child = stack.pop()
-                stack.extend(fixed for fixed in child.children if fixed.num_joints == 0)
-                frame = child.get_rotation_mat(target.data).astype(float)
-                center = child.get_position(target.data).astype(float) - origin + frame @ child.center_of_mass
-                xx, yy, zz, xy, xz, yz = child.get_inertia_override(target.data)
-                tensor = np.array([[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]])
-                imported_parts.append((child.mass, center, frame @ tensor @ frame.T))
             mass, center, tensor = rigid_group_properties(native_parts)
-            imported_mass, imported_center, imported_tensor = rigid_group_properties(imported_parts)
+            imported_mass, imported_center, imported_tensor = compiled_rigid_group(
+                link, target.data, link_maps[link.index], inertial_rows)
             masses[name] = abs(imported_mass - mass)
             centers[name] = float(np.max(np.abs(imported_center - center)))
             inertias[name] = float(np.max(np.abs(imported_tensor - tensor)))
@@ -177,21 +225,20 @@ def compare_scene(native, target, folder, asset_digests=None):
                 missing.append("site/" + name)
             else:
                 positions["site/" + name] = float(np.linalg.norm(site.get_position(target.data) - data.site_xpos[i]))
-    assets = {el.get("file") for el in ET.parse(folder / "scene.xml").findall("./asset/*") if el.get("file")}
+    tree = ET.parse(folder / "scene.xml")
+    assets = {filename for _, _, filename in asset_references(tree)}
     if asset_digests is not None and set(asset_digests) != assets:
         raise ValueError("Imported asset paths differ from the sampled MJCF")
-    manifest = (sorted(asset_digests.items()) if asset_digests is not None else
-                sorted((str(p), file_hash(Path(p))) for p in assets))
+    manifest = sorted((asset_digests if asset_digests is not None else scene_asset_hashes(tree, folder)).items())
 
     def maximum(values):
         name = max(values, key=values.get)
         return {"count": len(values), "worst": name, "max": values[name]}
 
-    tree = ET.parse(folder / "scene.xml")
     # Aliases keep the original analytic geometry for planning and collision.
     # Only omit generated render surfaces for existing named primitives if the
     # independent model readback confirmed the mesh identity and zero masks.
-    extra = set(filter(None, target.model.geom_names)) - source_names
+    extra = set(filter(None, target.model.geom_names)) - source_names - verified_parts
     aliases = {"mxf_cube_visual_" + g.get("name") for g in tree.findall("worldbody//geom") if
                g.get("name") and g.get("type") in ("box", "cylinder")}
     render_only = extra.intersection(aliases)
@@ -199,6 +246,7 @@ def compare_scene(native, target, folder, asset_digests=None):
         extra -= render_only
     native_textures = native_materials(model, tree, folder, target.materials, dict(manifest))
     return {"mass_comparison": "both_welded_groups.v1", "mesh_frames_checked": mesh_frames,
+            "collision_geoms_checked": collision_geoms, "fitted_box_surface_error_bound_m": box_errors,
             "inertial_binding": json.loads((folder / "inertials.json").read_bytes()).get("schema", "legacy_named_positive"),
             "native_materials": native_textures, "material_readback": target.materials,
             "named_native_geoms": len(source_names), "extra_geoms": sorted(extra),

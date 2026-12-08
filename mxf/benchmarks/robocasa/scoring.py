@@ -2,8 +2,8 @@
 
 import argparse
 from contextlib import contextmanager
-from mxf.runtime.mjcf import bundle_xml
-import hashlib
+from mxf.benchmarks.robocasa.reset import native_protocol, native_reset, reset_digest, verify_native_case, verify_protocol
+from mxf.records import write_json
 import json
 from pathlib import Path
 import socket
@@ -57,13 +57,18 @@ def original_action(wrapper, action):
 @contextmanager
 def source_rules(wrapper, scene):
     import mujoco
-    from mxf.benchmarks.robocasa.evaluation import digest
 
     env = wrapper.env
     sim = env.sim
-    if (hashlib.sha256(bundle_xml(sim.model.get_xml()).encode()).hexdigest() != scene["xml_sha256"] or
-            digest(np.asarray(sim.get_state().flatten(), dtype="<f8")) != scene["initial_state_sha256"]):
-        raise ValueError("Original task reconstruction differs from the sampled MotrixSim case")
+    verify_native_case(env, scene)
+    expected = scene.get("reset_state_sha256")
+    if "initial_ctrl" in scene:
+        named = reset_digest(scene)
+        if expected is not None and named != expected:
+            raise ValueError("Named kitchen reset differs from the recorded controller state")
+        expected = named
+    if expected is not None and reset_digest(native_reset(env)) != expected:
+        raise ValueError("Original kitchen joint or controller reset differs")
     model, data = sim.model._model, sim.data._data
     measured = MeasuredContacts(sim.data)
 
@@ -119,14 +124,14 @@ def source_rules(wrapper, scene):
 
 
 def serve(args, stream):
-    import gymnasium as gym
-    import robocasa  # noqa: F401
+    from mxf.benchmarks.robocasa.sampling import make_kitchen
 
     scene = json.loads((args.work / "scene.json").read_text())
-    np.random.seed(scene["seed"])
-    gym_env = gym.make(f"robocasa/{scene['task']}", split=scene["split"], seed=scene["seed"])
+    gym_env = make_kitchen(scene["task"], scene["split"], scene["seed"])
     try:
-        gym_env.reset()
+        observation, _ = gym_env.reset()
+        verify_protocol(scene, native_protocol(gym_env.unwrapped.env, scene["task"],
+                                               observation["annotation.human.task_description"]))
         with source_rules(gym_env.unwrapped, scene) as score:
             send(stream, {"ready": True})
             for line in stream:
@@ -140,7 +145,7 @@ class MeasuredKitchenScore:
         self.score = score
         self.env = env
         self.names = tuple(env.config["joints"])
-        self.geoms = tuple(env.model.geom_names)
+        self.geoms = env.contact_names
         env.model.reports.contacting_geoms = True
         self.last = {}
         self.last_contact_pairs = None
@@ -151,13 +156,14 @@ class MeasuredKitchenScore:
         env = self.env
         state = env.joint_state()
         contacts = env.model.get_contact_query(env.data)
-        pairs = []
+        pairs = set()
         for i, first in enumerate(self.geoms):
             for j in contacts.contacting_geoms(i):
                 if j > i:
-                    if not first or not self.geoms[j]:
+                    if first in (None, "") or self.geoms[j] in (None, ""):
                         raise ValueError("Unmapped unnamed kitchen contact")
-                    pairs.append((first, self.geoms[j]))
+                    pairs.add(tuple(sorted((first, self.geoms[j]), key=str)))
+        pairs = sorted(pairs, key=lambda pair: tuple(map(str, pair)))
         self.last_contact_pairs = pairs
         result = self.score({
             "position": np.concatenate([state[k]["qpos"] for k in self.names]).tolist(),
@@ -240,10 +246,22 @@ if __name__ == "__main__":
     parser.add_argument("work", type=Path)
     parser.add_argument("fd", nargs="?", type=int)
     parser.add_argument("--sample")
+    parser.add_argument("--reset-output", type=Path)
     parser.add_argument("--split", choices=("pretrain", "target"))
     parser.add_argument("--seed", type=int)
     args = parser.parse_args()
-    if args.sample:
+    if args.reset_output:
+        from mxf.benchmarks.robocasa.diagnostics.preflight import headless_env
+
+        scene = json.loads((args.work / "scene.json").read_bytes())
+        with headless_env(scene["task"], scene["split"], scene["seed"]) as wrapped:
+            observation, _ = wrapped.reset()
+            env = wrapped.unwrapped.env
+            verify_native_case(env, scene)
+            protocol = native_protocol(env, scene["task"], observation["annotation.human.task_description"])
+            write_json(args.reset_output, {**native_reset(env), **protocol, "xml_sha256": scene["xml_sha256"],
+                                          "initial_state_sha256": scene["initial_state_sha256"]})
+    elif args.sample:
         from mxf.benchmarks.robocasa.evaluation import NativeDrawer
 
         args.work.parent.mkdir(parents=True, exist_ok=True)

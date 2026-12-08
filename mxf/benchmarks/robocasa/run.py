@@ -41,14 +41,15 @@ def execute(args, folder):
             *options,
         )
     scored = args.mode == "policy"
-    keys = ["task", "seed", "split", "xml_sha256", "initial_state_sha256"]
+    keys = ["task", "seed", "split", "xml_sha256", "initial_state_sha256", "reset_state_sha256", "instruction", "horizon"]
     if scored:
-        keys.append("policy_identity")
-    return paired(
-        *(
-            read(folder / d, "result.json" if scored else "preview.json")
-            for d in ("native", "motrixsim")
-        ),
-        keys,
-        scored=scored,
-    )
+        keys.extend(("policy_identity", "prompt_mode"))
+    rows = []
+    for directory in (folder / "native", folder / "motrixsim"):
+        row = read(directory, "result.json" if scored else "preview.json")
+        prompt = read(directory, "initial.json")["instruction"]
+        if (not isinstance(prompt, str) or not prompt.strip() or row.get("instruction", prompt) != prompt
+                or type(row.get("horizon")) is not int or row["horizon"] <= 0):
+            raise ValueError("Missing or conflicting kitchen instruction or horizon")
+        rows.append({**row, "instruction": prompt, "prompt_mode": row.get("mode", "policy")})
+    return paired(*rows, keys, scored=scored)

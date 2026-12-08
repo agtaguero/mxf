@@ -17,6 +17,7 @@ from PIL import Image
 
 
 from mxf.records import write_json
+from mxf.benchmarks.robocasa.reset import native_protocol, native_reset, reset_digest, verify_protocol
 from mxf.benchmarks.robocasa.tasks import COFFEE_TASKS, DRAWER_TASKS, TASKS, export_task, native_metrics
 
 
@@ -37,7 +38,7 @@ def write_inertials(folder, model):
     write_json(folder / "inertials.json", {"schema": "native_all_bodies.v2", "bodies": bodies})
 
 
-def write_reset_dynamics(folder, model, config):
+def write_reset_dynamics(folder, model, config, reference):
     import mujoco
 
     compiled = getattr(model, "_model", model)
@@ -55,6 +56,7 @@ def write_reset_dynamics(folder, model, config):
     mujoco.mj_jacSite(compiled, scratch, linear, angular, compiled.site(config["eef_site"]).id)
     np.savez(
         folder / "reset-dynamics.npz",
+        native_reset=json.dumps(reference, allow_nan=False),
         joint_names=[compiled.joint(i).name for i in ids],
         mass=mass[np.ix_(columns, columns)],
         bias=scratch.qfrc_bias[columns],
@@ -63,13 +65,10 @@ def write_reset_dynamics(folder, model, config):
 
 
 def export_scene(env, observation, folder, seed, split="pretrain", task="OpenDrawer"):
-    from robocasa.utils.dataset_registry_utils import get_task_horizon
-    from mxf.benchmarks.libero.native import snapshot
-
     model = env.sim.model
     robot = env.robots[0]
     controllers = robot.composite_controller.part_controllers
-    arm, torso, base = (controllers[k] for k in ("right", "torso", "base"))
+    arm, torso = (controllers[k] for k in ("right", "torso"))
     grip = robot.gripper["right"]
     from mxf.runtime.mjcf import bundle_xml
     xml = bundle_xml(model.get_xml(), folder)
@@ -78,26 +77,18 @@ def export_scene(env, observation, folder, seed, split="pretrain", task="OpenDra
     parts = {}
     for part, indexes in robot._ref_actuators_indexes_dict.items():
         parts[part] = [model.actuator_id2name(int(i)) for i in indexes]
-    try:
-        horizon = get_task_horizon(task)
-        horizon_source = "official_dataset_registry"
-    except ValueError:
-        horizon = int(env.horizon)
-        horizon_source = "native_environment_default"
+    reference = {**native_reset(env), **native_protocol(env, task, observation["annotation.human.task_description"]),
+                 "xml_sha256": hashlib.sha256(xml.encode()).hexdigest(),
+                 "initial_state_sha256": digest(np.asarray(env.sim.get_state().flatten(), dtype="<f8"))}
     config = {
         "task": task,
         "split": split,
         "seed": seed,
-        "instruction": observation["annotation.human.task_description"],
-        "horizon": horizon,
-        "horizon_source": horizon_source,
         "control_hz": env.control_freq,
         "physics_dt": model.opt.timestep,
         "camera_clip_m": [model.stat.extent * model.vis.map.znear, model.stat.extent * model.vis.map.zfar],
-        "joints": snapshot(env),
-        "xml_sha256": hashlib.sha256(xml.encode()).hexdigest(),
-        "initial_state_sha256": digest(np.asarray(env.sim.get_state().flatten(), dtype="<f8")),
-        "initial_ctrl": dict(zip(model.actuator_names, env.sim.data.ctrl, strict=True)),
+        **reference,
+        "reset_state_sha256": reset_digest(reference),
         "negative_springs": {
             model.joint_id2name(i): {"stiffness": float(k), "reference": float(model.qpos_spring[model.jnt_qposadr[i]])}
             for i, k in enumerate(model.jnt_stiffness) if k < 0
@@ -107,15 +98,11 @@ def export_scene(env, observation, folder, seed, split="pretrain", task="OpenDra
         "arm_joints": robot.robot_model.arm_joints,
         "gripper_joints": grip.joints,
         "gripper_speed": grip.speed,
-        "gripper_memory": grip.current_action,
         "eef_site": model.site_id2name(robot.eef_site_id["right"]),
         "eef_body": robot.robot_model.eef_name["right"],
         "base_site": robot.robot_model.base.correct_naming("center"),
         "arm_base_site": f"{arm.naming_prefix}{arm.part_name}_center",
-        "base_initial_ori": base.init_ori,
-        "arm_rest": arm.initial_joint,
-        "arm_goal_pos": arm.goal_pos,
-        "arm_goal_ori": arm.goal_ori,
+        "base_controller": robot.part_controller_config["base"]["type"],
         "arm_scale": [arm.output_min, arm.output_max],
         "arm_kp": arm.kp,
         "arm_kd": arm.kd,
@@ -125,22 +112,21 @@ def export_scene(env, observation, folder, seed, split="pretrain", task="OpenDra
         "torso_compensation": torso.use_torque_compensation,
         **(export_task(env, task) if task in TASKS else {}),
     }
-    write_reset_dynamics(folder, model, config)
+    write_reset_dynamics(folder, model, config, reference)
     write_json(folder / "scene.json", config)
     return config
 
 
 class NativeDrawer:
     def __init__(self, folder, seed, *, split="pretrain", task="OpenDrawer"):
-        import gymnasium as gym
-        import robocasa  # noqa: F401 - registers the upstream Gym environments.
+        from mxf.benchmarks.robocasa.sampling import make_kitchen
 
-        np.random.seed(seed)
-        self.gym = gym.make(f"robocasa/{task}", split=split, seed=seed)
+        self.gym = make_kitchen(task, split, seed)
         try:
             self.initial, _ = self.gym.reset()
             self.env = self.gym.unwrapped.env
             self.config = export_scene(self.env, self.initial, folder, seed, split, task)
+            self.reset_state_sha256 = self.config["reset_state_sha256"]
         except BaseException:
             self.close()
             raise
@@ -162,6 +148,10 @@ class NativeDrawer:
         for field in ("seed", "task", "split", "xml_sha256", "initial_state_sha256"):
             if saved[field] != self.config[field]:
                 raise ValueError(f"Saved state differs from the native case in {field}")
+        if saved.get("reset_state_sha256", self.reset_state_sha256) != self.reset_state_sha256:
+            raise ValueError("Saved state differs from the native kitchen reset")
+        if "instruction" in saved or "horizon" in saved:
+            verify_protocol(saved, self.config)
         sim = self.env.sim
         for name, joint in saved["joints"].items():
             data_joint = sim.data._data.joint(name)
@@ -231,6 +221,8 @@ def rollout(env, args, output):
     ]
     obs = env.initial
     initial = io.observation(obs)
+    if initial["instruction"] != env.config["instruction"]:
+        raise ValueError("Policy observation differs from the native kitchen instruction")
     write_json(output / "initial.json", io.summary(initial))
     if hasattr(env, "reset_checks"):
         write_json(output / "reset-checks.json", env.reset_checks)
@@ -316,9 +308,11 @@ def rollout(env, args, output):
             "split": env.config["split"],
             "seed": env.config["seed"],
             "initial_state_sha256": env.config["initial_state_sha256"],
+            "reset_state_sha256": env.reset_state_sha256,
             "xml_sha256": env.config["xml_sha256"],
             "policy_identity": policy.identity_sha256,
             "steps": step + 1,
+            "instruction": initial["instruction"],
             "horizon": horizon,
             "forwards": policy.forward_count - initial_forwards,
             "success": success,
@@ -342,13 +336,14 @@ def rollout(env, args, output):
                 result["scorer"] = "RoboCasa.Kitchen._post_action+Gym._check_success"
                 result["scored_actions"] = env.source_score.steps
             result["camera_clip_m"] = env.config.get("camera_clip_m")
-            result["near_view_fade_disabled"] = args.rgb_renderer == "motrixsim"
+            result["near_view_fade_disabled"] = args.rgb_renderer == "motrixsim" and result["camera_clip_m"] is None
         result["horizon_source"] = env.config.get("horizon_source", "official_dataset_registry")
         if args.staged_prompts:
             result.update(mode="policy_with_staged_prompts", stage_transitions=stage_transitions)
         write_json(output / "final-state.json", {
             **{field: result[field] for field in
-               ("task", "split", "seed", "xml_sha256", "initial_state_sha256", "success")},
+               ("task", "split", "seed", "xml_sha256", "initial_state_sha256", "reset_state_sha256",
+                "instruction", "horizon", "success")},
             "joints": env.joint_state(),
             "measurements": measurements,
         })
@@ -420,7 +415,8 @@ def main():
         if not (args.work / "scene.json").is_file():
             subprocess.run([str(python), "-B", "-m", "mxf.benchmarks.robocasa.scoring", str(args.work.resolve()),
                             "--sample", args.task, "--split", args.split, "--seed", str(args.seed)], check=True)
-        env = MotrixDrawer(args.work, cameras=args.rgb_renderer == "motrixsim", ambient_scale=args.ambient_scale)
+        env = MotrixDrawer(args.work, cameras=args.rgb_renderer == "motrixsim", ambient_scale=args.ambient_scale,
+                           native_python=python)
     try:
         if (args.task, args.seed, args.split) != (env.config["task"], env.config["seed"], env.config["split"]):
             raise ValueError("Reference scene task, seed or split differs from the request")
@@ -439,15 +435,20 @@ def main():
 
             save_views(args.output, "initial", env.initial)
             write_json(args.output / "initial.json", io.summary(io.observation(env.initial)))
+            if hasattr(env, "reset_checks"):
+                write_json(args.output / "reset-checks.json", env.reset_checks)
             write_json(args.output / "preview.json", {
                 "task": env.config["task"],
                 "split": args.split,
                 "seed": args.seed,
                 "physics_backend": args.engine,
+                "instruction": env.initial["annotation.human.task_description"],
+                "horizon": env.config["horizon"],
                 "backend_version": importlib.metadata.version(args.engine),
                 "rgb_renderer": args.rgb_renderer if args.engine == "motrixsim" else "mujoco",
                 "xml_sha256": env.config["xml_sha256"],
                 "initial_state_sha256": env.config["initial_state_sha256"],
+                "reset_state_sha256": env.reset_state_sha256,
                 "initial_measurements": env.measurements(),
                 "task_scoring_available": args.task in TASKS,
             })
