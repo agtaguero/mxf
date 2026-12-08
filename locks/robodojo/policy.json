@@ -1,12 +1,15 @@
 {
   "checkpoints": {
     "0": {
+      "path": "weights/robodojo-seed0",
       "train_config_name": "pi05_base_aloha_full_sim_arx-x5_seed_0"
     },
     "1": {
+      "path": "weights/robodojo-seed1",
       "train_config_name": "pi05_base_aloha_full_sim_arx-x5_seed_1"
     },
     "2": {
+      "path": "weights/robodojo-seed2",
       "train_config_name": "pi05_base_aloha_full_sim_arx-x5_seed_2"
     }
   },

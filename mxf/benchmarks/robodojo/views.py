@@ -133,6 +133,8 @@ def import_cameras(world, path):
             if camera_parent is None:
                 cameras.append(camera)
             else:
+                camera.position_track = msd.PositionTrack.FixedLocal
+                camera.rotation_track = msd.RotationTrack.FixedLocal
                 mounts[camera_parent] = camera
             specifications[name] = {
                 "usd_prim": str(path), "mount": camera_parent, "size": [w, h],

@@ -6,7 +6,7 @@ import select
 import subprocess
 
 from mxf.paths import ROOT
-from mxf.resources import digest, read_lock
+from mxf.resources import digest, weight_files
 from mxf.runtime.runner import command, paired, read, run
 from .verified_binding import binding
 
@@ -20,7 +20,7 @@ def configure(parser):
         default=0,
         help="Zero-based ordinal in the official numeric layout queue",
     )
-    parser.add_argument("--mode", choices=("policy", "preview"), default="policy")
+    parser.add_argument("--mode", choices=("policy", "preview", "board-reply"), default="policy")
 
 
 @contextmanager
@@ -35,7 +35,6 @@ def policy(args, log_path):
             "policy-robodojo", "mxf.benchmarks.robodojo.verified_binding", "serve",
             "--source", ROOT / "upstream/robodojo", "--project-root", ROOT,
             "--task", args.task, "--seed", args.seed, "--policy-seed", args.seed,
-            "--checkpoint", ROOT / f"weights/robodojo-seed{args.seed}",
             "--port", 0, "--ready-fd", notice.fileno(),
         )
         with subprocess.Popen(
@@ -61,6 +60,8 @@ def policy(args, log_path):
 
 
 def execute(args, folder):
+    if args.mode == "board-reply" and args.task != "play_tic_tac_toe":
+        raise ValueError("The physical board reply requires play_tic_tac_toe")
     module = "mxf.benchmarks.robodojo.rigid"
     options = ["--task", args.task, "--seed", args.seed, "--layout", args.layout]
     source = ROOT / "upstream/robodojo"
@@ -80,21 +81,15 @@ def execute(args, folder):
     if reference["layout_sha256"] != case["sha256"]:
         raise ValueError("Exported Isaac scene differs from its frozen layout")
     options += ["--reference", scene, "--output", target]
-    if args.mode == "preview":
-        run("motrix", module, "motrix", "--preview", *options, overlay="motrix-usd")
-        return paired(
-            reference,
-            read(target),
-            ("task", "seed", "layout", "layout_sha256"),
-            scored=False,
-        )
-    identity = digest(
-        [
-            item
-            for item in read_lock("robodojo/weights.json")
-            if item["path"].startswith(f"weights/robodojo-seed{args.seed}/")
-        ]
-    )
+    if args.mode in ("preview", "board-reply"):
+        extra = ["--board-reply"] if args.mode == "board-reply" else []
+        run("motrix", module, "motrix", "--preview", *extra, *options, overlay="motrix-usd")
+        result = read(target)
+        report = paired(reference, result, ("task", "seed", "layout", "layout_sha256"), scored=False)
+        if extra:
+            report.update(read(target, "board-reply.json"))
+        return report
+    identity = digest(weight_files("robodojo", training_seed=args.seed))
     with policy(args, folder / "native-policy.log") as port:
         run(
             "robodojo",

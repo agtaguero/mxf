@@ -399,6 +399,11 @@ def support_control_readback(scene, directory, native, expected_ticks):
     gain = np.asarray(robot["drive_properties"]["kd"])[arm] / np.asarray(robot["drive_properties"]["kp"])[arm]
     initial = record["initial_commands"]
     stride = round(1 / (native["control_hz"] * native["dt"]))
+    target_result = load(directory / "result.json")
+    minimum_substeps = target_result.get("support_gripper_min_substeps", target_result.get("support_gripper_substeps"))
+    # Archived previews waited one policy action before issuing a fixed queue.
+    target_delay = target_result.get("first_support_command_tick", stride + 1) - 1
+    require(target_delay in (0, stride), "Unknown support dispatch boundary")
     raw = scene / "support-native-prefix.json"
     native_ticks = 0
     completion = {}
@@ -408,7 +413,6 @@ def support_control_readback(scene, directory, native, expected_ticks):
     if "support_move_bank" in native:
         from mxf.benchmarks.robodojo.support import MoveBank
         bank = MoveBank(scene, native)
-        target_result = load(directory / "result.json")
         if "control_probe" in target_result:
             decisions = target_result["control_probe"]["steps"]
         else:
@@ -420,20 +424,21 @@ def support_control_readback(scene, directory, native, expected_ticks):
                 "Out-of-order opponent moves")
     with np.load(scene / "support-initial-queue.npz", allow_pickle=False) as packet:
         positions, velocities, opening = packet["arm_position"], packet["arm_velocity"], packet["gripper_position"]
+        grip_velocity = packet["gripper_velocity"]
 
-    def verify(rows, target):
+    def verify(rows, target, start):
         last_gripper = np.asarray(initial["gripper"]["position"])
         ticks = 0
-        active, start, total = None, stride, count
-        pos, vel, openings = positions, velocities, opening
+        active, total = None, count
+        pos, vel, openings, grip_vel = positions, velocities, opening, grip_velocity
         for ticks, row in enumerate(rows, 1):
             if bank is not None and ticks in moves:
                 require(active is None or ticks - 1 >= start + total, "Opponent discarded active commands")
                 active, start = moves[ticks], ticks - 1
                 pos, vel = bank.read(active, "arm")
-                grippers, _ = bank.read(active, "gripper")
-                openings, total = grippers, bank.sizes[active]
-            queried = ticks > stride if bank is None else active is not None
+                openings, grip_vel = bank.read(active, "gripper")
+                total = bank.sizes[active]
+            queried = ticks > start if bank is None else active is not None
             consumed = min(max(0, ticks - start), total) if queried else 0
             issued = queried and start < ticks <= start + total
             q = pos[consumed - 1] if consumed else initial["arm"]["position"]
@@ -456,6 +461,20 @@ def support_control_readback(scene, directory, native, expected_ticks):
                 require(row["step"] == ticks and proof["consumed"] == consumed and proof["queried"] == queried
                         and proof.get("move") == active and proof["remaining"] == (total - consumed if queried else 0) and
                         np.allclose(proof["drive_commands"], expected, atol=2e-6, rtol=0), "Incorrect support PD drive commands")
+                if minimum_substeps is not None:
+                    drive = proof["finger_drive"]
+                    n = drive["substeps"]
+                    require(type(n) is int and n >= minimum_substeps and (n & (n - 1)) == 0,
+                            "Invalid support gripper integration interval")
+                    v_ref = grip_vel[consumed - 1] if consumed else initial["gripper"]["velocity"]
+                    q_meas = finite_vector(drive["position"], len(fingers))
+                    v_meas = finite_vector(drive["velocity"], len(fingers))
+                    kp, kd, cap = (np.asarray(robot["drive_properties"][k])[fingers] for k in ("kp", "kd", "max_force"))
+                    force = np.clip(kp * (targets[fingers] - q_meas) + kd * (v_ref - v_meas), -cap, cap)
+                    require(np.all(np.abs(v_meas) <= np.asarray(robot["drive_properties"]["max_velocity"])[fingers] + 1e-6)
+                            and np.allclose(drive["target_velocity"], v_ref, atol=2e-6, rtol=0)
+                            and np.allclose(finite_vector(drive["force_n"], len(fingers)), force, atol=2e-5, rtol=2e-6),
+                            "Support finger motor forces differ from the original force-limited PD commands")
                 if ticks in native_samples and "eef_wxyz" in proof:
                     measured = native_samples[ticks]
                     q_actual = finite_vector(row["joint_position"][side], len(robot["joint_names"]))
@@ -484,15 +503,18 @@ def support_control_readback(scene, directory, native, expected_ticks):
         require(sha(raw) == native["support_prefix_sha256"] and prefix["queue_sha256"] == record["sha256"] and
                 prefix["task"] == native["task"] and prefix["layout_sha256"] == native["layout_sha256"] and
                 prefix["physics_ticks_per_action"] == stride, "Different original support prefix")
-        native_ticks = verify(prefix["steps"], False)
+        native_delay = prefix.get("first_command_tick", stride + 1) - 1
+        require(native_delay in (0, stride), "Unknown native support dispatch boundary")
+        require(native_delay == target_delay, "The fixed trajectory starts on different physics ticks")
+        native_ticks = verify(prefix["steps"], False, native_delay)
         native_samples.update({r["tick"]: r["measured"] for r in prefix["steps"] if "measured" in r})
         if prefix.get("mode") == "complete_support_trajectory":
-            require(native_ticks == stride * (1 + (count + stride - 1) // stride) and prefix["original_stability"]["checked"] is True
+            require(native_ticks == native_delay + stride * ((count + stride - 1) // stride) and prefix["original_stability"]["checked"] is True
                     and type(prefix["original_stability"]["candidate_unstable"]) is bool, "Incomplete original support trajectory")
             completion = {"original_stability": prefix["original_stability"]}
         else:
             require(native_ticks == 2 * stride, "Incomplete native support trajectory prefix")
-    ticks = verify(read_array(directory / "steps.json"), True)
+    ticks = verify(read_array(directory / "steps.json"), True, target_delay)
     if geometry:
         completion["measured_trajectory"] = geometry
     require(ticks == expected_ticks and ticks > 0, "Incomplete MotrixSim support trajectory")
@@ -501,7 +523,7 @@ def support_control_readback(scene, directory, native, expected_ticks):
         count = sum(bank.sizes[k] for k in moves.values())
         consumed = sum(min(max(0, ticks - start + 1), bank.sizes[k]) for start, k in moves.items())
     else:
-        consumed = min(max(0, ticks - stride), count)
+        consumed = min(max(0, ticks - target_delay), count)
     return {"native_drive_ticks": native_ticks, "target_drive_ticks": ticks, "queue_ticks": count,
             "consumed_ticks": consumed, "queue_sha256": record["sha256"],
             "target_trace_sha256": sha(directory / "steps.json"), **completion}
@@ -573,7 +595,16 @@ def preview_control_readback(directory, native, result):
     stride = round(1 / (native["dt"] * native["control_hz"]))
     steps = probe["steps"]
     support = native.get("support_queue", {})
-    limit = max(2, 1 + (support.get("ticks", 0) + stride - 1) // stride)
+    delay = result.get("first_support_command_tick", stride + 1) - 1
+    limit = (delay + support["ticks"] + stride - 1) // stride if support.get("ticks") else 2
+    if "board_reply" in probe:
+        decisions = [(i, r["support_move"]) for i, r in enumerate(steps, 1) if r.get("support_move")]
+        require(len(decisions) == 1 and decisions[0][1] == probe["board_reply"]["expected_move"]
+                and steps[-1]["support_stability"] == {"checked": True, "candidate_unstable": False},
+                "Missing or rejected physical board reply")
+        issued, move = decisions[0]
+        count = native["support_move_bank"]["physics_ticks"][move]
+        limit = issued + (count + stride - 1) // stride
     require(stride == probe["physics_ticks_per_action"] and 1 <= len(steps) <= limit and
             np.allclose(original_state(native), finite_vector(probe["initial"], 14), rtol=0, atol=1e-5),
             "Incorrect original observation or action interval in the short control probe")
@@ -592,13 +623,26 @@ def preview_control_readback(directory, native, result):
             if "support_stability" in step:
                 state = step["support_stability"]
                 require(type(state["candidate_unstable"]) is bool and type(state["checked"]) is bool and
-                        ("support_move_bank" in native or state["checked"] == (tick - stride >= support["ticks"])) and
+                        ("support_move_bank" in native or state["checked"] == (tick - delay >= support["ticks"])) and
                         (not state["candidate_unstable"] or state["checked"]), "Incorrect original support check boundary")
+    archived_prefix = "first_support_command_tick" not in result and len(steps) == 2
     require(tick == stride * len(steps) == result["steps"] and
-            (len(steps) in (2, limit) or steps[-1]["success"] or steps[-1]["task_failed"]), "Truncated short-control trace")
+            (len(steps) == limit or archived_prefix or steps[-1]["success"] or steps[-1]["task_failed"]), "Truncated short-control trace")
     placement = {"placement_readback": placement_readback(directory, native, steps, stride)} if "placement_monitor" in native else {}
     return {"status": "executed", "actions": len(steps), "physics_ticks": tick, "trace_sha256": sha(directory / "steps.json"),
             **({"support_stability": steps[-1]["support_stability"]} if "support_stability" in steps[-1] else {}), **placement}
+
+
+def board_reply_readback(scene, directory, native):
+    result = load(directory / "result.json")
+    probe = preview_control_readback(directory, native, result)
+    require(probe["status"] == "executed" and "board_reply" in result["control_probe"],
+            f"Physical board reply failed: {probe}")
+    speeds = speed_readback(directory, native, result)
+    require(validate_velocity_stops(native, result) and not any(s["ticks_over_limit"] for s in speeds.values()),
+            "Physical board reply exceeded or lost a native joint velocity limit")
+    return {"board_reply": probe, "support": support_control_readback(scene, directory, native, result["steps"]),
+            "joint_velocity_limits": speeds}
 
 
 def policy_state_readback(directory, native, source):
@@ -976,8 +1020,11 @@ def verify_attempt(manifest_path, source, queues, horizons, scene_directory=None
                 from mxf.benchmarks.robodojo.collisions import hull_readback
                 observations["native_collision_hulls"] = hull_readback(scene_directory, native, result)
             if "object_contact_surfaces" in native:
-                from mxf.benchmarks.robodojo.surface_materials import verify
-                observations["object_contact_surfaces"] = verify(native["object_contact_surfaces"], result["object_contact_surfaces"])
+                from mxf.benchmarks.robodojo.surface_materials import sources_for_layout, verify
+                surfaces, compiled = native["object_contact_surfaces"], result["object_contact_surfaces"]
+                if any(s not in surfaces["shapes"] for pair in compiled["pairs"] for s in pair["source"]):
+                    surfaces = sources_for_layout(scene_directory, native)
+                observations["object_contact_surfaces"] = verify(surfaces, compiled)
             if "Dynamic" in native.get("layout_types", ()):
                 from mxf.benchmarks.robodojo.conveyor import readback
                 transport = observations["conveyor_transport"] = readback(scene_directory, attempt / "motrixsim", native, result)

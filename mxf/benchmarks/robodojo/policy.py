@@ -146,8 +146,21 @@ class JointActions:
                 if side in self.committed:
                     self.committed[side] = float(position)
             self.controller.tick()
-        if getattr(self.controller, "support", None) is not None and self.controller.support.bank is None:
-            self.controller.support.queried = True
+
+
+def release_board_player(args, controller, reference):
+    """Release only the player's piece. The original opponent chooses and executes the reply."""
+    proof = json.loads((args.reference / "support-board-differential.json").read_text())
+    placed = next(row for row in proof["cases"] if row["case"] == "player_placed")
+    pose = np.array(placed["poses_wxyz"]["player_piece0"])
+    pose[2] = controller.fixed_objects["checkerboard"][2] + .055
+    path = reference["objects"]["player_piece0"]["prim_path"]
+    joint = next(j for j in controller.model.floating_bases if j.name == path)
+    data = controller.data
+    pos, vel = data.dof_pos.copy(), data.dof_vel.copy()
+    pos[joint.dof_pos_indices], vel[joint.dof_vel_indices] = pose[[0, 1, 2, 4, 5, 6, 3]], 0.
+    data.reset(controller.model, pos, vel, forward_kinematic=True, reset_overrides=False)
+    return {"player_release_wxyz": pose, "expected_move": placed["native"]["support_move"]}
 
 
 def control_probe(args, controller, reference):
@@ -155,12 +168,21 @@ def control_probe(args, controller, reference):
     initial = np.asarray(policy.state())
     steps = []
     support = getattr(controller, "support", None)
-    limit = 2 if support is None or support.bank is not None else 1 + (support.total + policy.substeps - 1) // policy.substeps
+    limit = 2 if support is None or support.bank is not None else (support.total + policy.substeps - 1) // policy.substeps
+    board = None
     try:
         with live_reward(args, controller, [policy.low, policy.high]) as score:
+            if getattr(args, "board_reply", False):
+                if support is None or support.bank is None:
+                    raise ValueError("The board reply requires an original reactive trajectory bank")
+                board = release_board_player(args, controller, reference)
+                # Allow a second for the released player piece to settle and trigger the original query.
+                limit = int(np.ceil(max(support.bank.sizes.values()) / policy.substeps) + np.ceil(reference["control_hz"]))
             for index in range(limit):
                 action = initial.copy()
-                if index < 2 and support is None:
+                if board:
+                    action[[6, 13]] = 1.
+                elif index < 2 and support is None:
                     direction = 1. if index == 0 else -1.
                     action[[0, 7]] += [.04 * direction, -.04 * direction]
                     action[[6, 13]] = [.65, .8] if index == 0 else [.9, .55]
@@ -172,6 +194,11 @@ def control_probe(args, controller, reference):
                               **({"placement": controller.placement.frame()} if controller.placement else {})})
                 if result["success"] or result["task_failed"] or result.get("support_stability", {}).get("checked"):
                     break
+            if board:
+                if (support.move != board["expected_move"] or support.cursor != support.total or
+                        steps[-1]["support_stability"] != {"checked": True, "candidate_unstable": False}):
+                    raise ValueError("The original stability check did not accept the physical board reply")
+                board["opponent_pose_xyzw"] = controller.bowls["opponent_piece0"].get_pose(controller.data)
     except (KeyError, OSError, ValueError, RuntimeError, FloatingPointError) as error:
         reason = f"{type(error).__name__}: {error}"
         log = args.output / "reward.log"
@@ -181,7 +208,8 @@ def control_probe(args, controller, reference):
                 lines = stream.read().decode(errors="replace").splitlines()
             reason = next((s for s in reversed(lines) if re.match(r"^[\w.]+(?:Error|Exception):", s)), reason)
         return {"status": "failed", "initial": initial, "steps": steps, "error": reason[:450]}
-    return {"status": "executed", "initial": initial, "steps": steps, "physics_ticks_per_action": policy.substeps}
+    return {"status": "executed", "initial": initial, "steps": steps, "physics_ticks_per_action": policy.substeps,
+            **({"board_reply": board} if board else {})}
 
 
 def evaluate(args, controller, reference, camera_specs):

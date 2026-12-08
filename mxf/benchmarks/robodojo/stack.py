@@ -8,11 +8,12 @@ from mxf.geometry import from_rotvec, multiply
 
 class BowlStack:
     def __init__(self, model, data, reference, *, fixed_objects, rim_depth, grasp_tilt, grasp, record_step,
-                 impact_sensors=None, placement_sensors=None):
+                 impact_sensors=None, placement_sensors=None, gripper_drive=None):
         from motrixsim import ik
         from mxf.benchmarks.robodojo.conformance import robot_joint_path
 
         self.model, self.data = model, data
+        self.gripper_drive = gripper_drive
         self.robots = reference["robots"]
         self.bowls = {label: model.get_link(record["prim_path"]) for label, record in reference["objects"].items()
                       if record.get("category", "Rigid") == "Rigid"}
@@ -31,6 +32,9 @@ class BowlStack:
             side: [model.get_actuator(joint.name + "_actuator") for joint in joints]
             for side, joints in self.joints.items()
         }
+        self.position_drives = {side: [(i, a) for i, a in enumerate(drives)
+                                if gripper_drive is None or side != gripper_drive.side or i not in gripper_drive.indices]
+                                for side, drives in self.actuators.items()}
         self.chains = {
             side: ik.IkChain(model, self.paths[side] + "/" + spec["eef_link"],
                              end_effector_offset=[0.153, 0, 0, 0, 0, 0, 1])
@@ -97,12 +101,17 @@ class BowlStack:
         for side, targets in self.targets.items():
             if self.support is not None and side == self.support.side:
                 targets = self.support.effective
-            for actuator, target in zip(self.actuators[side], targets, strict=True):
-                actuator.set_ctrl(self.data, float(target))
+            for i, actuator in self.position_drives[side]:
+                actuator.set_ctrl(self.data, float(targets[i]))
         before = self.impact.before_step() if self.impact else None
         if self.surface is not None:
             self.surface.before_step(self.data)
-        self.model.step(self.data)
+        if self.gripper_drive is None:
+            self.model.step(self.data)
+        else:
+            self.gripper_drive.target[:] = self.support.gripper_target
+            self.gripper_drive.target_velocity[:] = self.support.gripper_velocity
+            self.gripper_drive.step(self.model, self.data)
         impacts = self.impact.after_step(before) if self.impact else []
         placements = self.placement.after_step() if self.placement else []
         if not np.isfinite(self.data.dof_pos).all() or not np.isfinite(self.data.dof_vel).all():

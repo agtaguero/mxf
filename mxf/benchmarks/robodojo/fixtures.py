@@ -62,9 +62,9 @@ def native_support_prefix(env, reference, output):
     steps = []
     tracked = ([record["stability_label"]] if reference["task"] == "make_kong" else [f"aim{i}" for i in range(5)])
     layout = env.scene_manager.layout_manager
-    ticks = stride * (1 + (record["ticks"] + stride - 1) // stride)
+    ticks = stride * ((record["ticks"] + stride - 1) // stride)
     for tick in range(ticks):
-        consumed = tick >= stride and bool(queue)
+        consumed = bool(queue)
         command = queue.pop(0) if consumed else {}
         before = manager.get_end_effector_real_val(robot, env_idx_list=[0])[0]
         manager.control_manager.push([0], [[command]])
@@ -91,7 +91,7 @@ def native_support_prefix(env, reference, output):
     path = output / "support-native-prefix.json"
     write_json(path, {"task": reference["task"], "layout_sha256": reference["layout_sha256"],
                       "queue_sha256": record["sha256"], "physics_ticks_per_action": stride, "steps": steps,
-                      "mode": "complete_support_trajectory", "original_stability": completion})
+                      "mode": "complete_support_trajectory", "first_command_tick": 1, "original_stability": completion})
     return file_sha256(path)
 
 

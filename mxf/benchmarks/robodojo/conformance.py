@@ -189,12 +189,11 @@ def velocity_stops(name, limit):
         yield stop
 
 
-def bind_robot_drives(world, reference):
+def bind_robot_drives(world, reference, *, effort_fingers=()):
     """The upstream ImplicitActuatorCfg overrides the drives authored in the X5 USD."""
     from motrixsim import msd
 
     properties = {}
-    support_joints = set()
     for robot in reference["robots"].values():
         ref = robot.get("drive_properties")
         if ref is None:
@@ -202,8 +201,6 @@ def bind_robot_drives(world, reference):
         for i, name in enumerate(robot["joint_names"]):
             path = robot_joint_path(robot, name)
             properties[path] = {key: values[i] for key, values in ref.items()}
-            if robot.get("type", "target") != "target" and i in robot["arm_indices"]:
-                support_joints.add(path)
     authored = {}
     actuators = world.actuators
     for drive in actuators:
@@ -215,10 +212,11 @@ def bind_robot_drives(world, reference):
         ref, param = properties[name], drive.actuator_type.value
         authored[name] = {"kp": param.kp, "kd": param.damping_value}
         param.kp, param.damping_value, param.damping_type = ref["kp"], ref["kd"], msd.DampingType.Kv
-        drive.actuator_type = msd.ActuatorType.position(param)
-        if name in support_joints:
-            # The effective PD command includes the velocity reference. Actual
-            # joint limits and the single native drive force limit still apply.
+        drive.actuator_type = msd.ActuatorType.motor() if name in effort_fingers else msd.ActuatorType.position(param)
+        if name in effort_fingers:
+            # Native support drives accept raw setpoints. The Panda can
+            # command a negative opening to preload fingers against an object.
+            # The physical joint stops and motor force limits still apply.
             drive.ctrlrange = None
         force = limit_pair([-ref["max_force"], ref["max_force"]])
         drive.forcerange = None if force == [None, None] else msd.Range(*force)
@@ -252,7 +250,7 @@ def bind_robot_drives(world, reference):
     return authored
 
 
-def drive_readback(model, data, spec):
+def drive_readback(model, data, spec, gripper=None):
     result = {}
     for i, name in enumerate(spec["joint_names"]):
         joint = model.get_joint(robot_joint_path(spec, name))
@@ -269,6 +267,10 @@ def drive_readback(model, data, spec):
         elif drive.typ == "general":
             result[name].update(kp=float(drive.get_stiffness_override(data)), kd=float(drive.get_damping_override(data)),
                                 gain=float(drive.get_gain_override(data)))
+        elif gripper is not None and name in gripper.names and drive.typ == "motor":
+            finger = gripper.names.index(name)
+            result[name].update(kp=gripper.kp[finger], kd=gripper.kd[finger], command=gripper.target[finger],
+                                motor_force_n=drive.get_ctrl(data).item(), substeps=gripper.substeps)
         native = spec.get("drive_properties", {})
         if "max_velocity" in native:
             limit = native["max_velocity"][i]

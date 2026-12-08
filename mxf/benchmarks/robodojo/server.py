@@ -8,8 +8,6 @@ from urllib.parse import urlsplit
 from mxf.resources import file_digest, read_lock, verify_weights
 from mxf.paths import project_file
 
-SPEC = read_lock("robodojo/policy.json")
-
 
 def setup_paths(root: Path, source: Path) -> None:
     xpolicy = source / "XPolicyLab"
@@ -26,8 +24,9 @@ def bind_local_inputs(root: Path) -> Path:
     """Resolve the registered tokenizer without writing OpenPI cache metadata."""
     from openpi.shared import download
 
-    fixed = project_file(SPEC["tokenizer"]["path"], root)
-    if file_digest(fixed) != SPEC["tokenizer"]["sha256"]:
+    tokenizer = read_lock("robodojo/policy.json", root)["tokenizer"]
+    fixed = project_file(tokenizer["path"], root)
+    if file_digest(fixed) != tokenizer["sha256"]:
         raise ValueError("Unexpected RoboDojo tokenizer")
 
     def local_only(location, **_kwargs):
@@ -66,10 +65,13 @@ def run_server(config, ready_fd):
 
 
 def serve(args, root: Path, source: Path) -> None:
+    spec = read_lock("robodojo/policy.json", root)["checkpoints"][str(args.seed)]
+    checkpoint = project_file(spec["path"], root).resolve()
+    if args.checkpoint is not None and args.checkpoint.expanduser().resolve() != checkpoint:
+        raise ValueError(f"Checkpoint directory differs from the registered training seed {args.seed}")
     verify_weights("robodojo", root, training_seed=args.seed)
     setup_paths(root, source)
     bind_local_inputs(root)
-    checkpoint = args.checkpoint.expanduser().resolve()
     for required in ("params/_METADATA", "params/manifest.ocdbt", "assets/arx_x5_sim/norm_stats.json"):
         if not (checkpoint / required).is_file():
             raise FileNotFoundError(checkpoint / required)
@@ -82,10 +84,10 @@ def serve(args, root: Path, source: Path) -> None:
     cfg = yaml.safe_load((source / "XPolicyLab/policy/Pi_05/deploy.yml").read_text())
     cfg.update({"model_path": str(checkpoint), "checkpoint_num": 59999, "bench_name": "RoboDojo",
                 "task_name": args.task, "seed": args.seed, "env_cfg_type": "arx_x5", "action_type": "joint",
-                "train_config_name": SPEC["checkpoints"][str(args.seed)]["train_config_name"],
+                "train_config_name": spec["train_config_name"],
                 "action_dim": 14, "host": "127.0.0.1",
                 "port": cfg["port"] if args.port is None else args.port, "protocol": "ws"})
-    print(json.dumps({"event": "starting_official_policy_server", "checkpoint": str(checkpoint.relative_to(root)),
+    print(json.dumps({"event": "starting_official_policy_server", "checkpoint": spec["path"],
                       "task": args.task, "checkpoint_seed": args.seed, "train_config_name": cfg["train_config_name"],
                       "inference_rng_initial_seed": getattr(args, "policy_seed", None) or 0,
                       "episode_reset_rewinds_rng": False, "host": cfg["host"], "port": cfg["port"]}), flush=True)

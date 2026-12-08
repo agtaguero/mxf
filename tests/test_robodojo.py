@@ -1,4 +1,5 @@
 import json
+from importlib.metadata import version
 from importlib.util import find_spec
 from pathlib import Path
 import tempfile
@@ -12,6 +13,49 @@ from mxf.benchmarks.robodojo.views import CAMERAS, save_frame
 
 
 class RoboDojoRegressions(unittest.TestCase):
+    def test_policy_server_loads_the_checkpoint_it_verified_for_the_seed(self):
+        import hashlib
+        import os
+        from unittest.mock import patch
+        from mxf.benchmarks.robodojo import server
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            locks = root / "locks/robodojo"
+            locks.mkdir(parents=True)
+            specs, files = {}, []
+            for seed in (0, 1):
+                directory = f"weights/model-{seed}"
+                specs[str(seed)] = {"path": directory, "train_config_name": f"training-{seed}"}
+                for name in ("params/_METADATA", "params/manifest.ocdbt", "assets/arx_x5_sim/norm_stats.json"):
+                    path = root / directory / name
+                    path.parent.mkdir(exist_ok=True, parents=True)
+                    data = f"released {seed}".encode()
+                    path.write_bytes(data)
+                    files.append({"path": str(path.relative_to(root)), "size": len(data),
+                                  "sha256": hashlib.sha256(data).hexdigest()})
+            (locks / "policy.json").write_text(json.dumps({"checkpoints": specs}))
+            (locks / "weights.json").write_text(json.dumps(files))
+            deploy = root / "XPolicyLab/policy/Pi_05/deploy.yml"
+            deploy.parent.mkdir(parents=True)
+            deploy.write_text("port: 0\n")
+            args = SimpleNamespace(seed=0, task="stack_bowls", port=0, policy_seed=None,
+                                   checkpoint=root / specs["1"]["path"])
+            with patch.object(server, "run_server") as start, patch.object(server, "setup_paths"), \
+                    patch.object(server, "bind_local_inputs"), patch.dict(os.environ):
+                with self.assertRaisesRegex(ValueError, "training seed 0"):
+                    server.serve(args, root, root)
+                start.assert_not_called()
+                expected = root / specs["0"]["path"]
+                for selected in (None, expected):
+                    args.checkpoint = selected
+                    server.serve(args, root, root)
+                    cfg, _ = start.call_args.args
+                    self.assertEqual((cfg["model_path"], cfg["train_config_name"]), (str(expected), "training-0"))
+                (expected / "params/manifest.ocdbt").write_bytes(b"changed!")
+                with self.assertRaisesRegex(ValueError, "checkpoint file"):
+                    server.serve(args, root, root)
+
     def test_solver_velocity_stops_bound_both_directions(self):
         from motrixsim import SceneData, msd
         from mxf.benchmarks.robodojo.conformance import velocity_stops
@@ -66,10 +110,32 @@ class RoboDojoRegressions(unittest.TestCase):
             covered |= np.all(np.abs(samples - center) <= half + 1e-12, axis=1)
         self.assertTrue(covered.all())
 
+    @unittest.skipUnless(find_spec("pxr"), "OpenUSD required")
+    def test_dynamic_belt_keeps_inherited_collision_and_scene_material(self):
+        from pxr import Usd, UsdGeom, UsdPhysics, UsdShade
+        from mxf.benchmarks.robodojo.surface_materials import native_surfaces
+
+        stage = Usd.Stage.CreateInMemory()
+        scene = UsdPhysics.Scene.Define(stage, "/PhysicsScene")
+        material = UsdShade.Material.Define(stage, "/Materials/Default")
+        properties = UsdPhysics.MaterialAPI.Apply(material.GetPrim())
+        properties.CreateStaticFrictionAttr(.5)
+        properties.CreateDynamicFrictionAttr(.5)
+        properties.CreateRestitutionAttr(0.)
+        UsdShade.MaterialBindingAPI.Apply(scene.GetPrim()).Bind(material, materialPurpose="physics")
+        belt = UsdGeom.Xform.Define(stage, "/Conveyor/Belt")
+        UsdPhysics.CollisionAPI.Apply(belt.GetPrim())
+        UsdGeom.Mesh.Define(stage, "/Conveyor/Belt/Tread")
+        UsdGeom.Mesh.Define(stage, "/Conveyor/Logo")
+        surfaces = native_surfaces(stage, {}, {}, dynamic_supports=["/Conveyor"])
+        self.assertEqual(surfaces["shapes"], {"/Conveyor/Belt/Tread": {
+            "owner": "/Conveyor", "role": "support", "material": "/Materials/Default",
+            "collision_source": "/Conveyor/Belt",
+        }})
+        self.assertEqual(surfaces["materials"]["/Materials/Default"]["dynamicFriction"], .5)
+
+    @unittest.skipUnless(find_spec("motrixsim") and version("motrixsim-core") == "1.0.0", "requires the Verified MotrixSim 1.0.0 contact model")
     def test_released_contact_material_slides_and_preserves_masks(self):
-        from importlib.metadata import version
-        if not find_spec("motrixsim") or version("motrixsim") != "1.0.0":
-            self.skipTest("The Verified contact model uses MotrixSim 1.0.0")
         from motrixsim import SceneData, msd
         from mxf.benchmarks.robodojo.surface_materials import bind, compiled, verify
 
@@ -101,6 +167,21 @@ class RoboDojoRegressions(unittest.TestCase):
                 model.step(data)
             self.assertAlmostEqual((2. - data.dof_vel[0]) / .981, .65 if count else 0., places=3)
 
+        # Both fixed and driven supports must recover an initial 4 mm penetration.
+        for moving, board in (([], True), (["table"], False)):
+            world = msd.from_str('<mujoco><option timestep=".004"/><worldbody>'
+                                 '<geom name="table" type="plane" size="2 2 .1"/>'
+                                 '<body name="load" pos="0 0 .046"><joint type="slide" axis="0 0 1"/>'
+                                 '<geom name="foot" type="box" size=".05 .05 .05" mass="1"/></body>'
+                                 '</worldbody></mujoco>')
+            bind(world, native, moving_surfaces=moving, recover_penetration=board)
+            model = msd.build(world)
+            data = SceneData(model)
+            for _ in range(80):
+                model.step(data)
+            self.assertAlmostEqual(float(model.get_link("load").get_position(data)[2]), .05, delta=.0005)
+
+    @unittest.skipUnless(find_spec("motrixsim") and version("motrixsim-core") == "1.0.0", "requires the Verified MotrixSim 1.0.0 contact model")
     def test_original_fixture_and_object_friction_without_primitive_pair_expansion(self):
         from motrixsim import SceneData, msd
         from mxf.benchmarks.robodojo.surface_materials import bind, compiled, verify
@@ -126,6 +207,18 @@ class RoboDojoRegressions(unittest.TestCase):
         for _ in range(100):
             model.step(data)
         self.assertAlmostEqual((2. - data.dof_vel[0]) / .981, .42, places=3)
+
+    def test_cloth_travel_uses_native_speed_and_contact_envelope(self):
+        from mxf.benchmarks.robodojo.deformable import check_cloth_travel
+
+        initial = np.zeros((2, 3), dtype=np.float32)
+        samples = {"other": {"points": initial[:1]},
+                   "shirt": {"points": initial, "max_velocity_m_s": 5., "contactOffset": .008}}
+        positions = np.array([[1, 0, 0], [0, 0, .207], [0, 0, 0]], dtype=np.float32)
+        check_cloth_travel(samples, positions, 10, .004)
+        positions[2, 2] = 1e23
+        with self.assertRaisesRegex(ValueError, "shirt.*physics step 10"):
+            check_cloth_travel(samples, positions, 10, .004)
 
     def test_welded_cloth_scoring_vertices_reproduce_native_phase_space(self):
         from mxf.benchmarks.robodojo.deformable import cloth_topology
@@ -154,6 +247,42 @@ class RoboDojoRegressions(unittest.TestCase):
         attrs["weldedTriangleIndices"][0] = 2
         with self.assertRaisesRegex(ValueError, "triangle topology"):
             cloth_topology(prim, sample)
+
+    def test_prestressed_cloth_substeps_use_incident_compression_and_particle_mass(self):
+        from mxf.benchmarks.robodojo.cloth_springs import ClothSprings
+
+        edges = np.array([[0, 1], [1, 2]])
+        graph = ClothSprings(edges, np.ones(2), np.array([1e6, 2e6]), np.ones(2))
+        rest = np.array([[0., 0., 0.], [1., 0., 0.], [2., 0., 0.]])
+        self.assertEqual(graph.substeps(rest, .03, .004), 1)
+        self.assertEqual(graph.substeps(rest * .5, .03, .004), int(np.ceil(.004 * np.sqrt(3e6 / .01))))
+        with self.assertRaisesRegex(ValueError, "collapsed"):
+            graph.substeps(rest * 0., .03, .004)
+
+    @unittest.skipUnless(find_spec("motrixsim") and find_spec("motrixsim.gpu"), "MotrixSim GPU SDK required")
+    def test_vbd_binds_parallel_springs_with_distinct_materials_on_each_cloth(self):
+        from motrixsim import msd
+        from motrixsim.gpu import SceneModel
+        from mxf.benchmarks.robodojo.cloth_springs import ClothSprings, bind_springs
+        from mxf.benchmarks.robodojo.deformable import solver_options
+
+        verts = np.array([[0., 0., .04], [.1, 0., .04], [.1, .1, .04], [0., .1, .04]], np.float32)
+        edges = np.array([[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [0, 1]], np.int32)
+        lengths = np.linalg.norm(verts[edges[:, 0]] - verts[edges[:, 1]], axis=1)
+        rows = {}
+        for i in range(2):
+            graph = ClothSprings(edges, lengths, np.array([5000.] * 4 + [1e8] * 3, np.float32) * (i + 1), np.full(7, 10.))
+            rows[i] = dict(category="Garment", points=verts + i, rest=verts + i, triangles=[[0, 1, 2], [0, 2, 3]],
+                           mass=.04, springs=graph, Stretch=1e8, Shear=5000., Bend=5000., solverPositionIterationCount=32,
+                           restOffset=.004, contactOffset=.008)
+        options, _ = solver_options(rows, .001, substeps=32)
+        core = msd.build(msd.from_str('<mujoco><worldbody><geom type="plane" size="1 1 .01"/></worldbody></mujoco>'))
+        model = SceneModel.from_cmodel(core, build_options=options)
+        bind_springs(model.low, core, options.collision, [row["springs"] for row in rows.values()])
+        compiled = model.low.vbd.stretch
+        self.assertEqual(compiled.term_count, 14)
+        np.testing.assert_array_equal(compiled.rest_length.numpy(), np.tile(lengths, 2))
+        self.assertEqual(len(model.low.vbd_contact_response_plan.entries), len(rows))
 
     def test_particle_score_adapter_preserves_native_object_coordinates(self):
         from mxf.benchmarks.robodojo.particles import score_predicates
@@ -375,7 +504,65 @@ class RoboDojoRegressions(unittest.TestCase):
         with self.assertRaises(ValueError):
             decode_rule({**two, "source_sha256": "incorrect"}, SimpleNamespace(env=state))
 
-    def test_support_drive_delays_one_action_and_couples_velocity_with_position(self):
+    def test_support_finger_accepts_preload_outside_physical_travel(self):
+        from motrixsim import SceneData, msd
+        from mxf.benchmarks.robodojo.conformance import bind_robot_drives
+        from mxf.benchmarks.robodojo.gripper import SupportGripper
+
+        xml = ('<mujoco><option gravity="0 0 0"/><worldbody><body name="/panda/pad">'
+               '<joint name="finger" type="slide" range="0 .04"/>'
+               '<geom type="box" size=".01 .01 .02" mass=".022"/></body></worldbody>'
+               '<actuator><position name="finger_actuator" joint="finger" kp="1" ctrlrange="0 .04"/>'
+               '</actuator></mujoco>')
+        robot = {"type": "support", "prim_path": "/panda", "gripper_finger_links": ["pad"],
+                 "joint_position": [.02], "joint_velocity": [0.], "joint_target": [.02],
+                 "joint_names": ["finger"], "joint_paths": {"finger": "finger"},
+                 "arm_indices": [], "gripper_indices": [0], "drive_properties": {
+                     "kp": [2000.], "kd": [100.], "limits": [[0., .04]], "max_force": [200.], "max_velocity": [.2]}}
+        world = msd.from_str(xml)
+        ref = {"robots": {"support_arm0": robot}, "dt": .004,
+               "support_queue": {"initial_commands": {"gripper": {"velocity": [.02]}}}}
+        bind_robot_drives(world, ref, effort_fingers={"finger"})
+        model = msd.build(world)
+        motor = model.get_actuator("finger_actuator")
+        self.assertIsNone(motor.ctrl_range)
+        self.assertEqual(motor.typ, "motor")
+        np.testing.assert_allclose(np.ravel(model.get_joint("finger").range), [0., .04])
+        np.testing.assert_allclose(np.ravel(motor.force_range), [-200., 200.])
+        gripper, data = SupportGripper(model, ref, "support_arm0"), SceneData(model)
+        data.reset(model, np.array([.02], dtype=np.float32), np.zeros(1, dtype=np.float32))
+        for target in (-.01, -1., .03):
+            gripper.target[:] = target
+            gripper.step(model, data)
+            trace = gripper.trace(data)
+            expected = 2000 * (target - trace["position"]) + 100 * (.02 - trace["velocity"])
+            np.testing.assert_allclose(trace["force_n"], np.clip(expected, -200, 200), atol=1e-5)
+            self.assertLessEqual(abs(data.dof_vel.item()), .200001)
+            self.assertAlmostEqual(gripper.substeps * model.options.timestep, .004)
+
+    def test_compiled_hull_distance_accounts_for_diagonal_corner_error(self):
+        from mxf.benchmarks.robodojo.collisions import convex_overhang
+        from mxf.benchmarks.robodojo.convex_cover import CORNERS
+        self.assertEqual(convex_overhang(CORNERS, CORNERS, np.eye(3)), 0.)
+        self.assertAlmostEqual(convex_overhang(np.full((1, 3), 1.0003), CORNERS, np.eye(3)),
+                               np.sqrt(3.) * .0003)
+
+    def test_convex_extension_rejects_a_gap_between_disjoint_solids(self):
+        from mxf.benchmarks.robodojo.convex_extension import certified, expanded_membership
+        points = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]], dtype=float)
+        faces = np.array([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])
+        def tetra(v):
+            a, b, c = v[faces].transpose(1, 0, 2)
+            normals = np.cross(b - a, c - a)
+            normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+            return SimpleNamespace(points=v, simplices=faces, equations=np.c_[normals, -(a * normals).sum(1)])
+        _, membership = expanded_membership([tetra(points), tetra(points + [3, 0, 0])], .0005)
+        self.assertTrue(certified(points + [.0001, 0, 0], faces, membership))
+        bridged = points.copy()
+        bridged[1, 0] += 3.
+        self.assertFalse(certified(bridged, faces, membership))
+
+    def test_prequeued_support_drive_starts_on_first_tick_and_couples_velocity_with_position(self):
         from mxf.benchmarks.robodojo.support import SupportTrajectory
         from mxf.benchmarks.robodojo.acceptance import support_control_readback
         from mxf.records import file_sha256, write_array, write_json
@@ -398,22 +585,24 @@ class RoboDojoRegressions(unittest.TestCase):
             t = SupportTrajectory(c, native, folder)
             c.actuators = {"panda": [SimpleNamespace(get_ctrl=lambda data, i=i: np.array(t.effective[i])) for i in range(4)]}
             rows, original = [], []
+            self.assertTrue(t.queried)
             for i in range(5):
-                t.queried = i >= 2
                 t.tick()
                 rows.append({"step": i+1, "joint_targets": {"panda": targets.copy()}, "support": t.trace()})
-                if i < 4:
-                    original.append({"tick": i+1, "support_command": i >= 2, "measured_primary_before": 0.,
-                        "position": targets.copy(), "velocity": list(v[i-2] if i >= 2 else [0., 0.]) + [0., 0.]})
-            np.testing.assert_allclose(rows[2]["support"]["drive_commands"], [.18, -.04, .2, .2])
-            self.assertEqual([r["support"]["consumed"] for r in rows], [0, 0, 1, 2, 2])
+                if i < len(q):
+                    original.append({"tick": i+1, "support_command": True, "measured_primary_before": 0.,
+                        "position": targets.copy(), "velocity": list(v[i]) + [0., 0.]})
+            np.testing.assert_allclose(rows[0]["support"]["drive_commands"], [.18, -.04, .2, .2])
+            self.assertEqual([r["support"]["consumed"] for r in rows], [1, 2, 2, 2, 2])
             raw = folder / "support-native-prefix.json"
             write_json(raw, {"task": "make_kong", "layout_sha256": "sealed", "queue_sha256": receipt["sha256"],
-                             "physics_ticks_per_action": 2, "steps": original})
+                             "physics_ticks_per_action": 2, "first_command_tick": 1, "steps": original,
+                             "mode": "complete_support_trajectory", "original_stability": {"checked": True, "candidate_unstable": False}})
+            write_json(folder / "result.json", {"first_support_command_tick": 1})
             native["support_prefix_sha256"] = file_sha256(raw)
             for tamper in (False, True):
                 if tamper:
-                    rows[2]["support"]["drive_commands"][1] += .05
+                    rows[0]["support"]["drive_commands"][1] += .05
                 with write_array(folder / "steps.json") as append:
                     for row in rows:
                         append(row)
@@ -421,7 +610,16 @@ class RoboDojoRegressions(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         support_control_readback(folder, folder, native, 5)
                 else:
-                    self.assertEqual(support_control_readback(folder, folder, native, 5)["native_drive_ticks"], 4)
+                    self.assertEqual(support_control_readback(folder, folder, native, 5)["native_drive_ticks"], 2)
+            archived = json.loads(raw.read_bytes())
+            del archived["first_command_tick"]
+            pending = [{"tick": tick, "support_command": False, "measured_primary_before": 0.,
+                        "position": [0.] * 4, "velocity": [0.] * 4} for tick in (1, 2)]
+            archived["steps"] = pending + [{**row, "tick": row["tick"] + 2} for row in archived["steps"]]
+            write_json(raw, archived)
+            native["support_prefix_sha256"] = file_sha256(raw)
+            with self.assertRaisesRegex(ValueError, "different physics ticks"):
+                support_control_readback(folder, folder, native, 5)
             receipt["control_keys"]["gripper"] = "support_ee0_joint_state"
             t = SupportTrajectory(c, native, folder)
             t.queried = True
@@ -655,6 +853,34 @@ def Xform "World"
             Image.fromarray(np.zeros_like(pixels)).save(root / "cam_head.png")
             with self.assertRaisesRegex(ValueError, "Invalid pixels"):
                 camera_readback(root, root, native, target)
+
+    @unittest.skipUnless(find_spec("pxr"), "requires the RoboDojo USD runtime")
+    @unittest.skipUnless(find_spec("usd2msd"), "RoboDojo SDK overlay required")
+    def test_imported_wrist_cameras_follow_the_usd_mounts(self):
+        from motrixsim import SceneData, msd
+        from pxr import Gf, Usd, UsdGeom, UsdRender
+        from mxf.benchmarks.robodojo.views import import_cameras
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cameras.usda"
+            stage = Usd.Stage.CreateNew(str(path))
+            for name, parent in zip(CAMERAS, ("/head", "/left", "/right"), strict=True):
+                sensor = UsdGeom.Camera.Define(stage, parent + "/device/" + name)
+                sensor.AddTranslateOp().Set((.1, 0., 0.))
+                product = UsdRender.Product.Define(stage, "/products/" + name)
+                product.CreateCameraRel().SetTargets([sensor.GetPath()])
+                product.CreateResolutionAttr().Set(Gf.Vec2i(64, 48))
+            stage.GetRootLayer().Save()
+            body = '<body name="/{}"><joint type="hinge" axis="0 0 1"/><geom type="box" size=".05 .02 .02"/></body>'
+            world = msd.from_str('<mujoco><worldbody>' + body.format('left') + body.format('right') + '</worldbody></mujoco>')
+            import_cameras(world, path)
+        model = msd.build(world)
+        data = SceneData(model)
+        data.reset(model, [.5, -.6], [0., 0.], forward_kinematic=True)
+        poses = {cam.name: cam.get_pose(data) for cam in model.cameras}
+        for name, angle in zip(CAMERAS, (0., .5, -.6), strict=True):
+            np.testing.assert_allclose(poses[name][:3], [.1 * np.cos(angle), .1 * np.sin(angle), 0.], atol=1e-6)
+            self.assertAlmostEqual(abs(float(poses[name][3:] @ [0., 0., np.sin(angle/2), np.cos(angle/2)])), 1., places=6)
 
     def test_dojo_forward_uses_physical_arm_joints_and_committed_gripper(self):
         with tempfile.TemporaryDirectory() as tmp:

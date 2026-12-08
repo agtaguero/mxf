@@ -8,6 +8,8 @@ import re
 
 MODES = ("average", "min", "multiply", "max")
 HULL = re.compile(r"/physx_hull_[0-9]+(?:_box_[0-9]+)?$")
+# Positional recovery is independent of friction and restitution.
+NORMAL_ERP = .2
 
 
 def combine(left, right, key, mode):
@@ -16,11 +18,12 @@ def combine(left, right, key, mode):
     return {"average": (a + b) / 2, "min": min(a, b), "multiply": a * b, "max": max(a, b)}[selected]
 
 
-def native_surfaces(stage, objects, robots):
+def native_surfaces(stage, objects, robots, *, dynamic_supports=()):
     from pxr import Usd, UsdGeom, UsdPhysics, UsdShade
 
     owners = {obj["prim_path"]: ("object" if obj["category"] == "Rigid" else "fixture")
               for obj in objects.values() if obj["category"] in ("Rigid", "Geometry")}
+    owners.update((path, "support") for path in dynamic_supports)
     fingers = tuple(robot["prim_path"].replace("env_.*", "env_0") + "/" + finger + "/"
                     for robot in robots.values() for finger in robot["gripper_finger_links"])
     shapes, materials = {}, {}
@@ -72,6 +75,24 @@ def native_surfaces(stage, objects, robots):
     return {"shapes": shapes, "materials": materials}
 
 
+def sources_for_layout(directory, reference):
+    recorded = reference["object_contact_surfaces"]
+    if "conveyor_trace_sha256" not in reference:
+        return recorded
+    dynamic = reference.get("layout_object_inventory", {}).get("Dynamic", {})
+    owners = {item["prim"] for item in dynamic.get("instances", ())}
+    missing = owners.difference(s.get("owner") for s in recorded["shapes"].values())
+    if not missing:
+        return recorded
+    # Older exports retain the original USD, including the conveyor materials.
+    from pxr import Usd
+    extra = native_surfaces(Usd.Stage.Open(str(directory / "scene.usdc")), {}, {}, dynamic_supports=missing)
+    shapes = {k: v for k, v in extra["shapes"].items() if v.get("owner") in missing}
+    materials = {v["material"] for v in shapes.values() if v["material"] is not None}
+    return {"shapes": {**recorded["shapes"], **shapes},
+            "materials": {**{k: extra["materials"][k] for k in materials}, **recorded["materials"]}}
+
+
 def coefficients(a, b):
     if any(not m or not m["authored"] or m["compliant"] or m["staticFriction"] != m["dynamicFriction"] or
            not all(math.isfinite(m[k]) and m[k] >= 0 for k in ("dynamicFriction", "restitution")) or
@@ -80,9 +101,45 @@ def coefficients(a, b):
     return combine(a, b, "dynamicFriction", "frictionCombineMode"), combine(a, b, "restitution", "restitutionCombineMode")
 
 
-def bind(world, native):
+def capture_grasp_offsets(surfaces, reference, physics):
+    """Read the cooked shape offsets from the same live rigid bodies used for the grasp."""
+    import numpy as np
+
+    roots = [obj["prim_path"] for obj in reference["objects"].values() if obj["category"] == "Rigid"]
+    for robot in reference["robots"].values():
+        if robot["type"] == "support":
+            roots.extend(robot["prim_path"].replace("env_.*", "env_0") + "/" + name
+                         for name in robot["gripper_finger_links"])
+    for root in roots:
+        shapes = [v for s, v in surfaces["shapes"].items() if s.startswith(root + "/")]
+        if not shapes:
+            continue
+        view = physics.create_rigid_body_view(root)
+        if view.count != 1:
+            raise ValueError(f"Expected one live rigid body for {root}")
+        for key, values in (("contact_offset", view.get_contact_offsets()), ("rest_offset", view.get_rest_offsets())):
+            values = np.asarray(values.cpu() if hasattr(values, "cpu") else values).ravel()
+            if not values.size or not np.isfinite(values).all() or not np.all(values == values[0]):
+                raise ValueError(f"No uniform {key} for the cooked shapes of {root}")
+            for shape in shapes:
+                shape[key] = float(values[0])
+
+
+def contact_band(a, b):
+    if any("contact_offset" not in s for s in (a, b)) or b["role"] != "finger":
+        return None
+    margin = a["contact_offset"] + b["contact_offset"]
+    rest = a["rest_offset"] + b["rest_offset"]
+    if not (math.isfinite(rest) and math.isfinite(margin) and margin >= max(0., rest)):
+        raise ValueError("Invalid native contact and rest offsets")
+    return margin, margin - rest
+
+
+def bind(world, native, *, moving_surfaces=(), recover_penetration=False):
     from motrixsim import msd
 
+    moving = set(moving_surfaces)
+    solid_erp = NORMAL_ERP if recover_penetration else 0.
     groups = {"object": [], "environment": [], "fixture": []}
     solids = defaultdict(list)
     sources = native["shapes"]
@@ -103,7 +160,7 @@ def bind(world, native):
                 if (side != "environment" and sources[source].get("owner") and coefficients(material, material) is not None
                         and material["restitution"] == 0 and phys.condim == 3):
                     phys.friction = [material["dynamicFriction"], 0., 0.]
-                    phys.contact_model = msd.ConstraintForceModel.hard(0., 0.)
+                    phys.contact_model = msd.ConstraintForceModel.hard(0., solid_erp)
                     geom.physics_material = phys
                     solids[source].append(geom.name)
         return geoms
@@ -142,20 +199,21 @@ def bind(world, native):
         pair.name = f"robodojo_surface_{len(planned)}"
         pair.geoms, pair.condim = [a.name, b.name], 3
         pair.friction = [friction, friction, 0., 0., 0.]
-        pair.contact_model = msd.ConstraintForceModel.hard(bounce, 0)
-        pair.margin, pair.gap = max(a.margin, b.margin), max(a.gap, b.gap)
+        erp = NORMAL_ERP if b.name in moving else solid_erp
+        pair.contact_model = msd.ConstraintForceModel.hard(bounce, erp)
+        pair.margin, pair.gap = contact_band(sources[first], sources[second]) or (max(a.margin, b.margin), max(a.gap, b.gap))
         explicit.append(pair)
-        planned[pair.name] = [first, second, a.name, b.name]
+        planned[pair.name] = [first, second, a.name, b.name, erp]
     registry.pairs = explicit
     world.contact_pairs = registry
     mapped = {source for group in groups.values() for _, source, _ in group}
-    return planned, dict(skipped), sorted(sources.keys() - mapped), solids
+    return planned, dict(skipped), sorted(sources.keys() - mapped), solids, solid_erp
 
 
 def compiled(model, binding):
-    planned, skipped, unmapped, solids = binding
+    planned, skipped, unmapped, solids, solid_erp = binding
     pairs, missing = [], []
-    pending = {frozenset((ga, gb)): (a, b, ga, gb) for a, b, ga, gb in planned.values()}
+    pending = {frozenset((ga, gb)): (a, b, ga, gb, erp) for a, b, ga, gb, erp in planned.values()}
     if len(pending) != len(planned):
         raise ValueError("Repeated high-level geometry names in the material binding")
     low = model.low
@@ -168,12 +226,14 @@ def compiled(model, binding):
                 solid_overrides.add(sources)
         if key not in pending:
             continue
-        a, b, ga, gb = pending.pop(key)
-        if desc.condim != 3 or desc.contact_model.variant != "hard":
+        a, b, ga, gb, erp = pending.pop(key)
+        if (desc.condim != 3 or desc.contact_model.variant != "hard" or
+                not math.isclose(desc.contact_model.value["erp"], erp, abs_tol=1e-6)):
             raise ValueError(f"Compiled surface pair differs from the two native collision shapes: {desc.name}")
         pairs.append({"source": [a, b], "geoms": [ga, gb], "solver_pairs": len(low_pairs),
-                      "friction": list(desc.friction[:2]), "restitution": desc.contact_model.value["bounciness"]})
-    for a, b, ga, gb in pending.values():
+                      "friction": list(desc.friction[:2]), "restitution": desc.contact_model.value["bounciness"],
+                      **({"margin": desc.margin, "gap": desc.gap} if desc.margin or desc.gap else {})})
+    for a, b, ga, gb, _ in pending.values():
         missing.append({"source": [a, b], "geoms": [ga, gb], "colliders_by_geometry":
                         [len(low.get_collider_indices(name) or []) for name in (ga, gb)]})
     readback = {}
@@ -190,16 +250,22 @@ def compiled(model, binding):
                                 "missing_colliders": [name for name, ids in indices.items() if not ids],
                                 "materials": sorted(material)}
     return {"pairs": pairs, "skipped": skipped, "unmapped_source_shapes": unmapped,
-            "unresolved_pairs": missing, "requested_pairs": len(planned),
+            "unresolved_pairs": missing, "requested_pairs": len(planned), "normal_erp": solid_erp,
             **({"solid_materials": readback, "solid_pair_overrides": sorted(solid_overrides)} if solids else {})}
 
 
 def verify(native, target):
+    if target.get("normal_erp", 0.) not in (0., NORMAL_ERP):
+        raise ValueError("Incorrect positional recovery for hard contacts")
     roles = Counter()
     seen = set()
     excluded = 0
     for p in target["pairs"]:
         a, b = (native["shapes"][s] for s in p["source"])
+        band = contact_band(a, b)
+        if band is not None and any(not math.isclose(p.get(k, 0.), x, abs_tol=1e-8)
+                                    for k, x in zip(("margin", "gap"), band, strict=True)):
+            raise ValueError(f"Incorrect compiled contact or rest distance for {p['geoms']}")
         friction, bounce = coefficients(*(native["materials"][row["material"]] for row in (a, b)))
         geoms = tuple(p["geoms"])
         names_match = len(geoms) == 2 and all(HULL.sub("", g) == s for g, s in zip(geoms, p["source"], strict=True))
@@ -223,7 +289,10 @@ def verify(native, target):
                     or value["restitution"] != 0):
                 continue
             friction, model, params = row["materials"][0]
-            if (model != "ForceType.Hard" or any(params) or len(friction) != 3 or any(friction[1:]) or
+            # Older captures stored velocity-only solid materials.
+            expected_erp = target.get("normal_erp", 0.)
+            if (model != "ForceType.Hard" or len(params) < 2 or params[0] != 0 or any(params[2:]) or
+                    not math.isclose(params[1], expected_erp, abs_tol=1e-6) or len(friction) != 3 or any(friction[1:]) or
                     not math.isclose(friction[0], value["dynamicFriction"], abs_tol=1e-6)):
                 raise ValueError(f"Compiled contact material differs from the released solid {name}")
             eligible.add(name)

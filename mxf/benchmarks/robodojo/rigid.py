@@ -110,7 +110,10 @@ def launch_isaac(**settings):
     from isaaclab.app import AppLauncher
     from unittest.mock import patch
 
-    argv = [*sys.argv, "--ext-folder", str(ROOT / EXTENSIONS), "--/app/extensions/registryEnabled=false"]
+    # These offline workers must release their bounded scope when Kit exits.
+    # Kit's structured telemetry can otherwise leave its transmitter running.
+    argv = [*sys.argv, "--ext-folder", str(ROOT / EXTENSIONS), "--/app/extensions/registryEnabled=false",
+            "--/structuredLog/enable=false"]
     with patch.object(sys, "argv", argv):
         return AppLauncher(**settings)
 
@@ -384,7 +387,14 @@ def native(args):
             from mxf.benchmarks.robodojo.collisions import native_hulls
             reference["native_collision_hulls"] = native_hulls(stage, reference, args.output)
             from mxf.benchmarks.robodojo.surface_materials import native_surfaces
-            reference["object_contact_surfaces"] = native_surfaces(stage, reference["objects"], reference["robots"])
+            reference["object_contact_surfaces"] = native_surfaces(
+                stage, reference["objects"], reference["robots"],
+                dynamic_supports=(item["prim"] for item in inventory["Dynamic"]["instances"]),
+            )
+            if args.task == "play_tic_tac_toe":
+                from isaacsim.core.simulation_manager import SimulationManager
+                from mxf.benchmarks.robodojo.surface_materials import capture_grasp_offsets
+                capture_grasp_offsets(reference["object_contact_surfaces"], reference, SimulationManager.get_physics_sim_view())
         if "Dynamic" in reference["layout_types"] and args.replay is None:
             from mxf.benchmarks.robodojo.conveyor import native_probe
             reference["conveyor_trace_sha256"] = native_probe(env, stage, reference, args.output)
@@ -604,7 +614,8 @@ def motrix(args):
         from mxf.benchmarks.robodojo.deformable import installed_probe
         deformable = installed_probe(args)
     from mxf.benchmarks.robodojo.support import SupportTrajectory, supports_fixed_schedule, supports_reactive_schedule
-    support_schedule_ready = supports_fixed_schedule(reference) or supports_reactive_schedule(reference)
+    reactive = supports_reactive_schedule(reference)
+    support_schedule_ready = supports_fixed_schedule(reference) or reactive
     specialized = set(reference.get("layout_types", ())) & {"Garment", "Fluid", "Dynamic"}
     if "conveyor_trace_sha256" in reference:
         specialized.discard("Dynamic")
@@ -640,11 +651,20 @@ def motrix(args):
     hierarchy.bodies = bodies
     world.hierarchy = hierarchy
     from mxf.benchmarks.robodojo.conformance import bind_robot_drives, robot_joint_path
-    authored_drives = bind_robot_drives(world, reference)
+    effort_fingers = set()
+    support_side = reference["support_queue"]["arm"] if reactive else None
+    if reactive:
+        spec = reference["robots"][support_side]
+        effort_fingers = {robot_joint_path(spec, spec["joint_names"][i]) for i in spec["gripper_indices"]}
+    authored_drives = bind_robot_drives(world, reference, effort_fingers=effort_fingers)
     surfaces = None
     if "object_contact_surfaces" in reference:
-        from mxf.benchmarks.robodojo.surface_materials import bind
-        surfaces = bind(world, reference["object_contact_surfaces"])
+        from mxf.benchmarks.robodojo.surface_materials import bind, sources_for_layout
+        source_surfaces = sources_for_layout(args.reference, reference)
+        # The board reads cell occupancy from resting piece poses. Resolve
+        # penetration there and on the driven tread without changing other layouts.
+        surfaces = bind(world, source_surfaces, moving_surfaces=belt_binding["tread_colliders"] if belt_binding else (),
+                        recover_penetration=reactive)
     from mxf.benchmarks.robodojo.contacts import add_contact_sensors, add_placement_sensors
     impact_sensors = add_contact_sensors(world, reference)
     placement_sensors = add_placement_sensors(world, reference.get("placement_monitor"))
@@ -663,10 +683,14 @@ def motrix(args):
     options.timestep = reference["dt"]
     world.simulate_option = options
     model = msd.build(world)
+    gripper = None
+    if effort_fingers:
+        from mxf.benchmarks.robodojo.gripper import SupportGripper
+        gripper = SupportGripper(model, reference, support_side)
     if surfaces is not None:
         from mxf.benchmarks.robodojo.surface_materials import compiled, verify
         surfaces = compiled(model, surfaces)
-        verify(reference["object_contact_surfaces"], surfaces)
+        verify(source_surfaces, surfaces)
     belt = None
     if belt_binding:
         from mxf.benchmarks.robodojo.conveyor import MovingSurface
@@ -720,7 +744,9 @@ def motrix(args):
                                   "root_inertia": link.get_inertia_override(data)}
     for spec in reference["robots"].values():
         for joint, value in zip(spec["joint_names"], spec.get("joint_target", spec["joint_position"]), strict=True):
-            model.get_actuator(robot_joint_path(spec, joint) + "_actuator").set_ctrl(data, float(value))
+            path = robot_joint_path(spec, joint)
+            if path not in effort_fingers:
+                model.get_actuator(path + "_actuator").set_ctrl(data, float(value))
     for key in ("dof_pos", "dof_vel"):
         if not np.isfinite(getattr(data, key)).all():
             raise FloatingPointError(f"Nonfinite imported RoboDojo {key}")
@@ -742,8 +768,9 @@ def motrix(args):
         "joint_names": list(model.joint_names), "actuator_names": list(model.actuator_names),
         "floating_names": [joint.name for joint in model.floating_bases], "rigid_reset": rigid_reset,
         "articulated_objects": articulation_readback(model, data, reference),
-        "welded_inertials": welded, "robot_drives": {side: drive_readback(model, data, spec)
+        "welded_inertials": welded, "robot_drives": {side: drive_readback(model, data, spec, gripper if side == support_side else None)
             for side, spec in reference["robots"].items()},
+        **({"support_gripper_min_substeps": gripper.minimum} if gripper is not None else {}),
         "robot_drive_binding": "physx_runtime.v1" if authored_drives else "usd_defaults",
         "authored_robot_drives": authored_drives,
         "fixed_object_frames": fixed,
@@ -782,10 +809,12 @@ def motrix(args):
         with write_array(args.output / "steps.json") as append:
             controller = BowlStack(model, data, reference, fixed_objects={k: v["pose_wxyz"] for k, v in fixed.items()}, rim_depth=args.rim_depth,
                                    grasp_tilt=args.grasp_tilt, grasp=args.grasp, record_step=append, impact_sensors=impact_sensors,
-                                   placement_sensors=placement_sensors)
+                                   placement_sensors=placement_sensors, gripper_drive=gripper)
             controller.surface = belt
             if support_schedule_ready:
                 controller.support = SupportTrajectory(controller, reference, args.reference)
+                if controller.support.queried:
+                    result["first_support_command_tick"] = 1
             if args.replay is not None:
                 result.update(replay_target(controller, reference, args.reference, args.replay))
             elif args.policy_port is not None:
@@ -822,10 +851,17 @@ def motrix(args):
                 if step < args.steps:
                     if belt is not None:
                         belt.before_step(data)
-                    model.step(data)
+                    if gripper is None:
+                        model.step(data)
+                    else:
+                        gripper.step(model, data)
         result.update(mode="rigid_layout_import_probe", steps=args.steps)
     result["max_joint_displacement"] = np.abs(data.dof_pos - initial).max()
     write_json(args.output / "result.json", result)
+    if getattr(args, "board_reply", False):
+        from mxf.benchmarks.robodojo.acceptance import board_reply_readback
+
+        write_json(args.output / "board-reply.json", board_reply_readback(args.reference, args.output, reference))
 
 
 if __name__ == "__main__":
@@ -837,6 +873,7 @@ if __name__ == "__main__":
     parser.add_argument("--layout-file", type=Path, help="Candidate path from the frozen numeric layout inventory")
     parser.add_argument("--steps", type=int, default=100)
     mode = parser.add_mutually_exclusive_group()
+    parser.add_argument("--board-reply", action="store_true", help="Exercise the physical opponent reply in a board preview")
     mode.add_argument("--expert", action="store_true", help="Attempt a physical stack_bowls feedback trajectory")
     parser.add_argument("--verify-reward", action="store_true", help="Apply paired score fixtures in the native scene")
     mode.add_argument("--preview", action="store_true", help="Render the three cameras in the frozen reference")
@@ -853,6 +890,8 @@ if __name__ == "__main__":
     parser.add_argument("--project-root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.board_reply and (args.backend != "motrix" or not args.preview or args.task != "play_tic_tac_toe"):
+        parser.error("--board-reply requires the MotrixSim preview of play_tic_tac_toe")
     from mxf.runtime.memory import ensure_budget
     physics_only = args.backend == "motrix" and args.policy_port is None and not args.preview and not args.expert
     ensure_budget("scene" if physics_only else "episode")

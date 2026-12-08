@@ -71,6 +71,7 @@ class SupportTrajectory:
             self.positions = packet["arm_position"]
             self.velocities = packet["arm_velocity"]
             self.grippers = packet["gripper_position"]
+            self.gripper_velocities = packet["gripper_velocity"]
         self.controller = controller
         spec = reference["robots"][self.side]
         self.arm, self.fingers = spec["arm_indices"], spec["gripper_indices"]
@@ -82,11 +83,13 @@ class SupportTrajectory:
         self.kd_over_kp = np.asarray(drives["kd"])[self.arm] / kp
         previous = record["initial_commands"]
         self.initial_velocities = np.asarray(previous["arm"]["velocity"])
-        self.queried = False
+        # EvalEnv.run_eval queries once before the policy's first take_action.
+        self.queried = self.bank is None
         self.cursor = 0
         self.effective = controller.targets[self.side].copy()
         self.controller.targets[self.side][self.arm] = previous["arm"]["position"]
         self.gripper_target = np.array(previous["gripper"]["position"], dtype=float)
+        self.gripper_velocity = np.asarray(previous["gripper"]["velocity"], dtype=float)
         # MetaControl identifies normalized target grippers by this exact
         # suffix. The original support_ee0_joint_state carries both raw fingers.
         self.limit_gripper = record["control_keys"]["gripper"].endswith("ee_joint_state")
@@ -102,6 +105,7 @@ class SupportTrajectory:
                 self.gripper_target[:] = self.grippers[i]
                 self.cursor += 1
             velocity = self.velocities[self.cursor - 1]
+            self.gripper_velocity = self.gripper_velocities[self.cursor - 1]
         primary, mimic = self.fingers
         self.measured_finger = self.controller.read_joints(self.side)[primary]
         if self.limit_gripper:
@@ -125,13 +129,17 @@ class SupportTrajectory:
         if self.bank is None or self.cursor != self.total or selected == self.move:
             raise ValueError("A support move replaced an unfinished or repeated trajectory")
         self.positions, self.velocities = self.bank.read(selected, "arm")
-        grippers, _ = self.bank.read(selected, "gripper")
-        self.grippers = grippers
+        self.grippers, self.gripper_velocities = self.bank.read(selected, "gripper")
         self.move, self.total, self.cursor, self.queried = selected, self.bank.sizes[selected], 0, True
 
     def trace(self):
         trace = {**self.frame(), "measured_primary_before": self.measured_finger,
                  "drive_commands": [float(a.get_ctrl(self.controller.data).item()) for a in self.controller.actuators[self.side]]}
+        gripper = getattr(self.controller, "gripper_drive", None)
+        if gripper is not None:
+            for index, target in zip(self.fingers, gripper.target, strict=True):
+                trace["drive_commands"][index] = float(target)
+            trace["finger_drive"] = gripper.trace(self.controller.data)
         if hasattr(self.controller, "eef_links"):
             xyzw = self.controller.eef_links[self.side].get_pose(self.controller.data)
             trace["eef_wxyz"] = np.asarray(xyzw)[[0, 1, 2, 6, 3, 4, 5]]

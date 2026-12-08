@@ -14,6 +14,7 @@ import sys
 import numpy as np
 
 from mxf.records import file_sha256, write_json
+from mxf.benchmarks.robodojo.cloth_springs import ClothSprings, ClothStep, bind_springs
 
 
 def world_positions(prim, local):
@@ -22,7 +23,7 @@ def world_positions(prim, local):
     return (np.asarray(local) @ transform[:3, :3] + transform[3, :3]).astype(np.float32)
 
 
-def cloth_topology(prim, sample):
+def cloth_topology(prim, sample, springs=None):
     count = len(sample["points"])
     select = np.arange(count, dtype=np.int32)
     expand = select.copy()
@@ -41,22 +42,16 @@ def cloth_topology(prim, sample):
             if key in sample:
                 np.testing.assert_allclose(sample[key][select][expand], sample[key], rtol=0, atol=1e-6)
         triangles = welded
-    keys = ("springIndices", "springRestLengths", "springStiffnesses", "springDampings")
-    edges, lengths, stiffness, damping = [np.asarray(prim.GetAttribute("physxParticle:" + key).Get(), dtype=dtype)
-                                         for key, dtype in zip(keys, ("<i4", "<f4", "<f4", "<f4"), strict=True)]
-    if (edges.shape != (len(lengths), 2) or not len(lengths) or stiffness.shape != lengths.shape or
-            damping.shape != lengths.shape or np.any(edges < 0) or np.any(edges >= len(select)) or
-            not np.isfinite([lengths, stiffness, damping]).all() or np.any(lengths <= 0)):
-        raise ValueError("Invalid released PhysX cloth spring network")
-    receipt = {"render_points": count, "simulation_points": len(select), "springs": len(lengths),
+    springs = ClothSprings.read(prim) if springs is None else springs
+    receipt = {"render_points": count, "simulation_points": len(select), "springs": len(springs.lengths),
                "original_to_solver_sha256": hashlib.sha256(expand.astype("<i4").tobytes()).hexdigest(),
-               "spring_arrays_sha256": hashlib.sha256(b"".join(x.tobytes() for x in (edges, lengths, stiffness, damping))).hexdigest(),
+               "spring_arrays_sha256": springs.fingerprint(len(select)),
                "native_spring_network_bound": False}
     return select, expand, triangles, receipt
 
 
 def read_layout(scene):
-    from pxr import Usd, UsdGeom
+    from pxr import Usd, UsdGeom, UsdPhysics, UsdShade
     native = json.loads((scene / "native.json").read_bytes())
     particles = native["particle_states"]
     if (file_sha256(scene / "scene.usdc") != native["usd_sha256"] or
@@ -66,14 +61,15 @@ def read_layout(scene):
     for row in particles["samples"].values():
         mask.Add(row["prim"])
     stage = Usd.Stage.OpenMasked(str(scene / "scene.usdc"), mask)
+    for root in stage.GetRootLayer().rootPrims:
+        if root.typeName == "PhysicsScene":
+            mask.Add(root.path)
     for row in particles["samples"].values():
         prim = stage.GetPrimAtPath(row["prim"])
         for target in prim.GetRelationship("physxParticle:particleSystem").GetTargets():
             mask.Add(target)
     stage.SetPopulationMask(mask)
     for row in particles["samples"].values():
-        if row["category"] != "Fluid":
-            continue
         prim = stage.GetPrimAtPath(row["prim"])
         system_path, = prim.GetRelationship("physxParticle:particleSystem").GetTargets()
         system = stage.GetPrimAtPath(system_path)
@@ -107,11 +103,21 @@ def read_layout(scene):
                 item[name] = system.GetAttribute(name).Get()
             if category == "Garment":
                 mesh = UsdGeom.Mesh(prim)
+                speed = system.GetAttribute("maxVelocity")
+                if speed and speed.HasAuthoredValueOpinion():
+                    item["max_velocity_m_s"] = float(speed.Get())
                 if not np.all(np.asarray(mesh.GetFaceVertexCountsAttr().Get()) == 3):
                     raise ValueError("Cloth surface needs indexed triangle faces")
                 item["triangles"] = np.asarray(mesh.GetFaceVertexIndicesAttr().Get(), np.int32).reshape(-1, 3)
                 item["rest"] = world_positions(prim, prim.GetAttribute("physxParticle:restPoints").Get())
-                item["topology"] = cloth_topology(prim, item)
+                springs = ClothSprings.read(prim)
+                item["springs"] = springs
+                item["topology"] = cloth_topology(prim, item, springs)
+                material, _ = UsdShade.MaterialBindingAPI(system).ComputeBoundMaterial("physics")
+                scale = material.GetPrim().GetAttribute("physxPBDMaterial:gravityScale") if material else None
+                physics, = [UsdPhysics.Scene(p) for p in stage.Traverse() if p.IsA(UsdPhysics.Scene)]
+                gravity = np.asarray(physics.GetGravityDirectionAttr().Get()) * physics.GetGravityMagnitudeAttr().Get()
+                item["gravity"] = gravity * (float(scale.Get()) if scale and scale.HasAuthoredValueOpinion() else 1.)
                 for key in ("Stretch", "Shear", "Bend"):
                     item[key] = float(prim.GetAttribute("physxAutoParticleCloth:spring" + key + "Stiffness").Get())
             else:
@@ -123,7 +129,6 @@ def read_layout(scene):
                 if "particle_mass_kg" in row and not np.allclose(
                         [mass, density], [row["particle_mass_kg"], row["particle_density_kg_m3"]], rtol=1e-5):
                     raise ValueError("Fluid point mass or density differs from the original runtime values")
-                from pxr import UsdShade
                 material, _ = UsdShade.MaterialBindingAPI(system).ComputeBoundMaterial("physics")
                 parameters = {}
                 if material:
@@ -136,8 +141,26 @@ def read_layout(scene):
     return native, samples
 
 
-def solver_options(samples, dt):
-    from motrixsim.gpu.build import GpuSceneBuildOptions, DeformableBuildInputs
+def check_cloth_travel(samples, positions, tick, dt):
+    offset = 0
+    for label, sample in samples.items():
+        initial = sample["points"]
+        section = positions[offset:offset + len(initial)]
+        offset += len(initial)
+        speed = sample.get("max_velocity_m_s")
+        if speed is None or not np.isfinite(speed) or speed <= 0:
+            continue
+        # Allow one native contact envelope in addition to the travel possible
+        # since reset. A diverging f32 trajectory can still contain finite values.
+        limit = speed * tick * dt + sample["contactOffset"]
+        distance = np.linalg.norm(section.astype(np.float64) - initial, axis=1).max()
+        if distance > limit:
+            raise ValueError(f"Cloth {label} travelled {distance:.4g} m by physics step {tick}, "
+                             f"exceeding {limit:.4g} m at the native speed limit {speed:g} m/s")
+
+
+def solver_options(samples, dt, *, substeps=1):
+    from motrixsim.gpu.build import GpuSceneBuildOptions, DeformableBuildInputs, VbdBuildOptions
     from motrixsim.gpu.cloth import ClothParameterAuthoring, MeshClothAuthoring
     from motrixsim.gpu.vbd.authoring import ClothVbdAuthoring, VbdSolverConfigAuthoring
     from motrixsim.gpu import mpm
@@ -145,17 +168,29 @@ def solver_options(samples, dt):
 
     materials, cloths, vbd, points = ClothParameterAuthoring(), [], [], []
     configs = {}
+    damping_numerator = damping_denominator = 0.
     bounds = np.concatenate([r["points"] for r in samples.values()])
     for label, row in samples.items():
         if row["category"] == "Garment":
             obj = MeshClothAuthoring(vertices=row["rest"], triangles=row["triangles"], total_mass=row["mass"],
                                      constitutive_model="stretch_area")
             count = len(row["triangles"])
-            materials.assign_stretch_area(obj, 0, count, materials.add_stretch_area(row["Stretch"], row["Shear"]))
-            materials.assign_bending(obj, 0, count, materials.add_bending(row["Bend"]))
+            graph = row.get("springs")
+            iterations = int(row["solverPositionIterationCount"])
+            if graph is None:
+                materials.assign_stretch_area(obj, 0, count, materials.add_stretch_area(row["Stretch"], row["Shear"]))
+                materials.assign_bending(obj, 0, count, materials.add_bending(row["Bend"]))
+            else:
+                graph.assign_materials(materials, obj, count)
+                stiffness = graph.stiffness.astype(float)
+                # The VBD release has one Rayleigh coefficient. Fit beta*k to the source axial damping.
+                damping_numerator += stiffness @ graph.damping
+                damping_denominator += stiffness @ stiffness
+                iterations = max(1, (iterations + substeps - 1) // substeps)
             cloths.append(obj)
-            vbd.append(ClothVbdAuthoring(obj, VbdSolverConfigAuthoring(int(row["solverPositionIterationCount"]))))
-            configs[label] = {"law": "VBD stretch, area and bending", "mass_kg": row["mass"],
+            vbd.append(ClothVbdAuthoring(obj, VbdSolverConfigAuthoring(iterations)))
+            configs[label] = {"law": "VBD native distance springs" if graph is not None else "VBD stretch, area and bending",
+                              "mass_kg": row["mass"], "iterations_per_substep": iterations,
                               "triangles": count, "source_stretch_shear_bend": [row[k] for k in ("Stretch", "Shear", "Bend")]}
         else:
             # The public GPU release provides corotated elastic materials. This
@@ -172,7 +207,8 @@ def solver_options(samples, dt):
         lo, hi = bounds.min(axis=0) - .1, bounds.max(axis=0) + .1
         lo[2] -= .1
         opts = mpm.MpmBuildOptions(mpm.MpmSimulationDomain(tuple(map(float, lo)), tuple(map(float, hi))), .01, dt / 4)
-    inputs = DeformableBuildInputs(cloths=cloths, cloth_parameters=materials, cloth_vbd=vbd,
+    beta = damping_numerator / damping_denominator if damping_denominator else 0.
+    inputs = DeformableBuildInputs(cloths=cloths, cloth_parameters=materials, cloth_vbd=vbd, vbd=VbdBuildOptions(stiffness_damping=beta),
                                    mpm_material_points=points, mpm=opts)
     distances = {(r["restOffset"], r["contactOffset"]) for r in samples.values()}
     if len(distances) != 1:
@@ -225,8 +261,6 @@ def run(scene, output):
     device = wp.get_device()
     if not device.is_cuda:
         raise RuntimeError("MotrixSim GPU requires a CUDA device for the release kernels")
-    microsteps = 4
-    step_dt = native["dt"] / microsteps
     physical, indices, offset = {}, [], 0
     for label, item in samples.items():
         if "topology" in item:
@@ -234,22 +268,42 @@ def run(scene, output):
             physical[label] = {**item, **{k: item[k][select] for k in ("rest", "points", "velocity") if k in item},
                                "triangles": triangles}
         else:
-            physical[label] = item
+            physical[label] = item.copy()
             expand = np.arange(len(item["points"]), dtype=np.int32)
         indices.append(offset + expand)
         offset += len(physical[label]["points"])
     render_indices = np.concatenate(indices)
-    target, materials = solver_options(physical, step_dt)
-    start = np.concatenate([obj["points"] for obj in physical.values()])
+    cloths = [s for s in physical.values() if "springs" in s]
+    microsteps = max([4] + [max(s["solverPositionIterationCount"], s["springs"].substeps(s["points"], s["mass"], native["dt"]))
+                           for s in cloths])
+    step_dt = native["dt"] / microsteps
+    world_start = np.concatenate([obj["points"] for obj in physical.values()])
     # The separate plane fixture lets the actual surface strike after a short
     # free fall. It deliberately has its own identity, distinct from the task.
-    floor = float(start[:, 2].min()) - .04
-    cloth = any(s["category"] == "Garment" for s in samples.values())
-    control = '' if cloth else (f'<body name="control" pos="2 0 {floor+.25}">'
+    floor = float(world_start[:, 2].min()) - .04
+    origin = np.zeros(3, np.float32)
+    gravity = np.array([0., 0., -9.81])
+    if cloths:
+        # Keep small gravitational displacements resolvable in f32. Export the
+        # trace back in the original task's world frame.
+        origin[:] = [*world_start[:, :2].mean(axis=0), floor]
+        floor = float(origin[2])
+        for item in physical.values():
+            for key in ("points", "rest"):
+                if key in item:
+                    item[key] = item[key] - origin
+        gravity = cloths[0]["gravity"]
+    start = world_start - origin
+    target, materials = solver_options(physical, step_dt, substeps=microsteps)
+    plane_z = floor - float(origin[2])
+    control = '' if cloths else (f'<body name="control" pos="2 0 {plane_z+.25}">'
                                 '<freejoint/><geom type="box" size=".01 .01 .01" mass=".01"/></body>')
-    xml = (f'<mujoco><option timestep="{step_dt}"/><worldbody>'
-           f'<geom name="floor" type="plane" pos="0 0 {floor}" size="1 1 .01"/>{control}</worldbody></mujoco>')
-    model = SceneModel.from_world(msd.from_str(xml), build_options=target)
+    xml = (f'<mujoco><option timestep="{step_dt}" gravity="{" ".join(map(str, gravity))}"/><worldbody>'
+           f'<geom name="floor" type="plane" pos="0 0 {plane_z}" size="1 1 .01"/>{control}</worldbody></mujoco>')
+    core = msd.build(msd.from_str(xml))
+    model = SceneModel.from_cmodel(core, build_options=target)
+    if cloths:
+        bind_springs(model.low, core, target.collision, [item["springs"] for item in cloths])
     collision = {"contact_distance_m": target.collision.contact_distance, "detection_margin_m": target.collision.detection_margin,
                  "passes": [{"name": task.name, "pair_capacity": task.broadphase_pair_capacity,
                              "contact_capacity": task.contact_capacity} for task in model.low.collision.detection_tasks]}
@@ -264,42 +318,48 @@ def run(scene, output):
     model.low.particle.initial_position.assign(start)
     model.low.particle.initial_velocity.assign(velocity)
     data = SceneData(model)
-    particle = data.low.view_domains().require("particle", ParticleData).view()
-    location = particle.position
-    vbd_data = None
-    contact_trace = []
-    if cloth:
-        from motrixsim.gpu.vbd.data import VbdSolverData
-        vbd_data = data.low.view_domains().require("vbd", VbdSolverData)
-        ids = model.low.vbd.global_particle_ids.numpy()
-        local_start = np.ascontiguousarray(start[ids][None, :, :])
-        for buffer in (vbd_data.previous_position, vbd_data.inertial_target, vbd_data.working_position):
-            buffer.assign(local_start)
-        collision["vbd_workset_capacity"] = model.low.vbd_contact_workset_layout.total_capacity
-    if location.shape != (1, len(start)):
-        raise ValueError(f"Unexpected particle ordering or capacity {location.shape} for {len(start)} points")
-    np.testing.assert_allclose(particle.velocity.numpy()[0], velocity, atol=1e-6, rtol=0)
-    trace = [location.numpy()[0][render_indices]]
-    np.testing.assert_allclose(trace[0], np.concatenate([s["points"] for s in samples.values()]), atol=1e-6, rtol=0)
-    startup = []
-    def startup_sample(step):
-        startup.append({"microstep": step, "min_height_above_plane_m": float(location.numpy()[0, :, 2].min() - floor),
-                        "contacts": int(vbd_data.contact_workset.counts.numpy().max()),
-                        "contact_status": int(vbd_data.contact_workset.status.numpy().max()),
-                        "invalid_solver_state": int(vbd_data.invalid_state.numpy().max())})
     try:
-        if cloth:
+        particle = data.low.view_domains().require("particle", ParticleData).view()
+        location = particle.position
+        vbd_data = None
+        contact_trace = []
+        if cloths:
+            from motrixsim.gpu.vbd.data import VbdSolverData
+            vbd_data = data.low.view_domains().require("vbd", VbdSolverData)
+            ids = model.low.vbd.global_particle_ids.numpy()
+            local_start = np.ascontiguousarray(start[ids][None, :, :])
+            for buffer in (vbd_data.previous_position, vbd_data.inertial_target, vbd_data.working_position):
+                buffer.assign(local_start)
+            collision["vbd_workset_capacity"] = model.low.vbd_contact_workset_layout.total_capacity
+            cloth_step = ClothStep(model, data, particle, vbd_data, cloths, step_dt)
+        if location.shape != (1, len(start)):
+            raise ValueError(f"Unexpected particle ordering or capacity {location.shape} for {len(start)} points")
+        np.testing.assert_allclose(particle.velocity.numpy()[0], velocity, atol=1e-6, rtol=0)
+        trace = [location.numpy()[0][render_indices] + origin]
+        np.testing.assert_allclose(trace[0], np.concatenate([s["points"] for s in samples.values()]), atol=1e-6, rtol=0)
+        startup = []
+        def startup_sample(step):
+            startup.append({"microstep": step, "min_height_above_plane_m": float(location.numpy()[0, :, 2].min() - plane_z),
+                            "contacts": int(vbd_data.contact_workset.counts.numpy().max()),
+                            "contact_status": int(vbd_data.contact_workset.status.numpy().max()),
+                            "invalid_solver_state": int(vbd_data.invalid_state.numpy().max())})
+        if cloths:
             startup_sample(0)
         for tick in range(1, 101):
             for step in range(microsteps):
-                model.step_no_capture(data)
-                if cloth and tick == 1:
-                    startup_sample(step + 1)
+                if cloths:
+                    cloth_step.step()
+                    if tick == 1 and (step < 4 or step + 1 == microsteps):
+                        startup_sample(step + 1)
+                else:
+                    model.step_no_capture(data)
             if tick % 10 == 0:
                 frame = location.numpy()[0]
                 if not np.isfinite(frame).all():
                     raise ValueError(f"Nonfinite target particles at physics step {tick}")
-                trace.append(frame[render_indices])
+                if cloths:
+                    check_cloth_travel(physical, frame, tick, native["dt"])
+                trace.append(frame[render_indices] + origin)
                 if vbd_data is not None:
                     contacts = vbd_data.contact_workset
                     contact_trace.append({"tick": tick, "contacts": int(contacts.counts.numpy().max()),
@@ -310,6 +370,8 @@ def run(scene, output):
     finally:
         data.close()
     trace = np.stack(trace)
+    if cloths and (not any(s["contacts"] for s in contact_trace) or trace[:, :, 2].min() < floor - target.collision.contact_distance):
+        raise ValueError("Cloth did not make valid contact with the MotrixSim fixture plane")
     file = output / "gpu-positions.npz"
     np.savez_compressed(file, positions=trace, physics_ticks=np.arange(0, 101, 10), original_to_solver=render_indices)
     labels, offset = {}, 0
@@ -318,7 +380,8 @@ def run(scene, output):
         displacement = trace[:, offset:offset+count] - trace[0:1, offset:offset+count]
         relative = displacement - displacement.mean(axis=1, keepdims=True)
         labels[label] = {"points": count, "first_index": offset, "material": materials[label],
-                         **({"native_cloth_topology": spec["topology"][3]} if "topology" in spec else {}),
+                         **({"native_cloth_topology": {**spec["topology"][3], "native_spring_network_bound": True}}
+                            if "topology" in spec else {}),
                          "native_velocity_readback": "velocity" in spec,
                          "max_motion_m": float(np.linalg.norm(displacement, axis=-1).max()),
                          "max_shape_change_m": float(np.linalg.norm(relative, axis=-1).max()),
@@ -331,7 +394,9 @@ def run(scene, output):
             "gpu_substeps_per_tick": microsteps, "collision": collision,
             **({"vbd_contact_samples": contact_trace} if contact_trace else {}),
             **({"vbd_startup": startup, "reference_plane_drop": plane_reference(),
-                "single_environment_plane_drop": plane_reference(1)} if cloth else {}),
+                "single_environment_plane_drop": plane_reference(1), "solver_origin_world_m": origin,
+                "gravity_m_s2": gravity, "peak_cloth_speed_m_s": cloth_step.peak_speed,
+                "vbd_stiffness_damping_s": model.low.vbd.stiffness_damping} if cloths else {}),
             "gpu": device.name, "architecture": device.arch, "labels": labels,
             "mpm_materials": [name for name, _ in mpm.mpm_constitutive_models.snapshot()],
             "versions": {k: importlib.metadata.version(k) for k in ("motrixsim-core", "motrixsim-gpu", "warp-lang")}}
