@@ -69,6 +69,8 @@ runs/                          本次评测的场景、轨迹、日志和配对�
 
 安装器在当前 checkout 中生成 `upstream/`、`assets/`、`weights/` 和 `.runtime/`。评测默认写入 `runs/`，根目录的 `results/` 可用于本机归档，两个目录均由 Git 忽略。LIBERO 的批量评测和重试工具见[基准脚本目录](mxf/benchmarks/libero/scripts/)。
 
+已有的 LIBERO 场景和轨迹可以用接触、惯量和渲染工具复查。RoboCasa 提供抽屉动作回放和控制器诊断，各模块的 `--help` 列出所需输入。[LIBERO 诊断](mxf/benchmarks/libero/diagnostics/) · [RoboCasa 诊断](mxf/benchmarks/robocasa/diagnostics/)
+
 提交 `b679411` 归档了已发布的 2,000 个 LIBERO 配对回合及跨基准历史验收记录。[LIBERO 报告](https://github.com/agtaguero/mxf/blob/b679411c8dc173f685f16c87ff3c69fdc08cb785/results/libero-pi05/report.md) · [历史验收摘要](https://github.com/agtaguero/mxf/blob/b679411c8dc173f685f16c87ff3c69fdc08cb785/results/README.md)
 
 完整 LIBERO 对照可把四组输出放在同一个活动目录。以下命令会运行两侧各 2,000 个回合，完成后生成逐回合明细和汇总。

@@ -8,19 +8,6 @@ import numpy as np
 from mxf.records import file_sha256
 
 
-def validate_candidate_rejection(rejected, native, config, variant, candidate, source):
-    queue_info = native["support_queue"]
-    frames = rejected["support"]
-    total = (native["support_move_bank"]["physics_ticks"].get(frames.get("move"))
-             if "support_move_bank" in native else queue_info["ticks"])
-    if (rejected.get("reason") != "original_support_arm_stability_callback_rejected_layout" or
-            (rejected["task"], rejected["seed"], rejected["layout"]) != (config, variant, candidate) or
-            rejected["layout_sha256"] != native["layout_sha256"] or
-            rejected["hook_source_sha256"] != file_sha256(source / f"task/RoboDojo/tasks/{config}.py") or
-            not total or not frames["queried"] or (frames["consumed"], frames["remaining"]) != (total, 0)):
-        raise ValueError("The support-arm exclusion does not belong to this released candidate")
-
-
 SINGLE_TRAJECTORY = {"imitate_sorting_sequence": "ImitateSortingSequenceCommon", "make_kong": "MakeKongCommon"}
 
 

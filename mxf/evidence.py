@@ -5,7 +5,7 @@ import json
 import re
 
 import numpy as np
-from PIL import Image
+
 from mxf.records import file_sha256 as sha
 
 
@@ -69,22 +69,6 @@ def kitchen_controls_readback(record):
 
 def digest(value):
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
-
-
-def worker_error(logs):
-    # Kit can print thousands of teardown messages after the Python traceback.
-    # Keep only the last exception in each worker's log, including a chained cause.
-    for log in logs:
-        if not log.is_file():
-            continue
-        error = None
-        with log.open(errors="replace") as stream:
-            for line in stream:
-                if re.match(r"^[\w.]+(?:Error|Exception):", line):
-                    error = line.strip()[:450]
-        if error:
-            return error, log
-    return None
 
 
 SCENE_BOUNDS = {"position_m": .0001, "rotation_entry": .0005, "moving_body_mass_kg": .0001,
@@ -184,61 +168,3 @@ def twin_trace(path, result):
                 "Bilateral policy state differs from the recorded inference stream")
     return {"actions": actions, "forwards": forwards, "physics_ticks": physics, "initial": initial,
             "distinct_images": {k: len(v) for k, v in cameras.items()}, "trace_sha256": sha(path)}
-
-
-def kitchen_trace(folder, result, scene, io):
-    initial = load(folder / "initial.json")
-    require(initial["profile"] == io.PROFILE and initial["instruction"] == scene["instruction"] and
-            initial["state_dtype"] == "float32" and initial["state_order"] == list(io.STATE_ORDER) and
-            initial["quaternion_order"] == "xyzw" and set(initial["images"]) == set(io.CAMERAS),
-            "Observation profile, language, cameras or state order differs from the native contract")
-    for camera in io.CAMERAS:
-        view = initial["images"][camera]
-        require(view["shape"] == [256, 256, 3] and view["dtype"] == "uint8" and digest(view["sha256"]) and
-                view["orientation"] == "official_Gym_upright_no_additional_flip", f"Invalid camera {camera}")
-    before = finite_vector(initial["state"], 16)
-    frames = []
-    for name in ("initial.jpg", "final.jpg"):
-        with Image.open(folder / name) as image:
-            require(image.mode == "RGB" and image.size == (768, 256), f"Invalid camera strip {name}")
-            frames.append(np.asarray(image).copy())
-    for first, last in zip(np.hsplit(frames[0], 3), np.hsplit(frames[1], 3), strict=True):
-        require(first.std(axis=(0, 1)).max() > 1 and last.std(axis=(0, 1)).max() > 1 and
-                not np.array_equal(first, last), "Constant or stale RGB view")
-    forwards, steps, observations = 0, 0, set()
-    policy_stream = result.get("policy_stream")
-    previous_rng = policy_stream["before"]["rng"] if policy_stream else {"implementation": "threefry2x32", "key_data": [0, 0]}
-    prior_forwards = policy_stream["before"]["forward_count"] if policy_stream else 0
-    with (folder / "steps.jsonl").open() as stream:
-        for steps, line in enumerate(stream, 1):
-            row = json.loads(line)
-            require(row["step"] == steps and np.array_equal(finite_vector(row["state_before"], 16), before),
-                    f"Discontinuous observation at step {steps}")
-            finite_vector(row["action"], 12)
-            before = finite_vector(row["state_after"], 16)
-            forward = row.get("forward")
-            if (steps - 1) % 5 == 0:
-                forwards += 1
-                require(forward and forward["index"] == prior_forwards + forwards and forward["real_model_forward"] is True and
-                        forward["identity_sha256"] == result["policy_identity"] and forward["rng_before"] == previous_rng
-                        and forward["rng_after"] != previous_rng and digest(forward["actions_sha256"]) and
-                        digest(forward["observation_sha256"]), f"Invalid real policy forward at step {steps}")
-                previous_rng = forward["rng_after"]
-                observations.add(forward["observation_sha256"])
-            else:
-                require(forward is None, f"Unexpected forward at action {steps}")
-            require(steps == result["steps"] or not (row["success"] or row["done"]), "Action after termination")
-            if result["backend"] == "motrixsim":
-                require(row.get("source_post_actions") == steps and row.get("original_success") is row["success"],
-                        f"Missing original score at step {steps}")
-    require(steps > 0 and steps == result["steps"] and row["success"] is result["success"] and
-            (result["success"] is True and result["end_reason"] == "success" or
-             result["success"] is False and result["end_reason"] == "horizon" and steps == scene["horizon"])
-            and forwards == result["forwards"] and (forwards == 1 or len(observations) > 1),
-            "Incomplete policy, state refresh or terminal trace")
-    if policy_stream:
-        require(previous_rng == policy_stream["after"]["rng"] and prior_forwards + forwards == policy_stream["after"]["forward_count"],
-                "Kitchen policy export differs from the measured inference trace")
-    return {"actions": steps, "forwards": forwards, "distinct_policy_inputs": len(observations),
-            "initial": initial["state"], "trace_sha256": sha(folder / "steps.jsonl"),
-            "observation_sha256": sha(folder / "initial.json")}

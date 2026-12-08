@@ -55,15 +55,6 @@ def action_chunk(value, *, max_actions=50):
         return np.array(raw, dtype=np.float64, copy=True)
 
 
-def gym_action(value):
-    """Same field slices as upstream convert_action; no thresholding here."""
-    values = action(value)
-    return {"action.end_effector_position": values[:3],
-            "action.end_effector_rotation": values[3:6],
-            "action.gripper_close": values[6:7], "action.base_motion": values[7:11],
-            "action.control_mode": values[11:12]}
-
-
 def _images(values):
     if not isinstance(values, dict) or set(values) != set(CAMERAS):
         raise ValueError("All three actual PandaOmron cameras are required")

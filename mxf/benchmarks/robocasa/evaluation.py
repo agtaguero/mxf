@@ -181,13 +181,6 @@ def save_views(folder, tag, obs):
     return frame
 
 
-def dataset_frame(observation):
-    return {
-        "obs__panda_state": observation["state"],
-        **{"obs__" + name.removeprefix("video."): frame for name, frame in observation["images"].items()},
-    }
-
-
 def coffee_instruction(metrics, stage):
     distance = metrics["gripper_object_distance_m"]
     if metrics["mug_at_dispenser"] and distance > 0.15:
