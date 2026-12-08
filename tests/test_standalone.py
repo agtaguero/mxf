@@ -8,20 +8,55 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 import zipfile
 
 from mxf.bootstrap import Installer, fetch, unpack
 from mxf.benchmarks.robodojo.kit import EXTENSIONS, install_extensions, tree_digest
-from mxf.paths import ROOT, project_file, relative_metadata
+from mxf.paths import ROOT, checkout_root, project_file, relative_metadata
 from mxf.resources import BENCHMARKS, Missing, read_lock, verified
 from mxf.runtime.cuda import install_render_runtime
-from mxf.runtime.install import relocate_launchers
-from mxf.runtime.mjcf import bundle_xml
+from mxf.runtime.install import pin_source_paths, relocate_launchers
+from mxf.runtime.mjcf import bundle_xml, verify_bundle_assets
 from mxf.runtime.runner import paired
 
 
 class StandaloneBuild(unittest.TestCase):
+    def test_board_reply_launcher_reads_the_pinned_workers_report(self):
+        import json
+        from mxf.benchmarks.robodojo import run as driver
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            native = {"task": "play_tic_tac_toe", "seed": 0, "layout": 0, "layout_sha256": "official"}
+            proof = {"board_reply": {"status": "executed"}, "support": {"consumed_ticks": 12},
+                     "joint_velocity_limits": {"left_arm": {"ticks_over_limit": 0}}}
+            for directory, filename in (("scene", "native.json"), ("motrixsim", "result.json")):
+                (folder / directory).mkdir()
+                (folder / directory / filename).write_text(json.dumps(native))
+            (folder / "motrixsim/board-reply.json").write_text(json.dumps(proof))
+            args = SimpleNamespace(mode="board-reply", task=native["task"], seed=0, layout=0)
+            with patch.object(driver, "binding", return_value={"candidate": {"relative_path": "a", "sha256": "official"}}), \
+                    patch.object(driver, "run") as engines, \
+                    patch.dict(sys.modules, {"mxf.benchmarks.robodojo.acceptance": None}):
+                report = driver.execute(args, folder)
+            self.assertEqual({k: report[k] for k in proof}, proof)
+            self.assertEqual(engines.call_count, 2)
+            self.assertIn("--board-reply", engines.call_args.args)
+
+    def test_installed_package_finds_the_checkout_from_a_subdirectory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "checkout"
+            (root / "locks").mkdir(parents=True)
+            (root / "locks/sources.json").touch()
+            (root / "bootstrap.sh").touch()
+            nested = root / "runs/case"
+            nested.mkdir(parents=True)
+            installed = Path(tmp) / "site-packages/mxf/paths.py"
+            with patch("mxf.paths.__file__", str(installed)), patch.object(Path, "cwd", return_value=nested):
+                self.assertEqual(checkout_root(), root)
+
     def test_offline_kit_install_preserves_the_plugin_and_its_library_link(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -204,6 +239,83 @@ class StandaloneBuild(unittest.TestCase):
             path.write_bytes(b"model")
             fetch("https://example.invalid/model", path, checksum, 5, True)
 
+    def test_isaaclab_source_precedes_its_wheel_after_relocation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "checkout"
+            env = root / "env"
+            subprocess.run([sys.executable, "-m", "venv", "--without-pip", env], check=True)
+            python = env / "bin/python"
+            site = Path(subprocess.check_output(
+                [python, "-I", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"], text=True
+            ).strip())
+            source = root / "upstream/isaaclab"
+            (source / "isaaclab/app").mkdir(parents=True)
+            (source / "config").mkdir()
+            (source / "config/extension.toml").write_text("pinned")
+            (source / "isaaclab/__init__.py").write_text(
+                "from pathlib import Path\nversion = (Path(__file__).parents[1] / 'config/extension.toml').read_text()"
+            )
+            (source / "isaaclab/app/__init__.py").write_text("from isaaclab import version as AppLauncher")
+            (site / "isaaclab").mkdir()
+            (site / "isaaclab/__init__.py").write_text("raise RuntimeError('wheel shadows source')")
+            native = root / "upstream/curobo"
+            native.mkdir()
+            (native / "curobo.py").write_text("raise RuntimeError('missing compiled extension')")
+            (site / "curobo.py").write_text("compiled = True")
+            spec = {"local": {"isaaclab": "upstream/isaaclab", "nvidia-curobo": "upstream/curobo"}}
+            pin_source_paths(root, site, spec)
+            self.assertNotIn(str(root), (site / "mxf_sources.pth").read_text())
+            script = "from isaaclab.app import AppLauncher; import curobo; print(AppLauncher, curobo.compiled)"
+            moved = Path(tmp) / "moved checkout"
+            for checkout in (root, moved):
+                if checkout == moved:
+                    root.rename(moved)
+                output = subprocess.check_output([checkout / "env/bin/python", "-I", "-B", "-c", script], text=True)
+                self.assertEqual(output.strip(), "pinned True")
+
+    def test_unsatisfiable_resume_reuses_verified_bytes_or_restarts_at_zero(self):
+        url = "https://example.invalid/release"
+        blob = b"complete release"
+        with tempfile.TemporaryDirectory() as tmp:
+            for checksum, saved in ((None, blob), (hashlib.sha256(blob).hexdigest(), blob),
+                                    (hashlib.sha256(blob).hexdigest(), b"wrong contents")):
+                with self.subTest(checksum=checksum, saved=saved):
+                    dest = Path(tmp) / "release"
+                    part = dest.with_suffix(".part")
+                    part.write_bytes(saved)
+                    error = HTTPError(url, 416, "Range Not Satisfiable", {}, None)
+                    with patch("mxf.bootstrap.urlopen", side_effect=[error, io.BytesIO(blob)]) as download:
+                        fetch(url, dest, checksum, None, False)
+                    requests = [call.args[0].get_header("Range") for call in download.call_args_list]
+                    expected = [f"bytes={len(saved)}-"]
+                    if not checksum or saved != blob:
+                        expected.append(None)
+                    self.assertEqual(requests, expected)
+                    self.assertEqual(dest.read_bytes(), blob)
+                    self.assertFalse(part.exists())
+                    dest.unlink()
+
+    def test_complete_part_file_recovers_without_a_network_request(self):
+        url, data = "https://example.invalid/weights", b"checkpoint"
+        checksum = hashlib.sha256(data).hexdigest()
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            dest = Path(tmp) / "weights"
+            partial = dest.with_suffix(".part")
+            for offline in (True, False):
+                partial.write_bytes(data)
+                with patch("mxf.bootstrap.urlopen", side_effect=AssertionError("network opened")):
+                    fetch(url, dest, checksum, len(data), offline)
+                self.assertEqual(dest.read_bytes(), data)
+                self.assertFalse(partial.exists())
+                dest.unlink()
+            partial.write_bytes(b"x" * len(data))
+            with self.assertRaises(Missing):
+                fetch(url, dest, checksum, len(data), True)
+            with patch("mxf.bootstrap.urlopen", return_value=io.BytesIO(data)) as request:
+                fetch(url, dest, checksum, len(data), False)
+                self.assertIsNone(request.call_args.args[0].get_header("Range"))
+            self.assertEqual(dest.read_bytes(), data)
+
     def test_bundle_paths_survive_relocation_after_original_mesh_is_removed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -215,10 +327,16 @@ class StandaloneBuild(unittest.TestCase):
             bundled = bundle_xml(xml, scene)
             self.assertEqual(bundled, bundle_xml(xml))
             self.assertNotIn(str(root), bundled)
+            mesh.write_bytes(b"edited source")
+            tree = ET.fromstring(bundled)
+            verify_bundle_assets(tree, scene)
             scene.rename(root / "relocated")
             mesh.unlink()
-            resource = ET.fromstring(bundled).find("asset/mesh").get("file")
-            self.assertEqual((root / "relocated" / resource).read_bytes(), b"mesh")
+            resource = root / "relocated" / tree.find("asset/mesh").get("file")
+            self.assertEqual(resource.read_bytes(), b"mesh")
+            resource.write_bytes(b"damaged archive")
+            with self.assertRaisesRegex(ValueError, "recorded digest"):
+                verify_bundle_assets(tree, root / "relocated")
 
     def test_clipping_an_archive_to_its_destination(self):
         with tempfile.TemporaryDirectory() as tmp:
