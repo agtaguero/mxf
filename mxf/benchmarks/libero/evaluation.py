@@ -5,6 +5,7 @@ import argparse
 from contextlib import nullcontext
 import hashlib
 import importlib.metadata
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -12,24 +13,27 @@ import signal
 import sys
 import time
 
-from mxf.benchmarks.libero.policy import DEFAULT_MANIFEST, DEFAULT_ROOT, policy_worker
+from mxf.benchmarks.libero.policy import DEFAULT_MANIFEST, DEFAULT_ROOT, SUITE_LIMITS, policy_worker
+from mxf.records import atomic_text
+from mxf.resources import digest
 
 WARMUP = [0., 0., 0., 0., 0., 0., -1.]
 POLICY_SEED = 7
 ENV_SEED = 0
 
 
-SUITE_LIMITS = {"libero_spatial": 220, "libero_object": 280, "libero_goal": 300, "libero_10": 520}
-
-
 def write_json(path, value):
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
-    temporary.replace(path)
+    with atomic_text(path) as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
 
 
 def fixture_sha256(layout):
     return hashlib.sha256(json.dumps(layout, sort_keys=True).encode()).hexdigest()
+
+
+def reset_state_sha256(joints, osc_reset):
+    return digest({"joints": joints, "osc_reset": osc_reset})
 
 
 def object_positions(obs):
@@ -129,6 +133,7 @@ def run_reference(args):
         write_json(args.output / "run.json", {
             "engine": "mujoco", "suite": args.suite, "tasks": args.tasks,
             "mode": "export" if args.export_only else "closed_loop",
+            "instructions": instructions,
             "engine_version": importlib.metadata.version("mujoco"),
             "episodes": args.episodes, "max_steps": args.max_steps,
             "environment_seed": ENV_SEED, "policy_seed": POLICY_SEED, **model,
@@ -149,12 +154,16 @@ def run_reference(args):
                     rng.call(env.reset)
                     obs = rng.call(env.set_init_state, state.copy())
                     if case == 0:
-                        export_scene(env, task_output, instruction)
+                        definition = export_scene(env, task_output, instruction)
+                        scene_digest, assets_digest = definition.sha256(), digest(definition.assets)
                     identity = hashlib.sha256(state.tobytes()).hexdigest()
                     layout = fixtures(env)
-                    identities = {"initial_state_sha256": identity, "fixtures_sha256": fixture_sha256(layout)}
+                    joints, controller = snapshot(env), osc_reset(env)
+                    identities = {"scene_sha256": scene_digest, "scene_assets_sha256": assets_digest,
+                                  "initial_state_sha256": identity, "fixtures_sha256": fixture_sha256(layout),
+                                  "reset_state_sha256": reset_state_sha256(joints, controller)}
                     write_json(case_output / "initial-state.json", {
-                        **identities, "joints": snapshot(env), "fixtures": layout, "osc_reset": osc_reset(env),
+                        **identities, "joints": joints, "fixtures": layout, "osc_reset": controller,
                     })
                     if client:
                         client.call("reset")
@@ -177,17 +186,21 @@ def run_reference(args):
 
 
 def run_motrix(args):
-    from mxf.benchmarks.libero.assets import prepare_scene
+    from mxf.benchmarks.libero.assets import SceneDefinition, prepare_scene
     from mxf.benchmarks.libero.motrix import ASSET_WARMUP_SECONDS
 
     source_path = args.scenes / "run.json"
-    source_suite = json.loads(source_path.read_text())["suite"] if source_path.exists() else "libero_spatial"
-    if source_suite != args.suite:
+    if args.wait_for_scenes:
+        wait_for_scene(source_path, args.wait_for_scenes)
+    source_run = json.loads(source_path.read_text()) if source_path.is_file() else {"suite": "libero_spatial"}
+    if source_run["suite"] != args.suite:
         raise ValueError("Scene suite differs from requested suite")
     jobs = {str(index): args.scenes / f"task-{index:02}" for index in args.tasks}
     reference_policy = args.scenes / "policy.json"
-    if reference_policy.exists():
+    source_instructions = source_run.get("instructions")
+    if reference_policy.is_file():
         source_instructions = json.loads(reference_policy.read_text())["instructions"]
+    if source_instructions is not None:
         instructions = {index: source_instructions[index] for index in jobs}
     else:
         instructions = {index: json.loads(wait_for_scene(
@@ -195,7 +208,7 @@ def run_motrix(args):
                         for index, scene in jobs.items()}
     context = nullcontext((None, {})) if args.replay else policy_worker(
         args.project_root, args.manifest, instructions, POLICY_SEED, args.output, args.gpu,
-        rng_source=args.policy_rng_source, episodes=args.episodes,
+        rng_source=args.policy_rng_source, episodes=args.episodes, suite=args.suite,
     )
     with context as (client, model):
         write_json(args.output / "run.json", {
@@ -211,32 +224,35 @@ def run_motrix(args):
             "episodes_per_process": args.episodes_per_process,
             "environment_seed": ENV_SEED, "policy_seed": POLICY_SEED, **model,
         })
-        if args.compact:
-            write_json(args.output / "scene-digests.json", {
-                index: {name: hashlib.sha256((scene / name).read_bytes()).hexdigest()
-                        for name in ("scene.xml", "scene.json")}
-                for index, scene in jobs.items()
-            })
+        signatures = {}
         for index, scene in jobs.items():
-            metadata = json.loads(wait_for_scene(
-                scene / "scene.json", args.wait_for_scenes).read_text())
-            if "bddl_instruction" in metadata and metadata["instruction"] != instructions[index]:
-                raise ValueError(f"Instruction changed in exported task {index}")
+            # Native publishes scene.json atomically after the XML and all its assets.
+            wait_for_scene(scene / "scene.json", args.wait_for_scenes)
+            wait_for_scene(scene / "scene.xml", args.wait_for_scenes)
             task_output = args.output / scene.name
             task_output.mkdir()
-            template = prepare_scene(scene, task_output, original_stove_burner=not args.extend_stove_burner,
-                                     inertia_groups=not args.legacy_inertia)
+            snapshot = task_output / "source"
+            definition = SceneDefinition.read(scene, snapshot=snapshot)
+            metadata = json.loads(definition.metadata)
+            if args.compact:
+                signatures[index] = definition.file_digests()
+                write_json(args.output / "scene-digests.json", signatures)
+            if "bddl_instruction" in metadata and metadata["instruction"] != instructions[index]:
+                raise ValueError(f"Instruction changed in exported task {index}")
+            template = prepare_scene(snapshot, task_output, original_stove_burner=not args.extend_stove_burner,
+                                     inertia_groups=not args.legacy_inertia,
+                                     scene_file=BytesIO(definition.xml), config=metadata)
             if client:
                 client.call("select_task", index)
             for first in range(0, args.episodes, args.episodes_per_process):
                 batch = range(first, min(first + args.episodes_per_process, args.episodes))
-                run_episode_process(args, index, scene, task_output, template, batch, client)
+                run_episode_process(args, index, scene, task_output, template, batch, client, definition)
 
         if client and args.policy_rng_source is None:
             write_json(args.output / "policy-summary.json", client.call("summary"))
 
 
-def run_episode_process(args, index, scene, output, template, cases, client):
+def run_episode_process(args, index, scene, output, template, cases, client, definition):
     """Release all native renderer allocations at each batch boundary."""
     import multiprocessing
     import random
@@ -247,7 +263,7 @@ def run_episode_process(args, index, scene, output, template, cases, client):
     process = context.Process(target=episode_process,
                               args=(args, index, scene, output, template, cases, client,
                                     client.connection.gettimeout() if client is not None else None,
-                                    random.getstate(), np.random.get_state(), sender))
+                                    random.getstate(), np.random.get_state(), sender, definition))
     try:
         process.start()
         # Only the child uses the shared, already-connected policy socket until
@@ -275,7 +291,8 @@ def run_episode_process(args, index, scene, output, template, cases, client):
         process.close()
 
 
-def episode_process(args, index, scene, task_output, template, cases, client, timeout, python_state, numpy_state, sender):
+def episode_process(args, index, scene, task_output, template, cases, client, timeout, python_state, numpy_state, sender,
+                    definition):
     import random
     import numpy as np
     from mxf.benchmarks.libero.motrix import CameraStartupError, MotrixEnv
@@ -285,6 +302,7 @@ def episode_process(args, index, scene, task_output, template, cases, client, ti
         client.connection.settimeout(timeout)
     random.setstate(python_state)
     np.random.set_state(numpy_state)
+    scene_digest = definition.sha256()
     for case in cases:
         case_output = task_output / f"state-{case:02}"
         case_output.mkdir()
@@ -292,18 +310,36 @@ def episode_process(args, index, scene, task_output, template, cases, client, ti
         state = json.loads(wait_for_scene(
             source / "initial-state.json", args.wait_for_scenes).read_text())
         layout = state["fixtures"]
-        identities = {"initial_state_sha256": state["initial_state_sha256"],
+        identities = {"scene_sha256": scene_digest, "scene_assets_sha256": digest(definition.assets),
+                      "initial_state_sha256": state["initial_state_sha256"],
                       "fixtures_sha256": fixture_sha256(layout)}
         try:
+            if not definition.matches_record(state):
+                raise ValueError("Scene or scoring definition differs from the native export")
+            joints, controller = state["joints"], state.get("osc_reset")
+            reset_digest = reset_state_sha256(joints, controller)
+            identities["reset_state_sha256"] = reset_digest
             if identities["fixtures_sha256"] != state["fixtures_sha256"]:
                 raise ValueError("Fixture layout differs from the original export")
+            if "reset_state_sha256" in state and reset_digest != state["reset_state_sha256"]:
+                raise ValueError("Joint or controller reset state differs from the native export")
+            native_result = source / "result.json"
+            if native_result.is_file():
+                recorded = json.loads(native_result.read_text())
+                if not definition.matches_record(recorded):
+                    raise ValueError("Scene or scoring definition differs from the native result")
+                if "reset_state_sha256" in recorded and reset_digest != recorded["reset_state_sha256"]:
+                    raise ValueError("Joint or controller reset state differs from the native result")
+            if args.legacy_osc_reset:
+                controller = None
+                identities["reset_state_sha256"] = reset_state_sha256(joints, controller)
             for attempt in range(3):
                 env = None
                 try:
                     env = MotrixEnv(scene, template, case_output, layout,
                                     camera_enabled=not (args.replay and args.no_video),
-                                    physics_solver=args.motrix_solver)
-                    obs = env.set_init_state(state["joints"], state.get("osc_reset"), legacy=args.legacy_osc_reset)
+                                    physics_solver=args.motrix_solver, definition=definition)
+                    obs = env.set_init_state(joints, controller, legacy=args.legacy_osc_reset)
                 except BaseException as error:
                     if env is not None:
                         env.close()
@@ -323,6 +359,8 @@ def episode_process(args, index, scene, task_output, template, cases, client, ti
                     result = rollout(env, client, obs, args.max_steps,
                                      case_output, not args.no_video, compact=args.compact)
                 else:
+                    wait_for_scene(source / "trace.json", args.wait_for_scenes)
+                    wait_for_scene(source / "result.json", args.wait_for_scenes)
                     result = replay_actions(env, source, case_output, not args.no_video)
             finally:
                 env.close()
@@ -346,8 +384,25 @@ def episode_process(args, index, scene, task_output, template, cases, client, ti
 def replay_actions(env, source, output, video):
     import imageio.v2 as imageio
     import numpy as np
+    from mxf.benchmarks.libero.comparison import complete_episode
 
     actions = json.loads((source / "trace.json").read_text())
+    recorded = json.loads((source / "result.json").read_text())
+    steps = recorded.get("steps")
+    run = source.parent.parent / "run.json"
+    horizon = json.loads(run.read_bytes())["max_steps"] if run.is_file() else steps
+    if (type(horizon) is not int or not complete_episode(recorded, horizon)
+            or not isinstance(actions, list) or len(actions) != 10 + steps):
+        raise ValueError("LIBERO action trace length differs from the completed native episode")
+    checksum = hashlib.sha256()
+    for step, row in enumerate(actions, -9):
+        action = np.asarray(row["action"], dtype="<f8")
+        if (type(row.get("step")) is not int or row["step"] != step or action.shape != (7,)
+                or not np.isfinite(action).all() or np.any(np.abs(action) > 1.000001)):
+            raise ValueError(f"Invalid LIBERO action trace at step {step}")
+        checksum.update(action.tobytes())
+    if checksum.hexdigest() != recorded.get("action_sha256"):
+        raise ValueError("LIBERO action trace differs from the native action digest")
     rows = []
     context = imageio.get_writer(output / "replay.mp4", fps=20) if video else nullcontext()
     with context as writer:
@@ -363,7 +418,7 @@ def replay_actions(env, source, output, video):
             if writer is not None and native["step"] >= 0:
                 writer.append_data(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]))
     write_json(output / "trace.json", rows)
-    return {"success": any(row["success"] for row in rows), "steps": len(rows) - 10,
+    return {"success": any(row["success"] for row in rows), "steps": steps, "action_sha256": checksum.hexdigest(),
             "termination": "replay_complete",
             "max_eef_error_m": max(row["eef_error_m"] for row in rows)}
 
@@ -433,7 +488,7 @@ def main():
     args.output.mkdir(parents=True)
     cache = ROOT / ".cache"
     for name, value in {
-        "NUMBA_CACHE_DIR": str(cache / "numba"), "LIBERO_CONFIG_PATH": str(cache / "libero"),
+        "NUMBA_CACHE_DIR": str(cache / "numba"),
         "XDG_CACHE_HOME": str(cache), "MPLCONFIGDIR": str(cache / "matplotlib"),
     }.items():
         os.environ.setdefault(name, value)
@@ -450,14 +505,9 @@ def main():
         return
     source = args.project_root / "upstream/libero"
     sys.path.insert(0, str(source))
-    config = Path(os.environ["LIBERO_CONFIG_PATH"]) / "config.yaml"
-    root = Path(os.path.relpath(source / "libero/libero", Path.cwd()))
-    # JSON is valid YAML and avoids the upstream interactive first-run prompt.
-    write_json(config, {
-        "benchmark_root": str(root), "bddl_files": str(root / "bddl_files"),
-        "init_states": str(root / "init_files"), "assets": str(root / "assets"),
-    })
-    run_reference(args)
+    from mxf.benchmarks.libero.native import native_config
+    with native_config(source, args.output):
+        run_reference(args)
 
 
 if __name__ == "__main__":

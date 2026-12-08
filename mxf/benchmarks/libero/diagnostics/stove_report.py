@@ -25,7 +25,8 @@ def verify(reference, before, work):
     for field in ("suite", "weights_sha256", "model_manifest_sha256", "max_steps", "policy_seed"):
         if source_run[field] != old_run[field] or old_run[field] != new_run[field]:
             raise ValueError(f"Policy or run setting differs: {field}")
-    if new_run["tasks"] != [7] or new_run["episodes"] != STATES or new_run["policy_rng_source"] != str(before):
+    if (new_run["tasks"] != [7] or new_run["episodes"] != STATES
+            or (after / new_run["policy_rng_source"]).resolve() != before.resolve()):
         raise ValueError("Expected a task-07-only rerun with original draw offsets")
     policies = [read(root / "policy.json") for root in (reference, before, after)]
     if len({policy["instructions"]["7"] for policy in policies}) != 1:

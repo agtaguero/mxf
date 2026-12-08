@@ -379,13 +379,17 @@ def main():
         p.error("Full Motrix state capture requires --native-layouts")
     cache = ROOT / ".cache"
     for k, n in (
-        ("LIBERO_CONFIG_PATH", "libero"),
         ("NUMBA_CACHE_DIR", "numba"),
         ("XDG_CACHE_HOME", ""),
         ("MPLCONFIGDIR", "matplotlib"),
     ):
         os.environ.setdefault(k, str(cache / n))
-    run(args)
+    if args.engine == "native":
+        from mxf.benchmarks.libero.native import native_config
+        with native_config(DEFAULT_ROOT / "upstream/libero", args.output):
+            run(args)
+    else:
+        run(args)
 
 
 if __name__ == "__main__":

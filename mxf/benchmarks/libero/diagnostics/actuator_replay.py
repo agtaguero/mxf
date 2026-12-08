@@ -227,14 +227,19 @@ def main():
     if not 1 <= args.episodes <= 50:
         parser.error("Expected 1–50 episodes")
     workspace = ROOT
-    for key, name in (("LIBERO_CONFIG_PATH", "libero"), ("NUMBA_CACHE_DIR", "numba"),
+    for key, name in (("NUMBA_CACHE_DIR", "numba"),
                       ("XDG_CACHE_HOME", ""), ("MPLCONFIGDIR", "matplotlib")):
         os.environ.setdefault(key, str(workspace / ".cache" / name))
     os.environ.setdefault("MUJOCO_GL", "egl")
     sys.path.insert(0, str(args.project_root.resolve()))
     args.reference = args.reference.resolve()
     args.output.mkdir(parents=True, exist_ok=args.controls is not None)
-    (record if args.controls is None else matched_native)(args)
+    if args.controls is None:
+        from mxf.benchmarks.libero.native import native_config
+        with native_config(args.project_root / "upstream/libero", args.output):
+            record(args)
+    else:
+        matched_native(args)
 
 
 if __name__ == "__main__":

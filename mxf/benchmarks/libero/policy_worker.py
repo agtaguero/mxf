@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 
 from mxf.runtime.policy_rpc import serve
-from mxf.paths import ROOT, project_file
+from mxf.paths import ROOT
 from mxf.resources import verify_weights, digest
 from .openpi import Adapter
 from .observations import BOUNDARY, SuitePolicy
+from .policy import registered_manifest
 
 
 def create_policy(config):
@@ -24,15 +25,15 @@ def create_policy(config):
                    or not isinstance(value, str) or not value.strip() or len(value) > 4096
                    for key, value in instructions.items())):
         raise ValueError('Invalid frozen LIBERO task instructions')
+    manifest = registered_manifest(ROOT, config["manifest_path"])
+    if digest(manifest) != config["model_manifest_sha256"]:
+        raise ValueError("Policy manifest differs from the request")
     import random
     import numpy as np
     import torch
     random.seed(config['seed'])
     np.random.seed(config['seed'])
     torch.manual_seed(config['seed'])
-    manifest = json.loads(project_file(config["manifest_path"]).read_text())
-    if digest(manifest) != config["model_manifest_sha256"]:
-        raise ValueError("Policy manifest differs from the request")
     verify_weights("libero")
     policy = Adapter(ROOT / "weights/libero", ROOT / "upstream/openpi")
     return SuitePolicy(policy, instructions, config['seed'])

@@ -288,11 +288,13 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if args.engine == "native":
         cache = ROOT / ".cache"
-        for key, name in (("LIBERO_CONFIG_PATH", "libero"), ("NUMBA_CACHE_DIR", "numba"),
+        for key, name in (("NUMBA_CACHE_DIR", "numba"),
                           ("XDG_CACHE_HOME", ""), ("MPLCONFIGDIR", "matplotlib")):
             os.environ.setdefault(key, str(cache / name))
         sys.path[:0] = [str(DEFAULT_ROOT), str(DEFAULT_ROOT / "upstream/libero")]
-        native(args)
+        from mxf.benchmarks.libero.native import native_config
+        with native_config(DEFAULT_ROOT / "upstream/libero", args.output):
+            native(args)
     elif args.engine == "motrix":
         motrix(args)
     else:

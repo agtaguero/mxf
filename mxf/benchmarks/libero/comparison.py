@@ -1,6 +1,7 @@
 """Summarize closed-loop results only across matching official initial states."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 
@@ -15,7 +16,16 @@ def cases(run, task, count):
             yield index, read(path)
 
 
-def compare(reference, motrix):
+def complete_episode(result, horizon):
+    steps, success = result.get("steps"), result.get("success")
+    if type(steps) is not int or not 1 <= steps <= horizon or type(success) is not bool:
+        return False
+    if success:
+        return result.get("termination") == "success"
+    return result.get("termination") == "horizon" and steps == horizon
+
+
+def compare(reference, motrix, *, relative_to=None):
     a, b = (read(path / "run.json") for path in (reference, motrix))
     if (a["engine"] != "mujoco" or b["engine"] != "motrixsim"
             or b["mode"] != "closed_loop"):
@@ -35,13 +45,28 @@ def compare(reference, motrix):
         outcomes = {"both_success": 0, "mujoco_only": 0, "motrixsim_only": 0, "neither": 0}
         examples = {}
         errors = []
+        unverified_resets = []
+        unverified_scenes = []
         for index in sorted(reference_cases.keys() & motrix_cases.keys()):
             left, right = reference_cases[index], motrix_cases[index]
             if left["initial_state_sha256"] != right["initial_state_sha256"]:
                 raise ValueError(f"Initial state differs for task {task} case {index}")
             if not left.get("fixtures_sha256") or left["fixtures_sha256"] != right.get("fixtures_sha256"):
                 raise ValueError(f"Fixture layout differs for task {task} case {index}")
-            if any(item["termination"] not in ("horizon", "success") for item in (left, right)):
+            if not left.get("reset_state_sha256") or not right.get("reset_state_sha256"):
+                # Older runs did not record which joint and controller state was loaded.
+                errors.append(index)
+                unverified_resets.append(index)
+                continue
+            if left["reset_state_sha256"] != right["reset_state_sha256"]:
+                raise ValueError(f"Joint or controller reset state differs for task {task} case {index}")
+            if any(not item.get(key) for item in (left, right) for key in ("scene_sha256", "scene_assets_sha256")):
+                errors.append(index)
+                unverified_scenes.append(index)
+                continue
+            if any(left[key] != right[key] for key in ("scene_sha256", "scene_assets_sha256")):
+                raise ValueError(f"Scene or scoring definition differs for task {task} case {index}")
+            if not all(complete_episode(item, a["max_steps"]) for item in (left, right)):
                 errors.append(index)
                 continue
             names = {(True, True): "both_success", (True, False): "mujoco_only",
@@ -59,12 +84,16 @@ def compare(reference, motrix):
             "motrixsim_success_rate": (outcomes["both_success"] + outcomes["motrixsim_only"]) / valid_pairs
             if valid_pairs == a["episodes"] else None,
             "replay_examples": examples, "error_cases": errors, **outcomes,
+            **({"unverified_reset_cases": unverified_resets} if unverified_resets else {}),
+            **({"unverified_scene_cases": unverified_scenes} if unverified_scenes else {}),
         })
 
     report = {
         "suite": a["suite"], "mujoco_version": a.get("engine_version"),
         "motrixsim_version": b["engine_version"], "weights_sha256": b["weights_sha256"],
-        "reference": reference.name, "motrixsim": motrix.name, "tasks": tasks,
+        "reference": os.path.relpath(reference, relative_to) if relative_to is not None else str(reference.resolve()),
+        "motrixsim": os.path.relpath(motrix, relative_to) if relative_to is not None else str(motrix.resolve()),
+        "tasks": tasks,
         "complete": all(row["valid_pairs"] == row["expected_pairs"] for row in tasks),
     }
     if report["complete"]:
@@ -83,7 +112,7 @@ def main():
     parser.add_argument("motrix", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = compare(args.reference.resolve(), args.motrix.resolve())
+    report = compare(args.reference, args.motrix, relative_to=args.output.parent if args.output else Path.cwd())
     result = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.write_text(result)

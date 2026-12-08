@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from mxf.runtime.policy_rpc import serve
+from .policy import SUITE_LIMITS
 from .policy_worker import create_policy
 
 
@@ -18,9 +19,13 @@ def main():
     if len(raw) > 4 * 1024**2 or hashlib.sha256(raw).hexdigest() != args.identity:
         raise ValueError("π0.5 replay config identity differs")
     config = json.loads(raw)
+    # Requests written before the suite field existed were Spatial-only.
+    suite = config.pop("rng_suite", "libero_spatial")
+    # Each of the ten tasks can consume up to fifty episodes of five-action chunks.
+    max_draws = 10 * 50 * ((SUITE_LIMITS[suite] + 4) // 5)
     offsets = config.pop("forward_offsets")
     if config["vla_key"] != "pi05-libero" or not offsets or any(
-            type(value) is not int or not 0 <= value <= 22000 for value in offsets.values()):
+            type(value) is not int or not 0 <= value < max_draws for value in offsets.values()):
         raise ValueError("Expected π0.5 source forward offsets")
     policy = create_policy(config)
     adapter = policy.policy

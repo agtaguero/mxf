@@ -1,6 +1,7 @@
 """Run a frozen π0.5 checkpoint in its independent project environment."""
 
-from mxf.paths import ROOT
+from mxf.paths import ROOT, project_file
+from mxf.resources import digest, read_lock
 from contextlib import contextmanager
 import hashlib
 import json
@@ -13,17 +14,26 @@ import time
 
 DEFAULT_ROOT = ROOT
 DEFAULT_MANIFEST = "locks/libero/policy.json"
+SUITE_LIMITS = {"libero_spatial": 220, "libero_object": 280, "libero_goal": 300, "libero_10": 520}
 
 
-def original_forward_offsets(source, tasks, episodes, model):
+def registered_manifest(root, relative):
+    model = read_lock("libero/policy.json", root)
+    if json.loads(project_file(relative, root).read_text()) != model:
+        raise ValueError("Unregistered LIBERO policy manifest")
+    return model
+
+
+def original_forward_offsets(source, tasks, episodes, model, *, suite="libero_spatial"):
     """Recover the original OpenPI draw index at the start of each episode."""
     run = json.loads((source / "run.json").read_text())
-    if (run["engine"] != "motrixsim" or run["suite"] != "libero_spatial"
+    if (suite not in SUITE_LIMITS or run["engine"] != "motrixsim" or run["suite"] != suite
             or run["mode"] != "closed_loop" or "policy_rng_source" in run
             or run["weights_sha256"] != model["weights_sha256"]
             or run["model_manifest_sha256"] != model["model_manifest_sha256"]
             or run["policy_seed"] != model["seed"]
-            or not set(tasks) <= set(run["tasks"]) or episodes > run["episodes"]):
+            or not 1 <= run["max_steps"] <= SUITE_LIMITS[suite]
+            or not set(tasks) <= set(run["tasks"]) or not 1 <= episodes <= run["episodes"] <= 50):
         raise ValueError("RNG source must be an original closed-loop run of the same policy")
     offsets, forwards = {}, 0
     for task in run["tasks"]:
@@ -44,16 +54,15 @@ def original_forward_offsets(source, tasks, episodes, model):
 
 @contextmanager
 def policy_worker(root, manifest, instructions, seed, output, gpu, *, rng_source=None,
-                  episodes=None):
+                  episodes=None, suite="libero_spatial"):
     from mxf.runtime.policy_rpc import Client
-    from mxf.resources import digest
-
-    model = json.loads(manifest.read_text())
+    relative = manifest.relative_to(root).as_posix()
+    model = registered_manifest(root, relative)
     config = {
         "schema": "libero-suite-policy.v1",
         "boundary": "libero-raw256-suite.v1",
         "vla_key": "pi05-libero",
-        "manifest_path": manifest.relative_to(root).as_posix(),
+        "manifest_path": relative,
         "model_manifest_sha256": digest(model),
         "instructions": instructions,
         "seed": seed,
@@ -63,9 +72,10 @@ def policy_worker(root, manifest, instructions, seed, output, gpu, *, rng_source
     identity_metadata = {"model_manifest_sha256": config["model_manifest_sha256"],
                          "weights_sha256": model["weights_sha256"]}
     if rng_source is not None:
+        config["rng_suite"] = suite
         config["forward_offsets"] = original_forward_offsets(
             rng_source, [int(task) for task in instructions], episodes,
-            {**identity_metadata, "seed": seed},
+            {**identity_metadata, "seed": seed}, suite=suite,
         )
         module = "mxf.benchmarks.libero.policy_replay_worker"
         identity_metadata["policy_rng_source"] = os.path.relpath(rng_source, output)

@@ -1,19 +1,31 @@
 """Validate raw state identities against the installed LIBERO task catalog."""
 import argparse
 import hashlib
-import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 
 import numpy as np
 
 from mxf.benchmarks.libero.comparison import read
 from mxf.benchmarks.libero.evaluation import write_json
+from mxf.benchmarks.libero.native import native_config
+from mxf.paths import ROOT
+from mxf.resources import read_lock, source_matches, source_revision
 
 
-def verify(run, source, partial):
+def verify(run, source, partial, *, project_root=ROOT):
+    source = source.resolve()
+    if (source / ".git").exists():
+        if subprocess.check_output(["git", "-C", str(source), "status", "--porcelain", "--untracked-files=no"]):
+            raise ValueError("LIBERO source differs from its Git commit")
+        commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
+    else:
+        commit = source_revision("libero", root=project_root)
+        key = "upstream/libero"
+        if not source_matches(source, read_lock("source-files.json.gz", project_root)[key],
+                              read_lock("git-assets.json.gz", project_root)[key]):
+            raise ValueError(f"LIBERO source or assets differ from the locked revision {commit}")
     sys.path.insert(0, str(source))
     from libero.libero import benchmark
 
@@ -45,7 +57,6 @@ def verify(run, source, partial):
             verified += 1
         count += verified
         entries.append({"native_task": task_id, "prompt": task.language, "verified_states": verified})
-    commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     return {"libero_commit": commit, "checked_states": count, "tasks": entries}
 
 
@@ -53,15 +64,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--project-root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--partial", action="store_true")
     args = parser.parse_args()
     source = args.source.resolve()
-    root = source / "libero/libero"
-    with tempfile.TemporaryDirectory(prefix="mxf-reference-audit-") as temporary:
-        os.environ["LIBERO_CONFIG_PATH"] = temporary
-        write_json(Path(temporary) / "config.yaml", {"init_states": str(root / "init_files")})
-        result = verify(args.run, source, args.partial)
+    with native_config(source, args.output.parent):
+        result = verify(args.run, source, args.partial, project_root=args.project_root.resolve())
     write_json(args.output, result)
     print(f"Verified {result['checked_states']} source LIBERO initial states")
 

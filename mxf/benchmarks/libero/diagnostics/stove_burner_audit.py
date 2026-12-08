@@ -22,10 +22,10 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def scene_signature(tree):
+def scene_signature(tree, directory):
     for asset in tree.findall("asset/*"):
         if file := asset.get("file"):
-            asset.set("file", sha256(file))
+            asset.set("file", sha256((directory / file).resolve(strict=True)))
     return ET.tostring(tree.getroot())
 
 
@@ -70,7 +70,8 @@ def main():
                         native, motrix, solvers, old_result, new_result)}) != 1:
                     raise ValueError(f"{name}: initial-state or fixture identity differs")
             desired = ET.parse(old / "case.xml")
-            if not extend_stove_burner(desired) or scene_signature(desired) != scene_signature(ET.parse(new / "case.xml")):
+            actual = ET.parse(new / "case.xml")
+            if not extend_stove_burner(desired) or scene_signature(desired, old) != scene_signature(actual, new):
                 raise ValueError(f"{name}: compiled input changed beyond the burner extension")
 
             base, fixed = (motrix["variants"][key] for key in ("original", "extend_1mm"))

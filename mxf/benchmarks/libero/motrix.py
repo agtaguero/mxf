@@ -10,7 +10,7 @@ from motrixsim import ik, msd, osc, render
 from mxf.geometry import multiply, from_rotvec
 import numpy as np
 
-from mxf.benchmarks.libero.assets import place_fixtures
+from mxf.benchmarks.libero.assets import SceneDefinition, place_fixtures
 from mxf.benchmarks.libero.goals import TaskGoals
 from mxf.benchmarks.libero.fluid import FluidForces
 from mxf.benchmarks.libero.free_joint import FreeJointDamping
@@ -53,11 +53,13 @@ def rotvec(quat):
 
 
 class MotrixEnv:
-    def __init__(self, scene, template, output, fixtures, *, camera_enabled=True, physics_solver=None):
-        self.config = json.loads((scene / "scene.json").read_text())
+    def __init__(self, scene, template, output, fixtures, *, camera_enabled=True, physics_solver=None, definition=None):
+        if definition is None:
+            definition = SceneDefinition.read(scene)
+        self.config = json.loads(definition.metadata)
         # Earlier exports omit controller memory. Identify the archived LIBERO
         # MountedPanda model before using its published reset joint posture.
-        robot = ET.parse(scene / "scene.xml").find(".//body[@name='robot0_base']")
+        robot = ET.fromstring(definition.xml).find(".//body[@name='robot0_base']")
         self.archived_panda = (robot is not None and hashlib.sha256(ET.tostring(robot)).hexdigest()
                                == "c99017c81beb5770a6bbb795b656b8f0258ab3c97bbfa54a5c6c864e03fa22dc")
         case = place_fixtures(template, output / "case.xml", fixtures)

@@ -1,12 +1,16 @@
 """Validate four complete policy streams and publish paired per-episode results."""
 
+from mxf.resources import digest
+from mxf.benchmarks.libero.assets import SceneDefinition
+
 import argparse
 from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 
-from mxf.benchmarks.libero.evaluation import SUITE_LIMITS, fixture_sha256, write_json
+from mxf.benchmarks.libero.comparison import complete_episode
+from mxf.benchmarks.libero.evaluation import SUITE_LIMITS, fixture_sha256, reset_state_sha256, write_json
 
 
 def read(path):
@@ -61,7 +65,7 @@ def suite_folder(root, suite, engine):
 
 
 def native_reference(reference):
-    from mxf.resources import digest, file_digest, read_lock
+    from mxf.resources import file_digest, read_lock
 
     model = read_lock("libero/policy.json")
     policy_id = digest(model)
@@ -88,11 +92,7 @@ def native_reference(reference):
             for j in range(50):
                 row = read(folder / f"task-{i:02}" / f"state-{j:02}" / "result.json")
                 require(
-                    type(row["success"]) is bool
-                    and row["termination"]
-                    == ("success" if row["success"] else "horizon")
-                    and 1 <= row["steps"] <= horizon
-                    and (row["success"] or row["steps"] == horizon),
+                    complete_episode(row, horizon),
                     f"Incomplete native episode: {suite}/{i}/{j}",
                 )
                 cases.append({**row, "episode_index": j, "init_state_index": j})
@@ -188,13 +188,11 @@ def collect(scored, scenes, reference):
         for i, task in enumerate(native["tasks"]):
             task_name = f"task-{i:02}"
             scene = scene_suite / task_name
-            meta = read(scene / "scene.json")
+            definition = SceneDefinition.read(scene)
+            meta = json.loads(definition.metadata)
             require(
                 signatures[str(i)]
-                == {
-                    n: hashlib.sha256((scene / n).read_bytes()).hexdigest()
-                    for n in ("scene.xml", "scene.json")
-                },
+                == definition.file_digests(),
                 f"Scene changed since scoring: {suite}/{task_name}",
             )
             require(
@@ -220,10 +218,23 @@ def collect(scored, scenes, reference):
                 f"Task identity differs: {suite}/{task_name}",
             )
             start = len(episodes)
+            scene_digest = digest(signatures[str(i)])
+            assets_digest = digest(definition.assets)
             for j, expected in enumerate(task["cases"]):
                 relative = Path(task_name) / f"state-{j:02}"
                 state = read(scene_suite / relative / "initial-state.json")
                 row = read(folder / relative / "result.json")
+                require(
+                    scene_digest == expected.get("scene_sha256") == row.get("scene_sha256") == state.get("scene_sha256")
+                    and all(item.get("scene_assets_sha256") == assets_digest for item in (expected, row, state)),
+                    f"Missing or mismatched native and MotrixSim scene definitions: {suite}/{relative}",
+                )
+                require(
+                    reset_state_sha256(state["joints"], state.get("osc_reset"))
+                    == state.get("reset_state_sha256") == row.get("reset_state_sha256")
+                    == expected.get("reset_state_sha256"),
+                    f"Missing or mismatched native and MotrixSim reset state digests: {suite}/{relative}",
+                )
                 require(
                     expected["episode_index"] == expected["init_state_index"] == j
                     and state["initial_state_sha256"]
@@ -237,11 +248,7 @@ def collect(scored, scenes, reference):
                 )
                 steps = row["steps"]
                 require(
-                    type(row["success"]) is bool
-                    and row["termination"]
-                    == ("success" if row["success"] else "horizon")
-                    and 1 <= steps <= horizon
-                    and (row["success"] or steps == horizon)
+                    complete_episode(row, horizon)
                     and row["policy_forwards"] == (steps + 4) // 5
                     and row["osc_reset_source"] == "exported"
                     and row["camera_asset_warmup_seconds"] >= 2
@@ -260,8 +267,11 @@ def collect(scored, scenes, reference):
                         **{
                             key: row[key]
                             for key in (
+                                "scene_sha256",
+                                "scene_assets_sha256",
                                 "initial_state_sha256",
                                 "fixtures_sha256",
+                                "reset_state_sha256",
                                 "success",
                                 "steps",
                                 "termination",

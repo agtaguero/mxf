@@ -1,14 +1,75 @@
-"""Translate the MuJoCo binary mesh container without changing geometry."""
-from pathlib import Path
-import os
-import struct
+"""Preserve the source scene definition and translate MuJoCo assets for MotrixSim."""
+from dataclasses import dataclass, field
+import hashlib
 import json
+import os
+from pathlib import Path
+import struct
 import xml.etree.ElementTree as ET
 
 import numpy as np
+from mxf.resources import digest
+from mxf.runtime.mjcf import asset_references
 
 STOVE_BURNER = "flat_stove_1_collision_burner"
 STOVE_BURNER_EXTENSION_M = 0.001
+
+
+@dataclass(frozen=True)
+class SceneDefinition:
+    xml: bytes
+    metadata: bytes
+    assets: dict = field(default_factory=dict)
+
+    @classmethod
+    def read(cls, folder, *, snapshot=None):
+        xml = (folder / "scene.xml").read_bytes()
+        metadata = (folder / "scene.json").read_bytes()
+        config = json.loads(metadata)
+        assets = scene_asset_digests(folder, ET.fromstring(xml), config, snapshot=snapshot)
+        return cls(xml, metadata, assets)
+
+    def file_digests(self):
+        return {"scene.xml": hashlib.sha256(self.xml).hexdigest(),
+                "scene.json": hashlib.sha256(self.metadata).hexdigest(), **self.assets}
+
+    def sha256(self):
+        return digest(self.file_digests())
+
+    def matches_record(self, record):
+        if "scene_assets_sha256" in record:
+            return (record["scene_assets_sha256"] == digest(self.assets)
+                    and record.get("scene_sha256") == self.sha256())
+        # Older exports bound only the XML and JSON. They can still be inspected
+        # or replayed, but cannot establish asset identity for a scored pair.
+        legacy = {k: v for k, v in self.file_digests().items() if k in ("scene.xml", "scene.json")}
+        return "scene_sha256" not in record or record["scene_sha256"] == digest(legacy)
+
+
+def scene_asset_digests(folder, tree, config, *, snapshot=None):
+    names = {name for _, _, name in asset_references(tree)}
+    names.update(binding["file"] for binding in config.get("planar_meshes", {}).values())
+    digests = {}
+    for name in sorted(names):
+        relative = Path(name)
+        source = (folder / relative).resolve()
+        if relative.is_absolute() or ".." in relative.parts or not source.is_relative_to(folder.resolve()):
+            raise ValueError(f"Asset outside scene bundle: {name}")
+        data = source.read_bytes()
+        checksum = hashlib.sha256(data).hexdigest()
+        # Earlier native exporters embedded the first 20 hex digits in each copied asset name.
+        stem = relative.stem
+        if (relative.parent == Path("assets") and len(stem) in (20, 64)
+                and all(c in "0123456789abcdef" for c in stem) and not checksum.startswith(stem)):
+            raise ValueError(f"Scene asset contents differ from its native filename: {name}")
+        digests[name] = checksum
+        if snapshot is not None:
+            target = snapshot / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+    if "asset_sha256" in config and digests != config["asset_sha256"]:
+        raise ValueError("Scene asset contents differ from the native export")
+    return digests
 
 
 def msh_to_obj(source, destination):
@@ -101,17 +162,24 @@ def apply_inertia_group_range(tree):
         visit(body, "main")
 
 
-def prepare_scene(directory, destination, *, original_stove_burner=True, inertia_groups=True, scene_file=None):
+def prepare_scene(directory, destination, *, original_stove_burner=True, inertia_groups=True, scene_file=None, config=None):
     """Keep the original export intact and retain an inspectable converted copy."""
     tree = ET.parse(scene_file or directory / "scene.xml")
+    if config is None and (directory / "scene.json").is_file():
+        config = json.loads((directory / "scene.json").read_bytes())
+        if scene_file is None:
+            scene_asset_digests(directory, tree, config)
+    config = config or {}
     meshes = destination / "meshes"
     meshes.mkdir(exist_ok=True)
+    for element, attr, filename in asset_references(tree):
+        if attr != "file":
+            element.set(attr, os.path.relpath(directory / filename, destination))
     for asset in tree.findall("asset/*"):
         if (asset.tag == "texture" and asset.get("type", "cube") == "2d"
                 and asset.get("builtin") == "flat" and asset.get("mark", "none") == "none"
                 and not asset.get("file")):
             from PIL import Image
-            import hashlib
             rgb = tuple(int(255 * float(x)) for x in asset.get("rgb1", "0.8 0.8 0.8").split())
             dims = tuple(int(asset.get(attr, 1)) for attr in ("width", "height"))
             texture_dir = destination / "textures"
@@ -137,7 +205,6 @@ def prepare_scene(directory, destination, *, original_stove_burner=True, inertia
                 from PIL import Image
                 texture_dir = destination / "textures"
                 texture_dir.mkdir(exist_ok=True)
-                import hashlib
                 key = hashlib.sha256(source.read_bytes()).hexdigest()[:20]
                 tile = texture_dir / (key + "-cube-face.png")
                 if not tile.exists():
@@ -154,9 +221,7 @@ def prepare_scene(directory, destination, *, original_stove_burner=True, inertia
                 asset.set("file", os.path.relpath(source, destination))
     # Replace only collision-disabled visual meshes. The vertices are exported
     # in the native compiler's principal frame with its matching geom pose.
-    config_path = directory / "scene.json"
     from mxf.benchmarks.libero.diagnostics.contact_reference import apply_contact_reference
-    config = json.loads(config_path.read_text()) if config_path.exists() else {}
     apply_contact_reference(tree, config.get("contact_reference"))
     bindings = config.get("planar_meshes", {})
     material_meshes = {}
@@ -186,9 +251,8 @@ def prepare_scene(directory, destination, *, original_stove_burner=True, inertia
 
 def place_fixtures(template, destination, fixtures):
     tree = ET.parse(template)
-    for element in tree.findall("asset/*"):
-        if file := element.get("file"):
-            element.set("file", os.path.relpath(template.parent / file, destination.parent))
+    for element, attr, file in asset_references(tree):
+        element.set(attr, os.path.relpath(template.parent / file, destination.parent))
     pending = set(fixtures)
     for body in tree.iter("body"):
         name = body.get("name")

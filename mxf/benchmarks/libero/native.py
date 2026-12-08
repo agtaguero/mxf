@@ -1,11 +1,49 @@
 """Original LIBERO environment and export of named, portable scene state."""
-import hashlib
+from contextlib import contextmanager
 import json
+import os
 from pathlib import Path
-import shutil
+import sys
+import tempfile
+from threading import RLock
 import xml.etree.ElementTree as ET
 
 import numpy as np
+
+
+_config_lock = RLock()
+
+
+@contextmanager
+def native_config(source, work):
+    """Keep LIBERO's import-time configuration private to the running process."""
+    work.mkdir(parents=True, exist_ok=True)
+    root = source.resolve() / "libero/libero"
+    with _config_lock, tempfile.TemporaryDirectory(prefix=".libero-", dir=work.resolve()) as directory:
+        previous = os.environ.get("LIBERO_CONFIG_PATH")
+        module = sys.modules.get("libero.libero")
+        if module is None:
+            old_dir = os.environ.get("LIBERO_CONFIG_PATH", os.path.expanduser("~/.libero"))
+            old_file = os.path.join(old_dir, "config.yaml")
+        else:
+            old_dir, old_file = module.libero_config_path, module.config_file
+        config = {"benchmark_root": str(root), "bddl_files": str(root / "bddl_files"),
+                  "init_states": str(root / "init_files"), "assets": str(root / "assets")}
+        config_file = Path(directory) / "config.yaml"
+        config_file.write_text(json.dumps(config))
+        os.environ["LIBERO_CONFIG_PATH"] = directory
+        if module is not None:
+            module.libero_config_path, module.config_file = directory, str(config_file)
+        try:
+            yield
+        finally:
+            module = sys.modules.get("libero.libero")
+            if module is not None:
+                module.libero_config_path, module.config_file = old_dir, old_file
+            if previous is None:
+                os.environ.pop("LIBERO_CONFIG_PATH", None)
+            else:
+                os.environ["LIBERO_CONFIG_PATH"] = previous
 
 
 def task_catalog(suite_name="libero_spatial"):
@@ -56,31 +94,22 @@ def visual_indicators(env):
 
 
 def export_scene(env, output, instruction):
+    from mxf.benchmarks.libero.assets import SceneDefinition, scene_asset_digests
+    from mxf.runtime.mjcf import bundle_xml
+
     model = env.sim.model
-    xml = env.env.model.get_xml()
-    root = ET.fromstring(xml)
-    assets = output / "assets"
-    assets.mkdir()
-    for element in root.findall("asset/*"):
-        file = element.get("file")
-        if file:
-            path = Path(file)
-            if not path.is_absolute():
-                raise ValueError(f"Unexpected relative asset path: {file}")
-            name = hashlib.sha256(path.read_bytes()).hexdigest()[:20] + path.suffix
-            if not (assets / name).exists():
-                shutil.copyfile(path, assets / name)
-            element.set("file", f"assets/{name}")
-    for compiler in root.findall("compiler"):
-        for field in ("assetdir", "meshdir", "texturedir"):
-            compiler.attrib.pop(field, None)
-    ET.ElementTree(root).write(output / "scene.xml", encoding="utf-8")
+    (output / "assets").mkdir(exist_ok=True)
+    xml_bytes = bundle_xml(env.env.model.get_xml(), output).encode()
+    root = ET.fromstring(xml_bytes)
+    (output / "scene.xml").write_bytes(xml_bytes)
     from mxf.benchmarks.libero.diagnostics.contact_reference import compiled_contact_reference
     from mxf.benchmarks.libero.free_joint import compiled_free_damping
     from mxf.benchmarks.libero.mesh_uv import export_planar_meshes
     from mxf.benchmarks.libero.fluid import compiled_fluid
     robot = env.robots[0]
     goal = env.env.parsed_problem["goal_state"]
+    if not goal:
+        raise ValueError("LIBERO task has no scoring goals")
     objects, sites, joint_rules = {}, {}, {}
     for predicate, *terms in goal:
         for name in terms:
@@ -121,8 +150,11 @@ def export_scene(env, output, instruction):
     }
     target = output / "scene.json"
     temporary = target.with_suffix(".tmp")
-    temporary.write_text(json.dumps(config, indent=2) + "\n")
+    config["asset_sha256"] = scene_asset_digests(output, root, config)
+    definition = SceneDefinition(xml_bytes, (json.dumps(config, indent=2) + "\n").encode(), config["asset_sha256"])
+    temporary.write_bytes(definition.metadata)
     temporary.replace(target)
+    return definition
 
 
 def snapshot(env):

@@ -209,17 +209,18 @@ def audit_geometry(work):
     changed = Counter()
     for task in range(10):
         for index in range(50):
-            key = Path(f"task-{task:02}") / f"state-{index:02}" / "case.xml"
+            case = Path(f"task-{task:02}") / f"state-{index:02}"
             suffix = "-held" if index % 10 else ""
-            source, actual = [ET.parse(work / (mode + suffix) / key) for mode in ("baseline", "inertia")]
+            baseline, inertia = (work / (mode + suffix) / case for mode in ("baseline", "inertia"))
+            source, actual = (ET.parse(folder / "case.xml") for folder in (baseline, inertia))
             for before, after in zip(source.iter("geom"), actual.iter("geom"), strict=True):
                 if before.attrib == after.attrib:
                     continue
                 assert before.get("group") == "1" and after.get("mass") == "0"
                 before.set("mass", "0")
                 assert before.attrib == after.attrib
-                changed[key.parts[0]] += 1
-            assert scene_signature(source) == scene_signature(actual)
+                changed[case.parts[0]] += 1
+            assert scene_signature(source, baseline) == scene_signature(actual, inertia)
     return dict(changed)
 
 

@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ET
 import imageio_ffmpeg
 import numpy as np
 
-from mxf.benchmarks.libero.comparison import cases, compare, read
-from mxf.benchmarks.libero.evaluation import WARMUP, fixture_sha256, write_json
+from mxf.benchmarks.libero.comparison import cases, compare, complete_episode, read
+from mxf.benchmarks.libero.evaluation import WARMUP, fixture_sha256, reset_state_sha256, write_json
 from mxf.benchmarks.libero.policy import DEFAULT_ROOT
 
 
@@ -46,6 +46,9 @@ def audit_episode(reference, task_number, index, root, maximum, camera_warmup_mi
     if (len(sha) != 64 or sha != initial["initial_state_sha256"]
             or result["fixtures_sha256"] != fixture_sha256(initial["fixtures"])):
         raise ValueError(f"{folder}: initial state or fixture hash differs")
+    reset = reset_state_sha256(initial["joints"], initial.get("osc_reset"))
+    if reset != initial.get("reset_state_sha256") or reset != result.get("reset_state_sha256"):
+        raise ValueError(f"{folder}: missing or mismatched joint and controller reset state digest")
     if root != reference:
         bodies = {body.get("name"): body for body in ET.parse(folder / "case.xml").iter("body")}
         for name, pose in initial["fixtures"].items():
@@ -57,13 +60,10 @@ def audit_episode(reference, task_number, index, root, maximum, camera_warmup_mi
         warmup_seconds = result.get("camera_asset_warmup_seconds")
         if warmup_seconds is None or not math.isfinite(warmup_seconds) or warmup_seconds < camera_warmup_min:
             raise ValueError(f"{folder}: no settled camera readback before physics warmup")
+    if not complete_episode(result, maximum):
+        raise ValueError(f"{folder}: invalid episode termination")
     score_steps = result["steps"]
     success = result["success"]
-    if (type(score_steps) is not int or not 1 <= score_steps <= maximum
-            or type(success) is not bool
-            or result["termination"] != ("success" if success else "horizon")
-            or (not success and score_steps != maximum)):
-        raise ValueError(f"{folder}: invalid episode termination")
 
     trace = read(folder / "trace.json")
     steps = [row["step"] for row in trace]
@@ -98,8 +98,8 @@ def audit_episode(reference, task_number, index, root, maximum, camera_warmup_mi
     }}
 
 
-def audit(reference, motrix, *, partial=False, workers=4):
-    comparison = compare(reference, motrix)
+def audit(reference, motrix, *, partial=False, workers=4, report_dir=None):
+    comparison = compare(reference, motrix, relative_to=report_dir)
     if not partial and not comparison["complete"]:
         raise ValueError("Full audit requires a complete paired comparison")
     run = read(reference / "run.json")
@@ -187,7 +187,7 @@ def report_text(result, output):
     for task in report["tasks"]:
         for outcome, state in task["replay_examples"].items():
             case = Path(f"task-{task['task']:02}") / f"state-{state:02}" / "replay.mp4"
-            links = [f"[回放]({quote(os.path.relpath(Path(report[engine]) / case, output))})"
+            links = [f"[回放]({quote(os.path.relpath(output / report[engine] / case, output))})"
                      for engine in ("reference", "motrixsim")]
             prompt = task["prompt"].replace("|", r"\|")
             lines.append(f"| {task['task']:02} {prompt} | {labels[outcome]} | {state:02} | "
@@ -203,13 +203,13 @@ def main():
     parser.add_argument("--project-root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--partial", action="store_true")
     args = parser.parse_args()
-    result = audit(args.reference.resolve(), args.motrix.resolve(), partial=args.partial)
+    result = audit(args.reference.resolve(), args.motrix.resolve(), partial=args.partial, report_dir=args.output)
     args.output.mkdir(parents=True, exist_ok=True)
     root = args.project_root.resolve()
     source_evidence = args.output / "reference-evidence.json"
     command = [str(root / ".runtime/envs/libero/bin/python"), "-m", "mxf.benchmarks.libero.diagnostics.reference_evidence",
                str(args.reference.resolve()), "--source", str(root / "upstream/libero"),
-               "--output", str(source_evidence.resolve())]
+               "--project-root", str(root), "--output", str(source_evidence.resolve())]
     if args.partial:
         command.append("--partial")
     subprocess.run(command, check=True, timeout=60)

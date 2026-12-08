@@ -8,6 +8,9 @@ import numpy as np
 
 class TaskGoals:
     def __init__(self, model, config):
+        self.predicates = config["goals"]
+        if not self.predicates:
+            raise ValueError("LIBERO task has no scoring goals")
         objects = config["objects"]
         self.links = {name: model.get_link(spec["body"]) for name, spec in objects.items()}
         self.sites = {
@@ -21,7 +24,6 @@ class TaskGoals:
                 getattr(operator, rule["op"]),
                 rule["limit"],
             )
-        self.predicates = config["goals"]
         self.contacts = {}
         for predicate, *terms in self.predicates:
             if predicate == "on":
