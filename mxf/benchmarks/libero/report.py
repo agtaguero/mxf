@@ -1,13 +1,10 @@
 """Validate four complete policy streams and publish paired per-episode results."""
 
-from mxf.paths import ROOT
-
 import argparse
 from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-import shutil
 
 from mxf.benchmarks.libero.evaluation import SUITE_LIMITS, fixture_sha256, write_json
 
@@ -408,15 +405,9 @@ def main():
             )
     lines += [
         "",
-        "[逐回合结果](episodes.jsonl) · [结构化汇总](results.json) · [历史物理和渲染验证记录](validation.md)",
+        "[逐回合结果](episodes.jsonl) · [结构化汇总](results.json)",
         "",
     ]
-    records = ROOT / "results" / "libero-pi05"
-    for name in ("validation.md", "validation-history.md"):
-        source = records / name
-        dest = args.output / name
-        if source.resolve() != dest.resolve():
-            shutil.copyfile(source, dest)
     (args.output / "report.md").write_text("\n".join(lines))
 
 

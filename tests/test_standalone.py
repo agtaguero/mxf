@@ -232,6 +232,28 @@ class StandaloneBuild(unittest.TestCase):
             with self.assertRaises(ValueError):
                 project_file("link/another", root / "contents")
 
+    def test_libero_report_links_only_to_files_from_the_current_run(self):
+        import json
+        import re
+        from mxf.benchmarks.libero import report
+
+        episode = {"task_index": 0, "episode_index": 0, "success": True}
+        summary = {"successes": 1, "reference_successes": 0, "suites": {}}
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "report"
+            argv = ["mxf.full_report", "scored", "scenes", "reference", str(output)]
+            with patch.object(report, "collect", return_value=([episode], summary)), patch("sys.argv", argv):
+                report.main()
+
+            self.assertCountEqual(
+                [path.name for path in output.iterdir()],
+                ["report.md", "episodes.jsonl", "results.json"],
+            )
+            self.assertEqual(json.loads((output / "episodes.jsonl").read_text()), episode)
+            self.assertEqual(json.loads((output / "results.json").read_text()), summary)
+            links = re.findall(r"\[[^]]*\]\(([^)]+)\)", (output / "report.md").read_text())
+            self.assertCountEqual(links, ["episodes.jsonl", "results.json"])
+
     def test_reference_and_render_results_must_share_a_scored_case(self):
         row = {"task": "test", "seed": 3, "success": False}
         with self.assertRaises(ValueError):
