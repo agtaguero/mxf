@@ -335,21 +335,8 @@ def run_episode(args, files):
         save_row = files.enter_context(write_array(args.output / "steps.json"))
         episode = Episode(env, engine, args.rgb_renderer, save_row, frames, task_bodies)
         episode.capture_each = capture_each
-        if args.rgb_renderer == "motrixsim" and (episode.capture_each or args.binding):
+        if args.rgb_renderer == "motrixsim" and (episode.capture_each or args.binding) and not env.crazy_random_light:
             engine.start_renderer()
-            from mxf.benchmarks.libero.motrix import stable_camera
-            import time
-
-            start = time.monotonic()
-            before = engine.frames()
-            while time.monotonic() - start < 20:
-                time.sleep(0.1)
-                current = engine.frames()
-                if time.monotonic() - start > 2 and all(stable_camera(before[n], current[n]) for n in CAMERAS):
-                    break
-                before = current
-            else:
-                raise RuntimeError("RoboTwin MotrixSim camera assets did not load")
         env.scene = episode
         episode.record(*episode.commands())
         planning_error = None
@@ -473,10 +460,11 @@ def run_episode(args, files):
             record["reset_free_bodies"] = engine.reset_free_bodies
             record["contact_materials"] = engine.surface_readback
             record["small_collision_hulls"] = engine.collision_covers
+            texture_paths = sorted({path for path, _ in engine.texture_sources})
             record["render_asset_mapping"] = {
                 "base_color_textures": {
                     str(path.relative_to(args.source) if path.is_relative_to(args.source) else path.name):
-                        hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(engine.texture_sources)
+                        hashlib.sha256(path.read_bytes()).hexdigest() for path in texture_paths
                 },
                 "missing_uv": sorted(str(p.relative_to(args.source) if p.is_relative_to(args.source) else p.name)
                                      for p in engine.texture_without_uv),

@@ -48,7 +48,9 @@ def compiled_convex_cover(engine, name, shape, world_pose, colliders):
 
 
 def scene_properties(engine):
+    from motrixsim import msd
     from sapien import Pose, render
+    from mxf.benchmarks.robotwin.scene import render_only_components
     from mxf.geometry import rigid_group_properties
 
     metrics, missing = {}, []
@@ -108,8 +110,10 @@ def scene_properties(engine):
             elif kind in ("TriangleMesh", "ConvexMesh"):
                 mesh(key, np.asarray(shape.vertices) * shape.scale, shape.triangles)
         visual = entity.find_component_by_type(render.RenderBodyComponent)
-        if visual is None:
-            return
+        if visual is not None:
+            visual_geometry(name, entity, visual)
+
+    def visual_geometry(name, entity, visual):
         for index, shape in enumerate(visual.render_shapes):
             if isinstance(shape, render.RenderShapeBox):
                 scale = shape.half_size
@@ -134,9 +138,13 @@ def scene_properties(engine):
                 sample("base_color", key, np.asarray(material.color) - part.material.base_color)
                 sample("surface_parameters", key, [material.roughness - part.material.roughness, material.metallic - part.material.metallic])
                 bitmap = part.material.base_color_texture
-                if bitmap is not None and bitmap.filename:
-                    path = Path(bitmap.filename).resolve(strict=True)
-                    if path in engine.texture_sources and material.texture_name != engine.texture_sources[path]:
+                if bitmap is not None:
+                    path = engine.color_texture_path(bitmap)
+                    expected = engine.texture_sources.get((path, bitmap.is_srgb))
+                    texture = engine.textures.get(expected)
+                    space = msd.ColorSpace.Srgb if bitmap.is_srgb else msd.ColorSpace.Linear
+                    if (texture is None or material.texture_name != expected or texture.color_space != space
+                            or texture.source.variant != "file" or Path(texture.source.value) != path):
                         missing.append("texture_binding/" + key)
 
     def movable_link(part, root_name, root_floats, robot=False):
@@ -178,6 +186,14 @@ def scene_properties(engine):
             geometry(name, rigid.entity, rigid)
         elif rigid.collision_shapes and not any(g.collision_group or g.collision_affinity for g in link.geoms):
             missing.append("robot_collider/" + name)
+    visual_only = dict(render_only_components(engine.scene))
+    for name, component in visual_only.items():
+        link = engine.model.get_link(name)
+        if link is None:
+            missing.append("visual_entity/" + name)
+        else:
+            compare_pose(name, component.entity.pose, link.get_pose(engine.data))
+            visual_geometry(name, component.entity, component)
     for name, (native, target) in groups.items():
         m, c, inertia = rigid_group_properties(native)
         other_mass, other_center, other_inertia = rigid_group_properties(target)
@@ -190,4 +206,5 @@ def scene_properties(engine):
         if np.isfinite(limits).all() and np.max(np.abs(limits)) < 1e20:
             sample("joint_limit", native.name, np.ravel(imported.range) - limits)
     return {"schema": "mxf.robotwin.physical-scene.v2", "bodies": len(bodies), "movable_groups": len(groups), "mesh_buffers": mesh_count,
-            "missing": sorted(set(missing)), "metrics": metrics, "compiled_convex_covers": measured_covers}
+            "visual_only_entities": len(visual_only), "missing": sorted(set(missing)), "metrics": metrics,
+            "compiled_convex_covers": measured_covers}

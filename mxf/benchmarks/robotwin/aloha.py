@@ -70,12 +70,12 @@ class Aloha:
     def __init__(self, embodiment, output, *, configure_world=None):
         self.cfg = c = yaml.safe_load((embodiment / "config.yml").read_text())
         source = (embodiment / c["urdf_path"]).resolve()
-        urdf, self.repairs = prepare_urdf(source, output)
+        self.urdf, self.repairs = prepare_urdf(source, output)
         self.digest = hashlib.sha256(source.read_bytes()).hexdigest()
-        tree = ET.fromstring(urdf)
+        tree = ET.fromstring(self.urdf)
         self.visuals = len(tree.findall(".//visual/geometry/mesh"))
         self.collisions = len(tree.findall(".//collision/geometry/mesh"))
-        self.world = world = msd.from_str(urdf, format="urdf", file_path=str(source))
+        self.world = world = msd.from_str(self.urdf, format="urdf", file_path=str(source))
         srdf = ET.parse(embodiment / c["srdf_path"])
         links = {link.get("name") for link in tree.findall("link")}
         ignores = world.collision_ignores

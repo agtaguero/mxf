@@ -1,10 +1,9 @@
 """Execute the native sampler and pair its accepted case with MotrixSim."""
 
-from math import isclose
-
 from mxf.paths import ROOT
 from mxf.records import read_array
 from mxf.runtime.runner import paired, read, run
+from .reset import check_reset
 
 
 def configure(parser):
@@ -86,18 +85,7 @@ def execute(args, folder):
     if args.mode == "policy":
         keys.append("policy_identity")
     result = paired(left, right, keys, scored=args.mode != "preview")
-    initial = [next(read_array(path / "steps.json")) for path in (native, target)]
-    a, b = initial
-    if a["step"] != 0 or b["step"] != 0 or a["actors"].keys() != b["actors"].keys():
-        raise ValueError("RoboTwin reset records different scene actors")
-    vectors = [
-        (a["joint_position"], b["joint_position"]),
-        *[(pose, b["actors"][key]) for key, pose in a["actors"].items()],
-    ]
-    for x, y in vectors:
-        if len(x) != len(y) or not all(
-            isclose(v, w, abs_tol=1e-5, rel_tol=1e-5) for v, w in zip(x, y)
-        ):
-            raise ValueError("RoboTwin reset differs in joint positions or actor poses")
+    a, b = (next(read_array(path / "steps.json")) for path in (native, target))
+    check_reset(a, b)
     result["initial_actors"] = len(a["actors"])
     return result

@@ -2,11 +2,23 @@
 import hashlib
 import json
 from pathlib import Path
+import tempfile
 import numpy as np
 
 
 def xyzw(q):
     return np.asarray(q)[[1, 2, 3, 0]]
+
+
+def render_only_components(scene):
+    from sapien import physx, render
+
+    for entity in scene.entities:
+        if entity.find_component_by_type(physx.PhysxRigidBaseComponent) is not None:
+            continue
+        for index, component in enumerate(entity.components):
+            if isinstance(component, render.RenderBodyComponent) and component.visibility > 0 and component.render_shapes:
+                yield f"visual_entity_{entity.per_scene_id}_{index}_{entity.name}", component
 
 
 def inertia(component):
@@ -49,6 +61,7 @@ class RigidScene:
         self.articulation_joints = {}
         self.articulation_drives = {}
         self.texture_sources = {}
+        self.embedded_textures = []
         self.texture_without_uv = set()
         for entity in self.scene.get_all_actors():
             rigid = entity.find_component_by_type(physx.PhysxRigidBaseComponent)
@@ -99,21 +112,29 @@ class RigidScene:
             pose = entity.pose
             pos[base.dof_pos_indices] = np.r_[pose.p, xyzw(pose.q)]
         self.data.reset(self.model, pos, vel, forward_kinematic=True)
+        self.free_bases = {entity.per_scene_id: bases[name] for name, (entity, _) in self.dynamic.items()}
         for name, (entity, rigid) in self.dynamic.items():
             base = bases[name]
-            base.set_global_linear_velocity(self.data, rigid.linear_velocity)
-            base.set_local_angular_velocity(
-                self.data, entity.pose.to_transformation_matrix()[:3, :3].T @ rigid.angular_velocity
-            )
+            frame = entity.pose.to_transformation_matrix()[:3, :3]
+            # PhysX measures linear velocity at the COM, Motrix at the free-joint origin.
+            base.set_global_linear_velocity(self.data, rigid.linear_velocity -
+                                            np.cross(rigid.angular_velocity, frame @ rigid.cmass_local_pose.p))
+            base.set_local_angular_velocity(self.data, frame.T @ rigid.angular_velocity)
         self.model.forward_kinematic(self.data)
         self.reset_free_bodies = {}
-        for name, (entity, _) in self.dynamic.items():
+        for name, (entity, rigid) in self.dynamic.items():
             pose = self.model.get_link(name).get_pose(self.data)
             distance = float(np.linalg.norm(pose[:3] - entity.pose.p))
             rotation_dot = abs(float(pose[3:] @ xyzw(entity.pose.q)))
             if distance > 1e-5 or rotation_dot < 1 - 1e-5:
                 raise ValueError(f"Imported free body {name} differs from its sampled pose")
-            self.reset_free_bodies[name] = {"position_m": distance, "rotation_dot": rotation_dot}
+            speed = self.actor_velocity(rigid)
+            error = np.abs(speed - np.r_[rigid.linear_velocity, rigid.angular_velocity])
+            if not np.all(error <= 1e-5):
+                raise ValueError(f"Imported free body {name} differs from its sampled velocity")
+            self.reset_free_bodies[name] = {"position_m": distance, "rotation_dot": rotation_dot,
+                                            "linear_velocity_error_m_s": float(max(error[:3])),
+                                            "angular_velocity_error_rad_s": float(max(error[3:]))}
         for name, art in self.articulations.items():
             for link in art.get_links():
                 geom_link = name if link.is_root else f"{name}_{link.name}"
@@ -129,7 +150,11 @@ class RigidScene:
             name: {geom.index for link in links for geom in self.model.get_link(link).geoms}
             for name, links in self.collision_links.items()
         }
-        self.renderer = None
+        from mxf.benchmarks.robotwin.rendering import SceneCameras
+
+        self.camera_models = {cam.name: cam for cam in self.model.cameras if cam.name in cameras}
+        self.rgb = SceneCameras(self.model, self.data, cameras)
+        self.relit = None
         # The SDK populates the bias-force cache on a dynamics step. Prime a
         # separate state after restoring the entire sampled scene and keep the
         # episode state untouched until its first commanded tick.
@@ -170,11 +195,10 @@ class RigidScene:
         self.configure_robot_actuators(actuators)
         for name, art in self.articulations.items():
             bodies.append(self.articulation(art, name, actuators))
+        bodies.extend(self.fixed_visual_bodies())
         world.actuators = actuators
         hierarchy.bodies = bodies
         hierarchy.cameras = [self.camera(self.cameras["head_camera"], "head_camera")]
-        self.lights = self.convert_lights()
-        hierarchy.lights = self.lights
         world.hierarchy = hierarchy
         self.configure_contact_sensors(world)
         self.surface_materials.configure_pairs(world)
@@ -183,11 +207,11 @@ class RigidScene:
         world.assets = self.assets
         visual = world.visual
         ambient = visual.ambient_light
-        ambient.color = list(self.scene.ambient_light)
         ambient.brightness *= 2
         visual.ambient_light = ambient
         visual.disable_near_clip = True
         world.visual = visual
+        self.apply_lighting(world)
         options = world.simulate_option
         options.timestep = self.scene.get_timestep()
         world.simulate_option = options
@@ -241,6 +265,33 @@ class RigidScene:
             lights.append(light)
         return lights
 
+    def apply_lighting(self, world):
+        self.lights = self.convert_lights()
+        hierarchy = world.hierarchy
+        hierarchy.lights = self.lights
+        world.hierarchy = hierarchy
+        visual = world.visual
+        ambient = visual.ambient_light
+        ambient.color = list(self.scene.ambient_light)
+        visual.ambient_light = ambient
+        world.visual = visual
+
+    def visual_geometries(self, visual, name):
+        for index, shape in enumerate(visual.render_shapes):
+            yield from self.visual_shapes(shape, f"{name}_visual_{index}")
+
+    def fixed_visual_bodies(self):
+        from motrixsim import msd
+
+        for name, visual in render_only_components(self.scene):
+            pose = visual.entity.pose
+            link = msd.Link()
+            link.name, link.local_translation, link.local_rotation = name, pose.p, xyzw(pose.q)
+            link.geoms = list(self.visual_geometries(visual, name))
+            body = msd.Body()
+            body.link = link
+            yield body
+
     def actor_link(self, entity, rigid, name):
         from motrixsim import msd
         from sapien import render
@@ -254,8 +305,7 @@ class RigidScene:
             self.collision_owners.update((g.name, str(entity.per_scene_id)) for g in geoms)
         visual = entity.find_component_by_type(render.RenderBodyComponent)
         if visual is not None:
-            for idx, shape in enumerate(visual.render_shapes):
-                geoms.extend(self.visual_shapes(shape, f"{name}_visual_{idx}"))
+            geoms.extend(self.visual_geometries(visual, name))
         link.geoms = geoms
         return link
 
@@ -402,10 +452,14 @@ class RigidScene:
 
         pose = config["pose_wxyz"]
         width, height = config["size"]
-        return msd.Camera(
+        camera = msd.Camera(
             name=name, position=pose[:3], orientation=xyzw(pose[3:]), fovy=config["fovy"],
             znear=config["near"], zfar=config["far"], resolution_x=width, resolution_y=height,
         )
+        if config["mount"] is not None:
+            camera.position_track = msd.PositionTrack.FixedLocal
+            camera.rotation_track = msd.RotationTrack.FixedLocal
+        return camera
 
     def geometry(self, name, pose):
         from motrixsim import msd
@@ -471,6 +525,31 @@ class RigidScene:
             self.surface_materials.bind(piece, shape, owner, finger=finger)
         return pieces
 
+    def color_texture_path(self, bitmap):
+        if bitmap.filename:
+            return Path(bitmap.filename).resolve(strict=True)
+        # SAPIEN exposes GLB images as live textures with an empty filename.
+        # Keep one lossless file per image for the MotrixSim renderer.
+        for original, path in self.embedded_textures:
+            if original == bitmap:
+                return path
+        from PIL import Image
+
+        pixels = np.ascontiguousarray(bitmap.download())
+        if pixels.dtype != np.uint8 or pixels.shape[:2] != (bitmap.height, bitmap.width):
+            raise ValueError(f"Unsupported embedded RoboTwin color texture {pixels.shape} {pixels.dtype}")
+        digest = hashlib.sha256(str(pixels.shape).encode())
+        digest.update(memoryview(pixels).cast("B"))
+        path = self.output.resolve() / f"embedded-{digest.hexdigest()}.png"
+        if not path.exists():
+            image = pixels[:, :, 0] if pixels.ndim == 3 and pixels.shape[2] == 1 else pixels
+            with tempfile.TemporaryDirectory(dir=self.output) as tmp:
+                staged = Path(tmp) / path.name
+                Image.fromarray(image).save(staged, compress_level=1)
+                staged.replace(path)
+        self.embedded_textures.append((bitmap, path))
+        return path
+
     def visual_shapes(self, shape, basename):
         from motrixsim import msd
         from sapien import render
@@ -498,10 +577,11 @@ class RigidScene:
             mat.roughness = source.roughness
             mat.metallic = source.metallic
             bitmap = source.base_color_texture
-            if bitmap is not None and bitmap.filename:
-                path = Path(bitmap.filename).resolve(strict=True)
-                if len(uv) == len(part.vertices) and np.ptp(uv, axis=0).any():
-                    name = self.texture_sources.get(path)
+            if bitmap is not None:
+                path = self.color_texture_path(bitmap)
+                if len(uv) == len(part.vertices):
+                    key = (path, bitmap.is_srgb)
+                    name = self.texture_sources.get(key)
                     if name is None:
                         name = f"texture_{len(self.texture_sources)}"
                         texture = msd.Texture()
@@ -509,7 +589,7 @@ class RigidScene:
                         texture.source = msd.TextureSource.file(path)
                         texture.color_space = msd.ColorSpace.Srgb if bitmap.is_srgb else msd.ColorSpace.Linear
                         self.textures[name] = texture
-                        self.texture_sources[path] = name
+                        self.texture_sources[key] = name
                     mat.texture_name = name
                     mat.tex_origin = msd.TexcoordOrigin.TopLeft
                 else:
@@ -545,6 +625,18 @@ class RigidScene:
         if not np.isfinite(self.data.dof_pos).all() or not np.isfinite(self.data.dof_vel).all():
             raise FloatingPointError("The MotrixSim RoboTwin scene diverged")
         self.sync_task_state()
+
+    def actor_velocity(self, rigid):
+        base = self.free_bases.get(rigid.entity.per_scene_id)
+        if base is None:
+            if not hasattr(rigid, "joint") or rigid.joint.type != "fixed":
+                raise ValueError(f"Missing MotrixSim floating base for {rigid.entity.name}")
+            return np.zeros(6)
+        from mxf.geometry import rotation
+        frame = rotation(base.get_rotation(self.data))
+        omega = frame @ base.get_local_angular_velocity(self.data)
+        linear = base.get_global_linear_velocity(self.data) + np.cross(omega, frame @ rigid.cmass_local_pose.p)
+        return np.r_[linear, omega]
 
     def sync_task_state(self):
         from sapien import Pose
@@ -588,38 +680,22 @@ class RigidScene:
         return positions
 
     def start_renderer(self):
-        from motrixsim import render
-
-        cameras = {cam.name: cam for cam in self.model.cameras.tolist()}
-        for name, spec in self.cameras.items():
-            cameras[name].set_render_target("image", *spec["size"])
-        self.renderer = render.RenderApp(headless=True)
-        self.renderer.launch(
-            self.model,
-            render_settings=render.RenderSettings(
-                simplify_render_mesh=False, enable_shadow=False, enable_ssao=False,
-                enable_oit=False, share_lights_between_envs=False,
-            ),
-        )
-        self.renderer.opt.set_group_vis(0, False)
-        self.camera_handles = {
-            name: self.renderer.get_camera(cameras[name].index) for name in self.cameras
-        }
-        self.camera_models = {name: cameras[name] for name in self.cameras}
+        return self.rgb.start()
 
     def frames(self):
-        self.renderer.sync(self.data, wait=True)
-        captures = {name: cam.capture() for name, cam in self.camera_handles.items()}
-        self.renderer.sync(self.data, wait=True)
-        images = {}
-        for name, capture in captures.items():
-            image = capture.take_image()
-            if image is None:
-                raise RuntimeError(f"Missing RoboTwin view {name}")
-            images[name] = np.array(image.pixels[:, :, :3], copy=True)
-        return images
+        return self.rgb.frames()
+
+    def relight_frames(self):
+        from mxf.benchmarks.robotwin.rendering import RelitScene
+
+        if self.relit is None:
+            self.relit = RelitScene(self)
+        return self.relit.capture(self)
 
     def close(self):
-        if self.renderer is not None:
-            self.camera_handles.clear()
-            self.renderer.close()
+        try:
+            self.rgb.close()
+        finally:
+            if self.relit is not None:
+                self.relit.close()
+                self.relit = None

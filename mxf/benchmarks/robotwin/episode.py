@@ -3,6 +3,7 @@ import json
 import numpy as np
 from mxf.records import read_array
 from .recording import CAMERAS
+from .reset import check_reset
 
 
 def pose_array(pose):
@@ -70,13 +71,29 @@ class Episode:
         env = self.env
         r = env.robot
         props = {}
+        velocities = {}
+        articulations = {}
+        initial = self.step_index == -1
+        if initial and self.engine is not None:
+            self.engine.sync_task_state()
         for i, entity in enumerate(self.native.get_all_actors()):
             body = entity.find_component_by_type(physx.PhysxRigidDynamicComponent)
             if body is not None:
-                props[f"{i}_{entity.name}"] = pose_array(entity.pose)
+                name = f"{i}_{entity.name}"
+                props[name] = pose_array(entity.pose)
+                if initial:
+                    velocities[name] = (self.engine.actor_velocity(body) if self.engine is not None
+                                        else np.r_[body.linear_velocity, body.angular_velocity])
         for i, actor in enumerate(self.native.get_all_articulations()):
             if actor.get_root().entity != self.robot.get_root().entity:
-                props[f"art_{i}_{actor.name}"] = pose_array(actor.get_root_pose())
+                name = f"art_{i}_{actor.name}"
+                props[name] = pose_array(actor.get_root_pose())
+                if initial:
+                    root = actor.get_root()
+                    velocities[name] = (self.engine.actor_velocity(root) if self.engine is not None
+                                        else np.r_[root.linear_velocity, root.angular_velocity])
+                    articulations[name] = {"joint_order": [joint.name for joint in actor.get_active_joints()],
+                                           "qpos": actor.get_qpos(), "qvel": actor.get_qvel()}
         touched = set()
         task_bodies = self.expert_contacts["actors"] if self.expert_contacts is not None else {}
         if self.engine is not None:
@@ -113,7 +130,9 @@ class Episode:
             **({"gripper_task_contacts": sorted(touched)} if self.expert_contacts is not None else {}),
             "success": None,
         }
-        if self.step_index == 0:
+        if initial:
+            self.row["actor_velocities"] = velocities
+            self.row["articulations"] = articulations
             self.first_row = self.row
         if self.capture_each and self.step_index % self.capture_each == 0:
             self.capture()
@@ -136,11 +155,7 @@ class Episode:
         first = next(rows, None)
         if not first or first.get("step") != 0:
             raise ValueError("RoboTwin recording has no initial state")
-        np.testing.assert_allclose(self.first_row["joint_position"], first["joint_position"], atol=1e-5)
-        if self.first_row["actors"].keys() != first["actors"].keys():
-            raise ValueError("RoboTwin scene actors differ from the recording")
-        for name in first["actors"]:
-            np.testing.assert_allclose(self.first_row["actors"][name], first["actors"][name], atol=1e-5)
+        check_reset(self.first_row, first)
 
         def commands():
             count = 0
@@ -164,7 +179,15 @@ class Episode:
             self.step()
         return {"info": {}}
 
+    def motrix_frames(self):
+        if self.env.crazy_random_light:
+            # Match the single upstream render update performed by get_obs().
+            self.env._update_render()
+            return self.engine.relight_frames()
+        return self.engine.frames()
+
     def motrix_observation(self):
+        frames = self.motrix_frames()
         robot = self.env.robot
         left = robot.get_left_arm_jointState()
         right = robot.get_right_arm_jointState()
@@ -174,7 +197,7 @@ class Episode:
                 "right_arm": right[:-1], "right_gripper": right[-1],
                 "vector": np.asarray(left + right),
             },
-            "observation": {name: {"rgb": pixels} for name, pixels in self.engine.frames().items()},
+            "observation": {name: {"rgb": pixels} for name, pixels in frames.items()},
         }
 
     def capture(self):
@@ -189,7 +212,7 @@ class Episode:
         else:
             from sapien import Pose
 
-            images = self.engine.frames()
+            images = self.motrix_frames()
             extrinsics = {}
             for name, model in self.engine.camera_models.items():
                 pose = model.get_pose(self.engine.data)
