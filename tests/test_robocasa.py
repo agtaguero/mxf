@@ -215,6 +215,33 @@ Path(sys.argv[sys.argv.index("--output") + 1]).write_text(json.dumps(
                     self.assertEqual(Counter().get_reset_regions(order, "sink"), {"geom_0": left, "geom_1": right})
                 self.assertEqual(Counter().get_reset_regions([right, left])["geom_0"], right)
 
+    def test_official_counter_sampling_preserves_native_order_and_replays_it(self):
+        import sys
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from mxf.benchmarks.robocasa.sampling import ordered_counter_regions, record_counter_regions
+
+        class Counter:
+            name = "kitchen-counter"
+            def get_reset_regions(self, env, ref=None):
+                return {f"geom_{i}": region for i, region in enumerate(env)}
+
+        left, right = ({"offset": [x, 0, 1], "size": [.4, .5]} for x in (-.7, .7))
+        with (patch.dict(sys.modules, {"robocasa.models.fixtures.counter": SimpleNamespace(Counter=Counter)}),
+              tempfile.TemporaryDirectory() as tmp):
+            path = Path(tmp) / "regions.json"
+            counter = Counter()
+            with record_counter_regions(path):
+                native = counter.get_reset_regions([right, left], "sink")
+                self.assertIs(native["geom_0"], right)
+            recorded = json.loads(path.read_bytes())
+            with ordered_counter_regions(replay=recorded):
+                self.assertEqual(counter.get_reset_regions([left, right], "sink"), native)
+            with self.assertRaisesRegex(ValueError, "Missing"), ordered_counter_regions(replay=recorded):
+                pass
+            with self.assertRaisesRegex(ValueError, "candidates differ"), ordered_counter_regions(replay=recorded):
+                counter.get_reset_regions([left, left], "sink")
+
     def test_base_commands_follow_heading_and_legacy_forward_axis(self):
         from mxf.benchmarks.robocasa.motrix import base_velocity_command
 

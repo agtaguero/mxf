@@ -1,6 +1,6 @@
 """Drive live X5 physics from the frozen RoboDojo XPolicyLab policy service."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 import hashlib
 import io
 import json
@@ -231,14 +231,20 @@ def evaluate(args, controller, reference, camera_specs):
     with (live_views(controller.model, controller.data, args.output) as (capture, cameras),
           live_reward(args, controller, [protocol.low, protocol.high]) as score,
           policy_client(args, instruction, reference["task"]) as predict,
-          (args.output / "policy-steps.jsonl").open("x") as trace,
-          imageio.get_writer(args.output / "episode.mp4", fps=hz, codec="libx264", macro_block_size=1) as video):
+          (args.output / "policy-steps.jsonl").open("x") as trace, ExitStack() as videos):
+        names = CAMERAS if getattr(args, "official_videos", False) else ("episode",)
+        writers = {name: videos.enter_context(imageio.get_writer(
+            args.output / f"{name}.mp4", fps=hz, codec="libx264", macro_block_size=1,
+            output_params=["-threads", "1"])) for name in names}
         while end_reason is None:
             frames = capture()
             state = protocol.state()
             vector = np.asarray(state, dtype=np.float32)
             if forwards == 0:
                 first_cameras = camera_receipt(frames, cameras, controller.data, camera_specs, args.output)
+                if "episode" not in writers:
+                    for name in CAMERAS:
+                        writers[name].append_data(frames[name])
             action_chunk = predict(vector, frames)
             forwards += 1
             trace.write(json.dumps({
@@ -270,7 +276,12 @@ def evaluate(args, controller, reference, camera_specs):
                 trace.write(json.dumps({"type": "action", "control_step": count, "action": action.tolist(),
                                         **({"placement": controller.placement.frame()} if controller.placement else {}),
                                         **reward, "physics_step": controller.step_count}) + "\n")
-                video.append_data(np.concatenate(list(capture().values()), axis=1))
+                views = capture()
+                if "episode" in writers:
+                    writers["episode"].append_data(np.concatenate([views[name] for name in CAMERAS], axis=1))
+                else:
+                    for name in CAMERAS:
+                        writers[name].append_data(views[name])
                 if end_reason is not None:
                     break
             trace.flush()

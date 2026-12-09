@@ -8,7 +8,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "arrange_largest_number",
@@ -16,7 +17,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "arrange_largest_number_random",
@@ -24,7 +26,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "build_tower",
@@ -32,7 +35,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "classify_objects",
@@ -40,7 +44,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "classify_objects_by_language",
@@ -48,7 +53,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "cover_blocks",
@@ -56,7 +62,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "deposit_coin",
@@ -64,7 +71,8 @@
         "0": 60,
         "1": 60,
         "2": 60
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "fasten_screws",
@@ -72,7 +80,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "fill_egg_holder",
@@ -80,7 +89,8 @@
         "0": 65,
         "1": 65,
         "2": 65
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "fill_pen_holder",
@@ -88,7 +98,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "fold_clothes",
@@ -96,7 +107,11 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25,
+      "particle_categories": [
+        "Garment"
+      ]
     },
     {
       "native_id": "fold_clothes_random",
@@ -104,7 +119,11 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25,
+      "particle_categories": [
+        "Garment"
+      ]
     },
     {
       "native_id": "general_pickup",
@@ -112,7 +131,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "hang_mugs",
@@ -120,7 +140,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "hang_mugs_random",
@@ -128,7 +149,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "imitate_sorting_sequence",
@@ -136,7 +158,8 @@
         "0": 65,
         "1": 65,
         "2": 65
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "insert_key",
@@ -144,7 +167,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "insert_tubes",
@@ -152,7 +176,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "make_kong",
@@ -160,7 +185,8 @@
         "0": 65,
         "1": 65,
         "2": 65
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "make_toast",
@@ -168,7 +194,8 @@
         "0": 70,
         "1": 70,
         "2": 70
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "make_toast_random",
@@ -176,7 +203,8 @@
         "0": 45,
         "1": 45,
         "2": 45
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "match_and_pick_from_conveyor",
@@ -184,7 +212,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "organize_table",
@@ -192,7 +221,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "pack_objects_into_box",
@@ -200,7 +230,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "pack_objects_into_box_random",
@@ -208,7 +239,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "pick_from_conveyor_by_image",
@@ -216,7 +248,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "play_Xylophone",
@@ -224,7 +257,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "play_stacking_toy",
@@ -232,7 +266,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "play_tic_tac_toe",
@@ -240,7 +275,8 @@
         "0": 75,
         "1": 75,
         "2": 75
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "plug_in_charger",
@@ -248,7 +284,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "pour_balls_into_vase",
@@ -256,7 +293,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "pour_by_language",
@@ -264,7 +302,11 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50,
+      "particle_categories": [
+        "Fluid"
+      ]
     },
     {
       "native_id": "pour_liquid_into_cup",
@@ -272,7 +314,11 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25,
+      "particle_categories": [
+        "Fluid"
+      ]
     },
     {
       "native_id": "pour_liquid_into_cup_random",
@@ -280,7 +326,11 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25,
+      "particle_categories": [
+        "Fluid"
+      ]
     },
     {
       "native_id": "press_by_number",
@@ -288,7 +338,8 @@
         "0": 65,
         "1": 65,
         "2": 65
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "push_T",
@@ -296,7 +347,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "push_T_random",
@@ -304,7 +356,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "put_bottles_into_dustbin",
@@ -312,7 +365,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "solve_equation",
@@ -320,7 +374,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "sort_nesting_dolls_by_size",
@@ -328,7 +383,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "sort_nesting_dolls_by_size_random",
@@ -336,7 +392,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "stack_blocks",
@@ -344,7 +401,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "stack_blocks_by_language",
@@ -352,7 +410,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "stack_blocks_random",
@@ -360,7 +419,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "stack_bowls",
@@ -368,7 +428,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "stack_bowls_random",
@@ -376,7 +437,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "store_laptop_and_headphones",
@@ -384,7 +446,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "store_laptop_and_headphones_random",
@@ -392,7 +455,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "store_tools_in_toolbox",
@@ -400,7 +464,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "swap_T",
@@ -408,7 +473,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "swap_blocks",
@@ -416,7 +482,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 50
     },
     {
       "native_id": "sweep_blocks",
@@ -424,7 +491,8 @@
         "0": 55,
         "1": 55,
         "2": 55
-      }
+      },
+      "eval_episodes": 25
     },
     {
       "native_id": "sweep_blocks_random",
@@ -432,7 +500,8 @@
         "0": 30,
         "1": 30,
         "2": 30
-      }
+      },
+      "eval_episodes": 25
     }
   ]
 }

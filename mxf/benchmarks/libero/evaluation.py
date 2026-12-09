@@ -22,6 +22,10 @@ POLICY_SEED = 7
 ENV_SEED = 0
 
 
+def protocol_seeds(args):
+    return (7, 0) if getattr(args, "openpi_protocol", False) else (ENV_SEED, POLICY_SEED)
+
+
 def write_json(path, value):
     with atomic_text(path) as stream:
         json.dump(value, stream, ensure_ascii=False, indent=2)
@@ -60,7 +64,7 @@ def reference_jobs(args):
                                      suite.get_task_init_states(index))
 
 
-def rollout(env, client, obs, max_steps, output, video, *, compact=False):
+def rollout(env, client, obs, max_steps, output, video, *, compact=False, openpi_protocol=False):
     import imageio.v2 as imageio
     import numpy as np
     from mxf.benchmarks.libero.observations import observation_input
@@ -70,32 +74,41 @@ def rollout(env, client, obs, max_steps, output, video, *, compact=False):
     query_digest, action_digest = hashlib.sha256(), hashlib.sha256()
     forwards = 0
     video_writer = imageio.get_writer(output / "replay.mp4", fps=20) if video else nullcontext()
+    failure = None
+    steps = 0
     with video_writer as writer:
         for i in range(10 + max_steps):
-            if i < 10:
+            if i >= 10 and writer is not None:
+                writer.append_data(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]))
+            try:
                 action = WARMUP
-            else:
-                if writer is not None:
-                    writer.append_data(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]))
-                prepared = observation_input(obs)
-                if (i - 10) % 5 == 0:
-                    forwards += 1
-                    if compact:
-                        for key in sorted(prepared):
-                            query_digest.update(prepared[key].tobytes())
-                    else:
-                        queries.append({"step": i - 9, **prepared})
+                if i >= 10:
+                    prepared = observation_input(obs)
+                    started = time.perf_counter()
+                    action = client.call("get_action", prepared)
+                    timing["policy_rpc_seconds"] += time.perf_counter() - started
+                    if (i - 10) % 5 == 0:
+                        forwards += 1
+                        if compact:
+                            for key in sorted(prepared):
+                                query_digest.update(prepared[key].tobytes())
+                        else:
+                            queries.append({"step": i - 9, **prepared})
+                action = np.asarray(action)
+                if action.shape != (7,) or not np.isfinite(action).all():
+                    raise ValueError("Invalid LIBERO action")
                 started = time.perf_counter()
-                action = client.call("get_action", prepared)
-                timing["policy_rpc_seconds"] += time.perf_counter() - started
-            bounded = np.asarray(action)
-            if bounded.shape != (7,) or not np.isfinite(bounded).all() or np.any(np.abs(bounded) > 1.000001):
-                raise ValueError("Invalid LIBERO action")
+                obs, _, done, _ = env.step(action)
+                success = i >= 10 and bool(done if done is not None else env.check_success())
+                timing["environment_seconds"] += time.perf_counter() - started
+            except Exception as error:
+                if not openpi_protocol:
+                    raise
+                success = False
+                failure = {"error": f"{type(error).__name__}: {error}", "warmup_steps_completed": min(i, 10)}
+                break
+            steps = max(0, i - 9)
             action_digest.update(np.asarray(action, dtype="<f8").tobytes())
-            started = time.perf_counter()
-            obs, *_ = env.step(action)
-            success = i >= 10 and bool(env.check_success())
-            timing["environment_seconds"] += time.perf_counter() - started
             for field, duration in getattr(env, "step_timing", {}).items():
                 timing[field] = timing.get(field, 0.) + duration
             if not compact:
@@ -112,10 +125,10 @@ def rollout(env, client, obs, max_steps, output, video, *, compact=False):
         np.savez_compressed(output / "policy-inputs.npz", **{
             key: np.stack([query[key] for query in queries]) for key in queries[0]
         })
-    return {"success": success, "steps": i - 9, "policy_forwards": forwards,
+    return {"success": success, "steps": steps, "policy_forwards": forwards,
             "action_sha256": action_digest.hexdigest(),
             **({"query_sha256": query_digest.hexdigest()} if compact else {}),
-            "termination": "success" if success else "horizon", **timing}
+            "termination": "rollout_error" if failure else ("success" if success else "horizon"), **(failure or {}), **timing}
 
 
 def run_reference(args):
@@ -125,26 +138,29 @@ def run_reference(args):
 
     jobs = list(reference_jobs(args))
     instructions = {str(index): instruction for index, instruction, _ in jobs}
-    rng = EnvironmentRNG(ENV_SEED)
+    environment_seed, policy_seed = protocol_seeds(args)
+    official = getattr(args, "openpi_protocol", False)
+    rng = EnvironmentRNG(environment_seed)
     context = nullcontext((None, {})) if args.export_only else policy_worker(
-        args.project_root, args.manifest, instructions, POLICY_SEED, args.output, args.gpu
+        args.project_root, args.manifest, instructions, policy_seed, args.output, args.gpu
     )
     with context as (client, model):
         write_json(args.output / "run.json", {
             "engine": "mujoco", "suite": args.suite, "tasks": args.tasks,
             "mode": "export" if args.export_only else "closed_loop",
+            "openpi_protocol": official,
             "instructions": instructions,
             "engine_version": importlib.metadata.version("mujoco"),
             "episodes": args.episodes, "max_steps": args.max_steps,
-            "environment_seed": ENV_SEED, "policy_seed": POLICY_SEED, **model,
+            "environment_seed": environment_seed, "policy_seed": policy_seed, **model,
         })
         for task_position, (index, instruction, (bddl, initial_states)) in enumerate(jobs):
             task_output = args.output / f"task-{index:02}"
             task_output.mkdir()
-            env = rng.call(open_task, bddl, render=not args.export_only, max_steps=args.max_steps)
+            env = rng.call(open_task, bddl, render=not args.export_only, max_steps=args.max_steps, openpi_protocol=official)
             try:
-                if task_position == 0:
-                    rng.call(env.seed, ENV_SEED)
+                if task_position == 0 or getattr(args, "openpi_protocol", False):
+                    rng.call(env.seed, environment_seed)
                 if client:
                     client.call("select_task", str(index))
                 for case in range(args.episodes):
@@ -170,7 +186,7 @@ def run_reference(args):
                         try:
                             with rng.active():
                                 result = rollout(env, client, obs, args.max_steps,
-                                                 case_output, not args.no_video, compact=args.compact)
+                                                 case_output, not args.no_video, compact=args.compact, openpi_protocol=official)
                         except Exception as error:
                             write_json(case_output / "result.json", {
                                 "termination": "error", "error": str(error),
@@ -183,6 +199,8 @@ def run_reference(args):
                               f"at step {result['steps']}", flush=True)
             finally:
                 rng.call(env.close)
+        if client and official:
+            write_json(args.output / "policy-summary.json", client.call("summary"))
 
 
 def run_motrix(args):
@@ -206,8 +224,9 @@ def run_motrix(args):
         instructions = {index: json.loads(wait_for_scene(
             scene / "scene.json", args.wait_for_scenes).read_text())["instruction"]
                         for index, scene in jobs.items()}
+    environment_seed, policy_seed = protocol_seeds(args)
     context = nullcontext((None, {})) if args.replay else policy_worker(
-        args.project_root, args.manifest, instructions, POLICY_SEED, args.output, args.gpu,
+        args.project_root, args.manifest, instructions, policy_seed, args.output, args.gpu,
         rng_source=args.policy_rng_source, episodes=args.episodes, suite=args.suite,
     )
     with context as (client, model):
@@ -219,10 +238,11 @@ def run_motrix(args):
             "osc_reset": "legacy" if args.legacy_osc_reset else "libero",
             "motrix_solver_override": args.motrix_solver, "extend_stove_burner": args.extend_stove_burner,
             "mode": "reference_action_replay" if args.replay else "closed_loop",
+            "openpi_protocol": getattr(args, "openpi_protocol", False),
             "physics_dt": 0.002, "control_hz": 20, "warmup_steps": 10, "compact": args.compact,
             "episodes": args.episodes, "max_steps": args.max_steps,
             "episodes_per_process": args.episodes_per_process,
-            "environment_seed": ENV_SEED, "policy_seed": POLICY_SEED, **model,
+            "environment_seed": environment_seed, "policy_seed": policy_seed, **model,
         })
         signatures = {}
         for index, scene in jobs.items():
@@ -357,7 +377,8 @@ def episode_process(args, index, scene, task_output, template, cases, client, ti
                     else:
                         client.call("reset", int(index), case)
                     result = rollout(env, client, obs, args.max_steps,
-                                     case_output, not args.no_video, compact=args.compact)
+                                     case_output, not args.no_video, compact=args.compact,
+                                     openpi_protocol=getattr(args, "openpi_protocol", False))
                 else:
                     wait_for_scene(source / "trace.json", args.wait_for_scenes)
                     wait_for_scene(source / "result.json", args.wait_for_scenes)
@@ -398,7 +419,7 @@ def replay_actions(env, source, output, video):
     for step, row in enumerate(actions, -9):
         action = np.asarray(row["action"], dtype="<f8")
         if (type(row.get("step")) is not int or row["step"] != step or action.shape != (7,)
-                or not np.isfinite(action).all() or np.any(np.abs(action) > 1.000001)):
+                or not np.isfinite(action).all()):
             raise ValueError(f"Invalid LIBERO action trace at step {step}")
         checksum.update(action.tobytes())
     if checksum.hexdigest() != recorded.get("action_sha256"):
@@ -445,6 +466,8 @@ def main():
     parser.add_argument("--episodes-per-process", type=int, default=3,
                         help="Recycle the MotrixSim process after this many episodes; the suite policy persists")
     parser.add_argument("--suite", choices=SUITE_LIMITS, default="libero_spatial")
+    parser.add_argument("--openpi-protocol", action="store_true",
+                        help="Seed each task environment at 7 and start the suite policy with OpenPI key(0)")
     parser.add_argument("--max-steps", type=int)
     parser.add_argument("--gpu", type=int, help="Select a GPU within the host allocation")
     parser.add_argument("--output", type=Path, required=True)

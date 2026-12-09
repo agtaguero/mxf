@@ -26,7 +26,12 @@ def main(argv=None):
         driver = import_module(f"mxf.benchmarks.{name}.run")
         driver.configure(sub)
         sub.set_defaults(execute=driver.execute)
+    from . import protocol
+
+    protocol.configure(commands.add_parser("protocol", help="Run the benchmark's official policy evaluation"))
     args = parser.parse_args(argv)
+    if args.command == "protocol":
+        return protocol.main(args, parser)
     if args.benchmark == "robodojo":
         from .runtime.memory import ensure_budget
 

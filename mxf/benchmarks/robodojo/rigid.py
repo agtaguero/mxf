@@ -616,9 +616,11 @@ def motrix(args):
     from mxf.benchmarks.robodojo.support import SupportTrajectory, supports_fixed_schedule, supports_reactive_schedule
     reactive = supports_reactive_schedule(reference)
     support_schedule_ready = supports_fixed_schedule(reference) or reactive
-    specialized = set(reference.get("layout_types", ())) & {"Garment", "Fluid", "Dynamic"}
-    if "conveyor_trace_sha256" in reference:
-        specialized.discard("Dynamic")
+    from .verified import missing_particle_feedback
+    layout_types = reference.get("layout_types", ())
+    specialized = set(missing_particle_feedback(layout_types))
+    if "Dynamic" in layout_types and "conveyor_trace_sha256" not in reference:
+        specialized.add("Dynamic")
     if args.policy_port is not None and specialized:
         raise ValueError(f"Missing live state for original scene categories: {sorted(specialized)}")
     if args.policy_port is not None and not support_schedule_ready and (reference.get("interactive_action_hooks") or
@@ -886,6 +888,7 @@ if __name__ == "__main__":
     parser.add_argument("--sdf", action="store_true", help="Use the source bowl surface with MotrixSim SDF contacts")
     parser.add_argument("--source", type=Path)
     parser.add_argument("--reference", type=Path)
+    parser.add_argument("--official-videos", action="store_true", help="Write a policy video for each Verified camera")
     mode.add_argument("--replay", type=Path, help="Replay recorded joint targets at their original physics cadence")
     parser.add_argument("--project-root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)

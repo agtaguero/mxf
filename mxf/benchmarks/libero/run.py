@@ -38,6 +38,8 @@ def execute(args, folder):
     ]
     if args.gpu is not None:
         options += ["--gpu", args.gpu]
+    if getattr(args, "openpi_protocol", False):
+        options.append("--openpi-protocol")
     if args.max_steps is not None:
         options += ["--max-steps", args.max_steps]
     if args.mode == "policy":

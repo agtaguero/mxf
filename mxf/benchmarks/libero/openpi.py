@@ -35,14 +35,14 @@ def _prepare_observation(observation, instruction, image_tools):
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("pi05_libero requires a nonempty native language instruction")
     arrays = {}
-    expected = {"agentview_image": ((256, 256, 3), np.uint8),
-                "robot0_eye_in_hand_image": ((256, 256, 3), np.uint8),
-                "robot0_eef_pos": ((3,), np.float32),
-                "robot0_eef_quat": ((4,), np.float32),
-                "robot0_gripper_qpos": ((2,), np.float32)}
+    expected = {"agentview_image": ((256, 256, 3), (np.uint8,)),
+                "robot0_eye_in_hand_image": ((256, 256, 3), (np.uint8,)),
+                "robot0_eef_pos": ((3,), (np.float32, np.float64)),
+                "robot0_eef_quat": ((4,), (np.float32, np.float64)),
+                "robot0_gripper_qpos": ((2,), (np.float32, np.float64))}
     for key, (shape, dtype) in expected.items():
         array = np.asarray(observation[key])
-        if array.shape != shape or array.dtype != dtype or not np.isfinite(array).all():
+        if array.shape != shape or array.dtype not in dtype or not np.isfinite(array).all():
             raise ValueError(f"Invalid native LIBERO observation {key}: expected {dtype}{shape}")
         arrays[key] = array
     images = [image_tools.convert_to_uint8(image_tools.resize_with_pad(
@@ -125,7 +125,7 @@ class Adapter:
             "prediction_horizon": self.prediction_horizon, "execution_horizon": self.execution_horizon,
             "image_preprocessing": "two raw 256x256 RGB cameras; rotate 180 degrees; official PIL bilinear resize_with_pad to 224",
             "state_preprocessing": "eef_pos(3) + xyzw quaternion to axis-angle(3) + gripper_qpos(2); official quantile normalization",
-            "action_preprocessing": "official checkpoint unnormalization and first seven dimensions; no extra delta transform; environment-equivalent clip [-1,1]",
+            "action_preprocessing": "official checkpoint unnormalization and first seven dimensions, passed directly to the environment",
             "gripper_transform": "identity; official pi05 LIBERO reference sends native gripper command without inversion or binarization",
             "reference_warmup_steps": 10, "reference_libero10_max_steps": 520,
             "versions": {name: importlib.metadata.version(name) for name in
@@ -147,6 +147,6 @@ class Adapter:
         inputs = _prepare_observation(observation, instruction, self._image_tools)
         with self._jax.default_device(self._device):
             actions = np.asarray(self._policy.infer(inputs)["actions"], dtype=np.float32)
-        if actions.shape != (self.prediction_horizon, 7) or not np.isfinite(actions).all():
+        if actions.shape != (self.prediction_horizon, 7):
             raise RuntimeError("pi05_libero returned invalid native action commands")
-        return np.ascontiguousarray(np.clip(actions, -1.0, 1.0), dtype=np.float32)
+        return np.ascontiguousarray(actions)

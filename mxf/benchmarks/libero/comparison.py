@@ -16,8 +16,13 @@ def cases(run, task, count):
             yield index, read(path)
 
 
-def complete_episode(result, horizon):
+def complete_episode(result, horizon, *, openpi_protocol=False):
     steps, success = result.get("steps"), result.get("success")
+    if openpi_protocol and result.get("termination") == "rollout_error":
+        warmup = result.get("warmup_steps_completed")
+        return (success is False and type(steps) is int and 0 <= steps < horizon
+                and type(warmup) is int and 0 <= warmup <= 10 and (steps == 0 or warmup == 10)
+                and isinstance(result.get("error"), str) and bool(result["error"]))
     if type(steps) is not int or not 1 <= steps <= horizon or type(success) is not bool:
         return False
     if success:
@@ -30,6 +35,8 @@ def compare(reference, motrix, *, relative_to=None):
     if (a["engine"] != "mujoco" or b["engine"] != "motrixsim"
             or b["mode"] != "closed_loop"):
         raise ValueError("Select a MuJoCo reference run and a MotrixSim closed-loop run")
+    if a.get("openpi_protocol", False) != b.get("openpi_protocol", False):
+        raise ValueError("Mismatched LIBERO evaluation protocols")
     for key in ("suite", "tasks", "episodes", "max_steps", "environment_seed", "policy_seed",
                 "weights_sha256", "model_manifest_sha256"):
         if a[key] != b[key]:
@@ -66,7 +73,8 @@ def compare(reference, motrix, *, relative_to=None):
                 continue
             if any(left[key] != right[key] for key in ("scene_sha256", "scene_assets_sha256")):
                 raise ValueError(f"Scene or scoring definition differs for task {task} case {index}")
-            if not all(complete_episode(item, a["max_steps"]) for item in (left, right)):
+            if not all(complete_episode(item, a["max_steps"], openpi_protocol=a.get("openpi_protocol", False))
+                       for item in (left, right)):
                 errors.append(index)
                 continue
             names = {(True, True): "both_success", (True, False): "mujoco_only",

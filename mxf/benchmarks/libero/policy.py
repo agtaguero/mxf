@@ -43,12 +43,20 @@ def original_forward_offsets(source, tasks, episodes, model, *, suite="libero_sp
             folder = source / f"task-{task:02}" / f"state-{case:02}"
             result = json.loads((folder / "result.json").read_text())
             steps = result["steps"]
-            if (result["termination"] not in ("success", "horizon")
-                    or type(steps) is not int or not 1 <= steps <= run["max_steps"]):
-                raise ValueError(f"Invalid original policy episode {folder}")
+            if run.get("openpi_protocol"):
+                from .comparison import complete_episode
+                draws = result["policy_forwards"]
+                if (not complete_episode(result, run["max_steps"], openpi_protocol=True) or type(draws) is not int
+                        or not (steps + 4) // 5 <= draws <= (steps + 4 + int(result["termination"] == "rollout_error")) // 5):
+                    raise ValueError(f"Invalid original OpenPI policy evidence in {folder}")
+            else:
+                if (result["termination"] not in ("success", "horizon")
+                        or type(steps) is not int or not 1 <= steps <= run["max_steps"]):
+                    raise ValueError(f"Invalid original policy episode {folder}")
+                draws = (steps + 4) // 5
             if task in tasks and case < episodes:
                 offsets[f"{task}:{case}"] = forwards
-            forwards += (steps + 4) // 5
+            forwards += draws
     return offsets
 
 

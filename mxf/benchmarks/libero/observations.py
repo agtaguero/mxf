@@ -9,7 +9,7 @@ STATE_FIELDS = {'robot0_eef_pos': 3, 'robot0_eef_quat': 4, 'robot0_gripper_qpos'
 
 
 def observation_input(observation):
-    """Keep raw pixels; only declare the checkpoint's float32 proprioception."""
+    """Keep native pixels and state precision through the upstream axis-angle conversion."""
     result = {}
     for name in RGB_FIELDS:
         value = observation[name]
@@ -17,8 +17,8 @@ def observation_input(observation):
             raise ValueError('LIBERO requires raw 256x256 uint8 RGB: ' + name)
         result[name] = np.ascontiguousarray(value)
     for name, size in STATE_FIELDS.items():
-        value = np.asarray(observation[name], dtype=np.float32)
-        if value.shape != (size,) or not np.isfinite(value).all():
+        value = np.asarray(observation[name])
+        if value.shape != (size,) or value.dtype not in (np.float32, np.float64) or not np.isfinite(value).all():
             raise ValueError('Invalid native LIBERO state: ' + name)
         result[name] = np.ascontiguousarray(value)
     return result
@@ -52,7 +52,7 @@ class SuitePolicy:
             chunk = np.asarray(self.policy.predict_chunk(prepared, self.instruction))
             if (chunk.ndim != 2 or chunk.shape[1] != 7
                     or not 1 <= self.policy.execution_horizon <= len(chunk) <= 100
-                    or not np.isfinite(chunk).all() or np.any(np.abs(chunk) > 1.000001)):
+                    or not np.isfinite(chunk[:self.policy.execution_horizon]).all()):
                 raise ValueError('Invalid LIBERO action chunk')
             self.queue.extend(chunk[:self.policy.execution_horizon])
             self.forwards += 1

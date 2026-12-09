@@ -6,6 +6,7 @@ from .episode import Episode, pose_array
 from .recording import CAMERAS, FrameRecording
 
 import argparse
+from collections import deque
 from contextlib import contextmanager, ExitStack, nullcontext
 import hashlib
 import inspect
@@ -19,7 +20,7 @@ import tempfile
 
 import numpy as np
 
-from mxf.records import write_array, write_json
+from mxf.records import file_sha256, write_array, write_json
 
 
 CONTACT_POINT_ACTORS = {
@@ -28,6 +29,20 @@ CONTACT_POINT_ACTORS = {
     "handover_mic": "018_microphone",
     "press_stapler": "048_stapler",
 }
+
+
+def candidate_error(error):
+    """A missing asset, device or exhausted worker cannot evaluate another seed."""
+    if isinstance(error, (ImportError, OSError, MemoryError)):
+        return False
+    message = str(error).lower()
+    return not any(text in message for text in (
+        "out of memory", "no cuda", "cuda driver", "device lost", "no such device", "vk_error", "cuda error",
+    ))
+
+
+def sampler_state(args):
+    return {"sampler_python_rng": random.getstate()} if getattr(args, "native_session", False) else {}
 
 
 @contextmanager
@@ -60,7 +75,9 @@ def get_camera_specs(env):
     native = env.cameras
     head = native.static_camera_list[native.static_camera_name.index("head_camera")]
     result = {}
-    env._update_render()
+    # Read the reset extrinsics without drawing the next policy frame's random lighting.
+    native.update_wrist_camera(env.robot.left_camera.get_pose(), env.robot.right_camera.get_pose())
+    env.scene.update_render()
     for name, camera in zip(CAMERAS, (head, native.left_camera, native.right_camera), strict=True):
         mount = None if name == "head_camera" else getattr(env.robot, name)
         frame = camera.get_model_matrix()
@@ -216,7 +233,9 @@ def policy_rollout(episode, args):
     from mxf.benchmarks.robotwin.policy import JsonPolicyProcess, binding_identity
 
     expert, rows = episode.paired_rows(args.policy_reference, args.task, args.seed, args.configuration)
-    if not expert["success"] or expert["mode"] != "upstream_expert" or expert["physics_backend"] != "sapien":
+    if (not all(expert[k] is True for k in ("success", "plan_success", "check_success"))
+            or expert["mode"] != "upstream_expert" or expert["physics_backend"] != "sapien"
+            or expert.get("ordinal") != args.ordered_slot):
         raise ValueError("A successful native expert case must supply the paired policy instruction")
     for _ in rows:
         pass  # Validate the complete reference stream before launching the policy.
@@ -243,38 +262,65 @@ def policy_rollout(episode, args):
         initial_forwards = policy.forward_count
         if before is not None and policy.export_state() != before:
             raise ValueError("Upstream prepare/reset unexpectedly changed the policy RNG")
+        actions = deque()
+        completed = observations = 0
+        failure = None
         with (args.output / "policy-steps.jsonl").open("x") as trace:
             while env.take_action_cnt < env.step_lim and not env.eval_success:
-                observation = io.observation(env.get_obs(), instruction)
-                chunk = policy.predict_chunk(observation)
-                trace.write(json.dumps({
-                    "type": "forward", "action_counter": env.take_action_cnt,
-                    "observation": io.summary(observation), "forward": policy.last_forward,
-                }, allow_nan=False) + "\n")
-                for action in chunk:
-                    target = io.action(action)
+                forward = error = None
+                try:
+                    # The released Pi_05 update_obs replaces its one-frame window.
+                    # get_obs also advances upstream randomized lighting on every action.
+                    observation = io.observation(env.get_obs(), instruction)
+                    observations += 1
+                    if not actions:
+                        actions.extend(policy.predict_chunk(observation))
+                        forward = {"type": "forward", "action_counter": env.take_action_cnt,
+                                   "observation": io.summary(observation), "forward": policy.last_forward}
+                    target = io.action(actions.popleft())
                     env.take_action(target, action_type="qpos")
-                    trace.write(json.dumps({
-                        "type": "action", "action_counter": env.take_action_cnt, "target": target.tolist(),
-                        "physics_step": episode.step_index, "success": bool(env.eval_success),
-                    }, allow_nan=False) + "\n")
-                    if env.eval_success or env.take_action_cnt >= env.step_lim:
-                        break
-                trace.flush()
+                except Exception as exc:
+                    if before is None:
+                        raise
+                    error = exc
+                if forward is not None:
+                    trace.write(json.dumps(forward, allow_nan=False) + "\n")
+                if error is not None:
+                    failure = f"{type(error).__name__}: {error}"
+                    trace.write(json.dumps({"type": "rollout_error", "completed_actions": completed, "error": failure}) + "\n")
+                    if completed == 0:
+                        if args.engine == "sapien":
+                            write_json(args.output / "candidate-rejected.json", {
+                                "task": args.task, "configuration": args.configuration, "seed": args.seed,
+                                "ordinal": args.ordered_slot, "upstream_stage": "before_first_action",
+                                "reason": failure, "policy_identity": identity,
+                                **sampler_state(args),
+                                "policy_stream": {"before": before, "after": policy.export_state()},
+                                "policy_forwards": policy.forward_count - initial_forwards,
+                            })
+                        raise error
+                    break
+                completed += 1
+                trace.write(json.dumps({
+                    "type": "action", "action_counter": env.take_action_cnt, "target": target.tolist(),
+                    "physics_step": episode.step_index, "success": bool(env.eval_success),
+                }, allow_nan=False) + "\n")
         return {
             "policy_identity": identity, "policy_forwards": policy.forward_count - initial_forwards,
-            "policy_action_count": env.take_action_cnt, "policy_horizon": env.step_lim, "instruction": instruction,
-            "end_reason": "success" if env.eval_success else "horizon",
+            "policy_action_count": completed, "policy_observations": observations, "policy_horizon": env.step_lim,
+            "instruction": instruction, "expert_sha256": file_sha256(args.policy_reference / "result.json"),
+            "end_reason": "rollout_error" if failure else ("success" if env.eval_success else "horizon"),
+            **({"rollout_error": failure} if failure else {}),
             **({"policy_stream": {"before": before, "after": policy.export_state()}} if before is not None else {}),
         }
 
 
-def run(args):
+def run(args, *, native_env=None):
     with ExitStack() as files:
-        run_episode(args, files)
+        run_episode(args, files, native_env=native_env)
 
 
-def run_episode(args, files):
+def run_episode(args, files, *, native_env=None):
     from . import native as robotwin
 
     registered = {task["native_id"]: task for task in robotwin.catalog("robotwin")["tasks"]}
@@ -285,29 +331,43 @@ def run_episode(args, files):
     reason = robotwin.asset_reason(args.source, task, args.configuration)
     if reason:
         raise RuntimeError(reason)
-    robotwin._activate(args.source)
+    if native_env is None:
+        robotwin._activate(args.source)
     robotwin.bind_planner_paths(files, args.source)
+    # The expert's configured save_freq also schedules render updates and random light draws.
     config, _ = robotwin._configuration(args.source, {
         "task": args.task, "robotwin_task_config": args.configuration, "robot_id": "aloha-agilex",
     })
-    config.update(save_freq=None, need_plan=True)
-    random.seed(args.seed)
-    env = robotwin._native_class(args.source, args.task)()
+    args.native_session = native_env is not None
+    if args.ordered_slot is None:
+        random.seed(args.seed)
+    env = native_env if native_env is not None else robotwin._native_class(args.source, args.task)()
     cwd = Path.cwd()
     engine = None
+    episode = None
     os.chdir(args.source)
     try:
         from envs.utils.create_actor import UnStableError
 
+        if args.setup_rng_from:
+            source_reset = json.loads((args.setup_rng_from / "result.json").read_bytes())
+            if ((source_reset["task"], source_reset["configuration"], source_reset["ordinal"], source_reset["seed"]) !=
+                    (args.task, args.configuration, args.ordered_slot, args.seed) or source_reset["physics_backend"] != "sapien"):
+                raise ValueError("RoboTwin reset RNG belongs to a different native policy case")
+            version, internal, gaussian = source_reset["python_rng_at_reset"]
+            random.setstate((version, tuple(internal), gaussian))
+        reset_rng = random.getstate() if args.native_session and args.binding else None
         try:
             expert = not args.preview and args.binding is None and args.replay is None
             with (capture_task_bodies(env) if expert else nullcontext(None)) as task_bodies:
                 env.setup_demo(seed=args.seed, now_ep_num=args.ordered_slot or 0, is_test=True, **config)
         except Exception as error:
             if args.ordered_slot is not None:
-                write_json(args.output / "candidate-rejected.json", {"task": args.task, "seed": args.seed,
-                           "configuration": args.configuration, "upstream_stage": "setup_demo", "ordinal": args.ordered_slot,
-                           "source_revision": identity["revision"], "reason": f"{type(error).__name__}: {error}"})
+                if args.engine == "sapien" and candidate_error(error):
+                    write_json(args.output / "candidate-rejected.json", {"task": args.task, "seed": args.seed,
+                               "configuration": args.configuration, "upstream_stage": "setup_demo", "ordinal": args.ordered_slot,
+                               "source_revision": identity["revision"], "reason": f"{type(error).__name__}: {error}",
+                               **sampler_state(args)})
                 raise
             if not isinstance(error, UnStableError):
                 raise
@@ -353,9 +413,11 @@ def run_episode(args, files):
                 info = env.play_once()
             except Exception as error:
                 if args.ordered_slot is not None and args.engine == "sapien":
-                    write_json(args.output / "candidate-rejected.json", {"task": args.task, "seed": args.seed,
-                               "configuration": args.configuration, "upstream_stage": "play_once", "ordinal": args.ordered_slot,
-                               "source_revision": identity["revision"], "reason": f"{type(error).__name__}: {error}"})
+                    if candidate_error(error):
+                        write_json(args.output / "candidate-rejected.json", {"task": args.task, "seed": args.seed,
+                                   "configuration": args.configuration, "upstream_stage": "play_once", "ordinal": args.ordered_slot,
+                                   "source_revision": identity["revision"], "reason": f"{type(error).__name__}: {error}",
+                                   **sampler_state(args)})
                     raise
                 if not isinstance(error, AssertionError):
                     raise
@@ -363,8 +425,13 @@ def run_episode(args, files):
                     raise
                 planning_error = str(error)
                 info = env.info
-        score = bool(env.eval_success) if args.binding is not None else bool(env.check_success())
         planned = bool(env.plan_success and planning_error is None)
+        if args.binding is not None:
+            score = policy_result["end_reason"] == "success"
+        elif args.native_session and not planned:
+            score = False  # The upstream expert gate short-circuits after a failed plan.
+        else:
+            score = bool(env.check_success())
         success = score if args.binding is not None else bool(planned and score)
         if frames and frames.last_step != episode.step_index:
             episode.capture()
@@ -380,10 +447,16 @@ def run_episode(args, files):
             reference = json.loads((args.replay / "result.json").read_text())
             instruction = reference["instruction"]
             instruction_source = "paired_expert"
-        elif planned and not args.preview:
+        elif success and args.ordered_slot is not None and not args.preview:
+            from scripts.eval_policy_xpolicylab import build_instruction
+
+            split = config["eval_instruction"]
+            instruction = build_instruction(config, info, split, 100, args.seed)
+            instruction_source = f"upstream_{split}"
+        elif not args.preview and (success or args.ordered_slot is None):
             from description.utils.generate_episode_instructions import generate_episode_descriptions
 
-            split = "seen" if args.configuration == "clean" else "unseen"
+            split = config["eval_instruction"]
             descriptions = generate_episode_descriptions(args.task, [info.get("info", {})], 100, seed=args.seed)
             if not descriptions or not descriptions[0].get(split):
                 raise ValueError(f"No upstream {split} instruction for {args.task} seed {args.seed}")
@@ -411,6 +484,7 @@ def run_episode(args, files):
             "rgb_renderer": args.rgb_renderer,
             "steps": episode.step_index, "physics_dt": float(episode.native.get_timestep()),
             "plan_success": planned, "check_success": score, "success": success,
+            **({"check_success_evaluated": planned} if args.native_session and args.binding is None else {}),
             "planning_error": planning_error,
             "first_success_at": episode.first_success_at,
             "end_reason": "success" if success else ("planning_failed" if not planned else "check_failed"),
@@ -472,19 +546,33 @@ def run_episode(args, files):
             }
             record["contact_position_sensors"] = len(engine.point_sensors)
         files.close()
-        write_json(args.output / "result.json", record)
-        print((args.output / "result.json").read_text(), end="", flush=True)
+        write_json(args.output / "result.json", {**record, **sampler_state(args),
+                   **({"python_rng_at_reset": reset_rng} if reset_rng is not None else {})})
+        if args.native_session:
+            print(json.dumps({k: record[k] for k in ("task", "configuration", "seed", "mode", "success", "end_reason")}), flush=True)
+        else:
+            print((args.output / "result.json").read_text(), end="", flush=True)
     finally:
         try:
             if engine is not None:
                 engine.close()
         finally:
             os.chdir(cwd)
+            if native_env is not None and episode is not None:
+                env.check_success = episode.original_success
+                env.scene = episode.native
             if hasattr(env, "scene"):
-                env.close_env(clear_cache=True)
+                clear = True
+                if native_env is not None:
+                    marker = args.output / "candidate-rejected.json"
+                    if marker.is_file():
+                        clear = json.loads(marker.read_bytes())["upstream_stage"] == "before_first_action"
+                    else:
+                        clear = args.binding is not None and (args.ordered_slot + 2) % config["clear_cache_freq"] == 0
+                env.close_env(clear_cache=clear)
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine", choices=("sapien", "motrixsim"))
     parser.add_argument("--task", required=True)
@@ -500,22 +588,21 @@ if __name__ == "__main__":
     parser.add_argument("--policy-reference", type=Path)
     parser.add_argument("--ordered-slot", type=int, help="Original zero-based admitted episode index")
     parser.add_argument("--prior-policy-state", type=Path, help="Previous admitted slot's released policy RNG and forward counter")
+    parser.add_argument("--setup-rng-from", type=Path, help="Reuse the native policy setup's Python RNG")
     parser.add_argument("--rgb-renderer", choices=("sapien", "motrixsim"),
                         help="Compare SAPIEN views from the live MotrixSim poses")
     parser.add_argument("--capture-every", type=int, default=0, help="Capture every N physics steps")
-    args = parser.parse_args()
-    from mxf.runtime.memory import ensure_budget
-    ensure_budget("episode")
+    args = parser.parse_args(argv)
     if not 0 <= args.seed < 2**32 or args.capture_every < 0:
         parser.error("Expected a uint32 seed and nonnegative capture interval")
     if (args.ordered_slot is not None and args.ordered_slot < 0 or args.prior_policy_state and
-            (not args.ordered_slot or args.binding is None)):
-        parser.error("Restoring policy state requires a noninitial ordered slot with a policy binding")
+            (args.ordered_slot is None or args.binding is None)):
+        parser.error("Restoring policy state requires an ordered slot with a policy binding")
     args.rgb_renderer = args.rgb_renderer or args.engine
     if args.engine == "sapien" and args.rgb_renderer != "sapien":
         parser.error("SAPIEN physics uses its native camera runtime")
     args.source = (args.source or args.project_root / "upstream/robotwin").resolve(strict=True)
-    for name in ("replay", "binding", "policy_reference", "prior_policy_state"):
+    for name in ("replay", "binding", "policy_reference", "prior_policy_state", "setup_rng_from"):
         path = getattr(args, name)
         if path is not None:
             setattr(args, name, path.resolve(strict=True))
@@ -523,5 +610,12 @@ if __name__ == "__main__":
         parser.error("--binding and --policy-reference must be supplied together")
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
-    sys.path.insert(0, str(ROOT))
-    run(args)
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    return args
+
+
+if __name__ == "__main__":
+    from mxf.runtime.memory import ensure_budget
+    ensure_budget("episode")
+    run(parse_args())

@@ -24,7 +24,7 @@ def configure(parser):
 
 
 @contextmanager
-def policy(args, log_path):
+def policy(args, log_path, *, policy_seed=None, rng_trace=None):
     read_fd, write_fd = os.pipe()
     with (
         os.fdopen(read_fd, "rb") as ready,
@@ -34,8 +34,9 @@ def policy(args, log_path):
         argv, env = command(
             "policy-robodojo", "mxf.benchmarks.robodojo.verified_binding", "serve",
             "--source", ROOT / "upstream/robodojo", "--project-root", ROOT,
-            "--task", args.task, "--seed", args.seed, "--policy-seed", args.seed,
+            "--task", args.task, "--seed", args.seed, "--policy-seed", args.seed if policy_seed is None else policy_seed,
             "--port", 0, "--ready-fd", notice.fileno(),
+            *(["--rng-trace", rng_trace] if rng_trace is not None else []),
         )
         with subprocess.Popen(
             argv, env=env, stdout=log, stderr=subprocess.STDOUT,
@@ -59,31 +60,46 @@ def policy(args, log_path):
                     child.wait()
 
 
-def execute(args, folder):
-    if args.mode == "board-reply" and args.task != "play_tic_tac_toe":
-        raise ValueError("The physical board reply requires play_tic_tac_toe")
-    module = "mxf.benchmarks.robodojo.rigid"
-    options = ["--task", args.task, "--seed", args.seed, "--layout", args.layout]
+def export_scene(args, scene, case):
     source = ROOT / "upstream/robodojo"
-    case = binding(source, args.task, args.seed, args.layout)["candidate"]
-    scene, native, target = (folder / key for key in ("scene", "native", "motrixsim"))
     run(
         "robodojo",
-        module,
+        "mxf.benchmarks.robodojo.rigid",
         "isaac",
         "--layout-file",
         source / case["relative_path"],
         "--output",
         scene,
-        *options,
+        "--task", args.task, "--seed", args.seed, "--layout", args.layout,
     )
     reference = read(scene, "native.json")
     if reference["layout_sha256"] != case["sha256"]:
         raise ValueError("Exported Isaac scene differs from its frozen layout")
-    options += ["--reference", scene, "--output", target]
+    return reference
+
+
+def native_policy(args, identity, port, native, *, verified_protocol=False):
+    run("robodojo", "mxf.benchmarks.robodojo.native_policy", "--task", args.task,
+        "--seed", args.seed, "--layout", args.layout, "--port", port, "--identity", identity, "--output", native,
+        *(["--verified-protocol"] if verified_protocol else []))
+
+
+def target_policy(args, identity, port, scene, target, *, official_videos=False):
+    run("motrix", "mxf.benchmarks.robodojo.rigid", "motrix", "--task", args.task,
+        "--seed", args.seed, "--layout", args.layout, "--policy-port", port, "--policy-sha256", identity,
+        "--reference", scene, "--output", target, *(["--official-videos"] if official_videos else []), overlay="motrix-usd")
+
+
+def execute(args, folder):
+    if args.mode == "board-reply" and args.task != "play_tic_tac_toe":
+        raise ValueError("The physical board reply requires play_tic_tac_toe")
+    scene, native, target = (folder / key for key in ("scene", "native", "motrixsim"))
+    case = binding(ROOT / "upstream/robodojo", args.task, args.seed, args.layout)["candidate"]
+    reference = export_scene(args, scene, case)
     if args.mode in ("preview", "board-reply"):
         extra = ["--board-reply"] if args.mode == "board-reply" else []
-        run("motrix", module, "motrix", "--preview", *extra, *options, overlay="motrix-usd")
+        run("motrix", "mxf.benchmarks.robodojo.rigid", "motrix", "--preview", *extra, "--task", args.task,
+            "--seed", args.seed, "--layout", args.layout, "--reference", scene, "--output", target, overlay="motrix-usd")
         result = read(target)
         report = paired(reference, result, ("task", "seed", "layout", "layout_sha256"), scored=False)
         if extra:
@@ -91,34 +107,9 @@ def execute(args, folder):
         return report
     identity = digest(weight_files("robodojo", training_seed=args.seed))
     with policy(args, folder / "native-policy.log") as port:
-        run(
-            "robodojo",
-            "mxf.benchmarks.robodojo.native_policy",
-            "--task",
-            args.task,
-            "--seed",
-            args.seed,
-            "--layout",
-            args.layout,
-            "--port",
-            port,
-            "--identity",
-            identity,
-            "--output",
-            native,
-        )
+        native_policy(args, identity, port, native)
     with policy(args, folder / "motrix-policy.log") as port:
-        run(
-            "motrix",
-            module,
-            "motrix",
-            "--policy-port",
-            port,
-            "--policy-sha256",
-            identity,
-            *options,
-            overlay="motrix-usd",
-        )
+        target_policy(args, identity, port, scene, target)
     left, right = read(native), read(target)
     result = paired(
         left,

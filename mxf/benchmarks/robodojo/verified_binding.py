@@ -21,11 +21,9 @@ def bound_inventory(source, revision=SOURCE):
     return source, rows, planner_files(source, templates, initialize=False)
 
 
-def resolve_layout(root, rows, planners, task, seed, ordinal, *, revision=SOURCE):
+def layout_queue(root, rows, task, seed):
     rows = sorted((r for r in rows if (m := LAYOUT.fullmatch(r["path"])) and m[1] == str(seed) and m[2] == task),
                   key=lambda r: int(Path(r["path"]).stem.rsplit("_", 1)[1]))
-    if not 0 <= ordinal < len(rows):
-        raise ValueError("Layout ordinal is outside the official candidate queue")
     directory = root / "Assets/Eval_Layout/RoboDojo/arx_x5" / str(seed)
     actual = {p.relative_to(root).as_posix() for p in directory.glob(f"{task}_*.json")
               if (m := LAYOUT.fullmatch(p.relative_to(root).as_posix())) and m[2] == task}
@@ -35,11 +33,18 @@ def resolve_layout(root, rows, planners, task, seed, ordinal, *, revision=SOURCE
         blob = (root / r["path"]).read_bytes()
         if len(blob) != r["size_bytes"] or hashlib.sha256(blob).hexdigest() != r["lfs_sha256"] or not json.loads(blob):
             raise ValueError(f"Invalid official layout {r['path']}")
-    row = rows[ordinal]
+    return [{"layout_id": ordinal, "filename_suffix": int(Path(row["path"]).stem.rsplit("_", 1)[1]),
+             "relative_path": row["path"], "sha256": row["lfs_sha256"], "size_bytes": row["size_bytes"]}
+            for ordinal, row in enumerate(rows)]
+
+
+def resolve_layout(root, rows, planners, task, seed, ordinal, *, revision=SOURCE):
+    queue = layout_queue(root, rows, task, seed)
+    if not 0 <= ordinal < len(queue):
+        raise ValueError("Layout ordinal is outside the official candidate queue")
     return {"source_revision": revision, "asset_revision": ASSETS, "xpolicylab_revision": XPL,
-            "inventory_sha256": INVENTORY, "planner_configurations": planners, "queue_size": len(rows), "candidate": {
-                "layout_id": ordinal, "filename_suffix": int(Path(row["path"]).stem.rsplit("_", 1)[1]),
-                "relative_path": row["path"], "sha256": row["lfs_sha256"], "size_bytes": row["size_bytes"]}}
+            "inventory_sha256": INVENTORY, "planner_configurations": planners, "queue_size": len(queue),
+            "candidate": queue[ordinal]}
 
 
 def binding(source, task, seed, ordinal, *, revision=SOURCE):

@@ -53,9 +53,11 @@ def task_catalog(suite_name="libero_spatial"):
     return suite, Path(get_libero_path("bddl_files"))
 
 
-def open_task(bddl, render=True, max_steps=220):
-    from libero.libero.envs.env_wrapper import ControlEnv
+def open_task(bddl, render=True, max_steps=220, *, openpi_protocol=False):
+    from libero.libero.envs.env_wrapper import ControlEnv, OffScreenRenderEnv
 
+    if openpi_protocol and render:
+        return OffScreenRenderEnv(bddl_file_name=str(bddl), camera_heights=256, camera_widths=256)
     return ControlEnv(
         bddl_file_name=str(bddl), control_freq=20, horizon=max_steps + 11,
         camera_heights=256, camera_widths=256, use_camera_obs=render,

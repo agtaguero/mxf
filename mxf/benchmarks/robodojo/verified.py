@@ -14,6 +14,12 @@ INVENTORY = "09d0cfbc77b5883a2273a80332b960d59ec879fc1beca54c5da12a317cf7c152"
 REPOSITORY = "RoboDojo-Benchmark/RoboDojo"
 OLD_SOURCE = "f57e1633ffed59761bc8e568cfe7530c4b33381c"
 LAYOUT = re.compile(r"Assets/Eval_Layout/RoboDojo/arx_x5/(\d+)/(.+)_(\d+)\.json$")
+CAMERAS = ("cam_head", "cam_left_wrist", "cam_right_wrist")
+
+
+def missing_particle_feedback(layout_types):
+    """The current policy adapter transports the rigid state of an exported layout."""
+    return sorted(set(layout_types).intersection(("Garment", "Fluid")))
 
 
 def instances(layout):

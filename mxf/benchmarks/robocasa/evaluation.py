@@ -3,6 +3,7 @@
 from mxf.paths import ROOT, relative_metadata
 
 import argparse
+from contextlib import nullcontext
 import hashlib
 import importlib.metadata
 import json
@@ -118,18 +119,26 @@ def export_scene(env, observation, folder, seed, split="pretrain", task="OpenDra
 
 
 class NativeDrawer:
-    def __init__(self, folder, seed, *, split="pretrain", task="OpenDrawer"):
-        from mxf.benchmarks.robocasa.sampling import make_kitchen
+    def __init__(self, folder, seed, *, split="pretrain", task="OpenDrawer", capture_rng=False, global_state=None):
+        from mxf.benchmarks.robocasa.sampling import make_kitchen, record_counter_regions
 
-        self.gym = make_kitchen(task, split, seed)
+        with record_counter_regions(folder / "constructor-regions.json") if capture_rng else nullcontext():
+            self.gym = make_kitchen(task, split, seed, global_state=global_state, native_sampling=capture_rng)
         try:
-            self.initial, _ = self.gym.reset()
-            self.env = self.gym.unwrapped.env
-            self.config = export_scene(self.env, self.initial, folder, seed, split, task)
-            self.reset_state_sha256 = self.config["reset_state_sha256"]
+            self.reset(folder, seed, split, task, capture_rng=capture_rng)
         except BaseException:
             self.close()
             raise
+
+    def reset(self, folder, seed, split, task, *, capture_rng=False):
+        from .sampling import record_counter_regions, reset_rng
+        if capture_rng:
+            write_json(folder / "reset-rng.json", reset_rng(self.gym))
+        with record_counter_regions(folder / "reset-regions.json") if capture_rng else nullcontext():
+            self.initial, _ = self.gym.reset()
+        self.env = self.gym.unwrapped.env
+        self.config = export_scene(self.env, self.initial, folder, seed, split, task)
+        self.reset_state_sha256 = self.config["reset_state_sha256"]
 
     def opening(self):
         return float(self.env.drawer.get_door_state(self.env)["door"])
@@ -195,14 +204,11 @@ def coffee_instruction(metrics, stage):
     return stage, prompts[stage]
 
 
-def rollout(env, args, output):
-    from mxf.benchmarks.robocasa import io
+def open_policy(binding_path, log):
     from mxf.benchmarks.robocasa.policy import binding_identity
     from mxf.benchmarks.robocasa.process import JsonPolicyProcess
-    import imageio.v2 as imageio
-    from mxf.benchmarks.robocasa.drawer_feedback import configure_handle_probe, geometry
 
-    binding = json.loads(args.binding.read_text())
+    binding = json.loads(binding_path.read_text())
     worker = [
         str(ROOT / binding["python"]),
         "-B",
@@ -210,8 +216,16 @@ def rollout(env, args, output):
         "mxf.benchmarks.robocasa.policy",
         "worker",
         "--binding",
-        str(args.binding.resolve()),
+        str(binding_path.resolve()),
     ]
+    return JsonPolicyProcess(worker, binding_identity(binding), timeout=360, startup_timeout=360,
+                             stderr_path=log, bind_parent=True)
+
+
+def rollout(env, args, output, *, shared_policy=None):
+    from mxf.benchmarks.robocasa import io
+    import imageio.v2 as imageio
+    from mxf.benchmarks.robocasa.drawer_feedback import configure_handle_probe, geometry
     obs = env.initial
     initial = io.observation(obs)
     if initial["instruction"] != env.config["instruction"]:
@@ -228,14 +242,7 @@ def rollout(env, args, output):
     horizon = env.config["horizon"]
     if is_drawer:
         configure_handle_probe(env, args.engine, args.work)
-    policy = JsonPolicyProcess(
-        worker,
-        binding_identity(binding),
-        timeout=360,
-        startup_timeout=360,
-        stderr_path=output / "policy.log",
-        bind_parent=True,
-    )
+    policy = shared_policy if shared_policy is not None else open_policy(args.binding, output / "policy.log")
     stage = 0
     instruction = initial["instruction"]
     stage_transitions = []
@@ -244,7 +251,7 @@ def rollout(env, args, output):
         if args.prior_policy_state:
             policy.restore_state(json.loads(args.prior_policy_state.read_bytes()))
         policy.reset()
-        before_policy = policy.export_state() if args.score_fd is not None else None
+        before_policy = policy.export_state() if args.score_fd is not None or shared_policy is not None else None
         initial_forwards = policy.forward_count
         with (
             (output / "steps.jsonl").open("x") as log,
@@ -343,7 +350,8 @@ def rollout(env, args, output):
         write_json(output / "result.json", result)
         print(json.dumps(result), flush=True)
     finally:
-        policy.close()
+        if shared_policy is None:
+            policy.close()
 
 
 def main():

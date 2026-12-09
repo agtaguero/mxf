@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import numpy as np
 from PIL import Image
 
-CAMERAS = ("cam_head", "cam_left_wrist", "cam_right_wrist")
+from .verified import CAMERAS
 
 
 def save_frame(frame, output, name):

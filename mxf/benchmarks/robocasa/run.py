@@ -40,7 +40,10 @@ def execute(args, folder):
             folder / directory,
             *options,
         )
-    scored = args.mode == "policy"
+    return compare_case(folder, scored=args.mode == "policy")
+
+
+def compare_case(folder, *, scored):
     keys = ["task", "seed", "split", "xml_sha256", "initial_state_sha256", "reset_state_sha256", "instruction", "horizon"]
     if scored:
         keys.extend(("policy_identity", "prompt_mode"))
