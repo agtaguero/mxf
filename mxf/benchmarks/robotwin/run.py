@@ -1,6 +1,5 @@
 """Execute the native sampler and pair its accepted case with MotrixSim."""
 
-import random
 import tempfile
 from pathlib import Path
 
@@ -75,12 +74,6 @@ def execute(args, folder, *, ordered_slot=None, prior_states=None, native_worker
 
     def stage(path, backend, extra=()):
         if ordered_slot is not None:
-            if native_worker is not None:
-                for filename in ("result.json", "candidate-rejected.json"):
-                    if (path / filename).is_file():
-                        version, internal, gaussian = read(path, filename)["sampler_python_rng"]
-                        random.setstate((version, tuple(internal), gaussian))
-                        break
             check_native_rejection(path, args, ordered_slot)
             if (path / "result.json").is_file():
                 return
@@ -92,6 +85,8 @@ def execute(args, folder, *, ordered_slot=None, prior_states=None, native_worker
             argv = [backend, "--rgb-renderer", backend, "--output", path, *extra, *options]
             if native_worker is None:
                 run("robotwin", module, *argv, **({"overlay": "motrix-robotwin"} if backend == "motrixsim" else {}))
+            elif path == native and getattr(args, "pre_action_retry", None):
+                native_worker(argv, pre_action_retry=args.pre_action_retry)
             else:
                 native_worker(argv)
         except Exception:

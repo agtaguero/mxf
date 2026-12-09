@@ -108,6 +108,29 @@ class ProtocolTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "full suite horizon"):
                 libero.evaluate_group(group, root, args)
 
+    def test_libero_resume_checks_pairs_and_rebuilds_task_rates(self):
+        args = options("libero", "--suite", "libero_spatial", "--task", "0", "--episodes", "1", "--resume")
+        plan = protocol.plan(args)
+        group, = plan["groups"]
+        row = {k: "a" * 64 for k in ("initial_state_sha256", "reset_state_sha256", "fixtures_sha256",
+                                       "scene_sha256", "scene_assets_sha256")}
+        row.update(task=0, state=0, steps=1, success=True, termination="success")
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            payload = {"group": group, "predecessor_sha256": None, "tasks": [{"task": 0, "prompt": "lift"}],
+                       "native": [row], "motrixsim": [{**row, "steps": group["horizon"],
+                                                       "success": False, "termination": "horizon"}]}
+            write_json(dest / "group.json", payload)
+            _, summary = protocol.run_group(libero, group, dest, args, None, plan["engines"])
+            self.assertEqual(summary["tasks"][0]["motrixsim_success_rate"], 0)
+            self.assertEqual(summary["tasks"][0]["mujoco_only"], 1)
+            self.assertEqual(read(dest, "group.json")["tasks"], summary["tasks"])
+            for change in ({"termination": "error", "steps": 0}, {"reset_state_sha256": "b" * 64},
+                           {"state": 1}, {"task": False}, {"scene_assets_sha256": None}):
+                write_json(dest / "group.json", {**payload, "motrixsim": [{**row, **change}]})
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    protocol.run_group(libero, group, dest, args, None, plan["engines"])
+
     def test_interrupted_group_is_retried_and_casa_stream_is_restored(self):
         def fake(group, work, args, *, carry):
             calls.append((group["task"], carry))
@@ -322,9 +345,10 @@ class ProtocolTests(unittest.TestCase):
                 main([*argv, "--resume"])
             self.assertFalse((dest / "summary.json").exists())
             self.assertEqual(main([*argv, "--resume"]), 0)
-            self.assertEqual(calls, [(100000, "expert"), (100001, "expert"), (100001, "native"),
-                                     (100002, "expert"), (100002, "native"), (100003, "expert"), (100003, "native"), (100003, "native"),
-                                     (100002, "motrixsim"), (100002, "motrixsim"), (100003, "motrixsim")])
+            native_sequence = [(100000, "expert"), (100001, "expert"), (100001, "native"),
+                               (100002, "expert"), (100002, "native"), (100003, "expert"), (100003, "native")]
+            self.assertEqual(calls, native_sequence * 2 + [
+                (100002, "motrixsim"), (100002, "motrixsim"), (100003, "motrixsim")])
             group = dest / "randomized/click_bell"
             result = read(group, "group.json")
             self.assertEqual(result["accepted_seeds"], [100002, 100003])
@@ -365,6 +389,7 @@ class ProtocolTests(unittest.TestCase):
                                           motrix_observation=env.get_obs)
                 args = SimpleNamespace(task="click_bell", seed=10, configuration="clean", binding=ROOT / "locks/robotwin/policy.json",
                                        policy_reference=reference, output=root, prior_policy_state=None, ordered_slot=0, engine=engine)
+                args.native_session = engine == "sapien"
                 policy = Mock(forward_count=0, last_forward={})
                 policy.export_state.side_effect = lambda: state(policy.forward_count)
                 def predict(obs):
@@ -381,6 +406,16 @@ class ProtocolTests(unittest.TestCase):
                         if engine == "sapien":
                             marker = read(root, "candidate-rejected.json")
                             self.assertEqual((marker["policy_forwards"], marker["policy_stream"]["after"]), (1, state(1)))
+                            args.pre_action_retry = (marker, True)
+                            with self.assertRaisesRegex(RuntimeError, "test action"):
+                                task.policy_rollout(episode, args)
+                            self.assertEqual(policy.predict_chunk.call_count, 1)
+                            args.pre_action_retry = (marker, False)
+                            args.output = root / "retry"
+                            args.output.mkdir()
+                            env.take_action = lambda *a, **kw: setattr(env, "take_action_cnt", env.take_action_cnt + 1)
+                            policy.forward_count = 0
+                            self.assertEqual(task.policy_rollout(episode, args)["policy_action_count"], 5)
                     else:
                         row = task.policy_rollout(episode, args)
                         self.assertEqual((row["policy_action_count"], row["policy_observations"]), (5, 5) if fail_at is None else (3, 4))
@@ -406,20 +441,67 @@ class ProtocolTests(unittest.TestCase):
         cameras.update_wrist_camera.assert_called_once_with(pose, pose)
         env.scene.update_render.assert_called_once_with()
 
-    def test_robotwin_stops_after_five_native_errors_before_any_action(self):
-        def reject(args, folder, *, ordered_slot, prior_states, native_worker):
-            self.assertEqual((args.seed, ordered_slot), (100000 + len(seeds), 0))
-            seeds.append(args.seed)
-            raise twin.NativeCandidateRejected({"stage": "native", "upstream_stage": "before_first_action",
-                       "seed": args.seed, "ordinal": 0, "reason": "renderer", "policy_forwards": 0,
-                       "policy_identity": "a" * 64, "policy_stream": {"before": state(0), "after": state(0)}})
-        seeds = []
+    def test_robotwin_retries_the_fifth_pre_action_error_with_its_preceding_rng(self):
+        import random
+
+        seeds, replayed, draws, resets = [], [], [], []
         group = {"task": "click_bell", "configuration": "clean", "first_seed": 100000, "episodes": 1, "horizon": 400}
-        with tempfile.TemporaryDirectory() as tmp, patch.object(twin, "execute", side_effect=reject):
-            with self.assertRaisesRegex(RuntimeError, "5 consecutive"):
-                twin.admit_native(group, Path(tmp), Mock())
-            self.assertEqual(len(seeds), 5)
-            self.assertFalse((Path(tmp) / "native-sequence.json").exists())
+
+        def reject(args, folder, *, ordered_slot, prior_states, native_worker):
+            index = args.seed - group["first_seed"]
+            reset = random.getstate()
+            draws.append(random.random())
+            self.assertEqual(ordered_slot, 0)
+            if index:
+                prior = prior_states["native"]
+                self.assertEqual(read(prior.parent, prior.name), state(index))
+            if hasattr(args, "pre_action_retry"):
+                marker, replay = args.pre_action_retry
+                self.assertEqual(marker["policy_stream"]["before"], state(index))
+                self.assertEqual(marker["python_rng_at_reset"], resets[index])
+                if replay:
+                    replayed.append(args.seed)
+                    raise twin.NativeCandidateRejected(marker)
+                self.assertEqual(index, 4)
+                seeds.append(args.seed)
+                return {"case": {"task": args.task, "configuration": args.configuration, "seed": args.seed,
+                                 "ordinal": ordered_slot, "policy_horizon": group["horizon"]}}
+            seeds.append(args.seed)
+            (folder / "expert").mkdir()
+            write_json(folder / "expert/result.json", {"sampler_python_rng": reset})
+            resets.append(read(folder / "expert")["sampler_python_rng"])
+            marker = {"task": args.task, "configuration": args.configuration, "upstream_stage": "before_first_action",
+                      "seed": args.seed, "ordinal": 0, "reason": "renderer", "policy_forwards": 1,
+                      "policy_identity": "a" * 64, "policy_stream": {"before": state(index), "after": state(index + 1)},
+                      "sampler_python_rng": random.getstate(), **({} if legacy else {"python_rng_at_reset": reset})}
+            (folder / "native").mkdir()
+            write_json(folder / "native/candidate-rejected.json", marker)
+            raise twin.NativeCandidateRejected({**marker, "stage": "native"})
+
+        for legacy in (False, True):
+            seeds.clear()
+            replayed.clear()
+            draws.clear()
+            resets.clear()
+            with (self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as tmp,
+                  patch.object(twin, "execute", side_effect=reject),
+                  patch.object(twin, "policy_result", return_value=({"success": True}, state(5)))):
+                work = Path(tmp)
+                with self.assertRaisesRegex(RuntimeError, "5 consecutive"):
+                    twin.admit_native(group, work, Mock())
+                self.assertFalse((work / "native-sequence.json").exists())
+                self.assertEqual(read(work, "native-policy-state.json"), state(4))
+                if legacy:
+                    next(work.glob("pre-action-retry-*.json")).unlink()
+                    (work / "sampler-start.json").unlink()
+                random.random()
+                result = twin.admit_native(group, work, Mock())
+                self.assertEqual(result["accepted_seeds"], [100004])
+                self.assertEqual([r["seed"] for r in result["rejected"]], replayed)
+                self.assertEqual(replayed, list(range(100000, 100004)))
+                self.assertEqual(seeds, [*range(100000, 100005), 100004])
+                if not legacy:
+                    self.assertEqual(draws[:5], draws[5:])
 
     def test_robodojo_refills_each_queue_and_tracks_forwards_on_exclusions(self):
         group = {"task": "demo", "seed": 2, "episodes": 2}
@@ -438,9 +520,11 @@ class ProtocolTests(unittest.TestCase):
                                   "actions": [50, 14], "actions_sha256": "a" * 64}), file=stream)
             if i == (0 if engine == "native" else 1):
                 return None, {"layout": i, "reason": "stability"}
+            failed = engine == "native" and i == 1
             return {"task": "demo", "seed": 2, "layout": i, "layout_sha256": str(i), "policy_identity": identity,
                     "scorer": "RoboDojo.RewardManager", "instruction": "test", "native_horizon": 10,
-                    "success": False, "episode_score": 0.5, "policy_actions": 10, "policy_action_count": 10,
+                    "success": False, "episode_score": 0 if failed else .5, "policy_actions": 0 if failed else 10,
+                    "policy_action_count": 10, **({"error": "invalid observation"} if failed else {}),
                     "end_reason": "horizon", "rgb_renderer": "motrixsim", "mode": "independent_policy"}, None
 
         with (tempfile.TemporaryDirectory() as tmp, patch.object(dojo, "policy", server),
@@ -448,10 +532,66 @@ class ProtocolTests(unittest.TestCase):
             for engine, expected in (("native", [1, 2]), ("motrixsim", [0, 2])):
                 rows, rejected = dojo.evaluate_queue(group, Path(tmp), engine, "weights", queue)
                 self.assertEqual([r["layout"] for r in rows], expected)
+                if engine == "native":
+                    self.assertEqual((rows[0]["score"], rows[0]["actions"], rows[0]["error"]),
+                                     (0, 0, "invalid observation"))
                 self.assertEqual(rows[-1]["prior_forwards"], 2)
                 self.assertEqual(rejected[0]["forwards"], 1)
             with tempfile.TemporaryDirectory() as short, self.assertRaisesRegex(ValueError, "queue ended"):
                 dojo.evaluate_queue(group, Path(short), "native", "weights", queue[:2])
+
+    def test_robodojo_verified_layout_records_ordinary_errors_and_propagates_fatal_errors(self):
+        import sys
+        from mxf.benchmarks.robodojo.native_policy import run_layout
+
+        class Broken(Exception):
+            broken_envs = {0}
+
+        class Fatal(Exception):
+            pass
+
+        class StoreError(Exception):
+            pass
+
+        class Unstable(Exception):
+            pass
+
+        modules = {"src.eval_client.physx_warning_monitor": SimpleNamespace(PhysXBrokenError=Broken, PhysXFatalError=Fatal),
+                   "src.vlm_rubric.result_store": SimpleNamespace(ResultStoreError=StoreError),
+                   "utils.cluttered_generator": SimpleNamespace(UnStableError=Unstable)}
+        with patch.dict(sys.modules, modules), tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            env = Mock(current_env_seed_map={0: 3}, env_seeds=[3])
+            env.obs_manager.instruction = ["lift"]
+            monitor = Mock()
+            monitor.is_fatal.return_value = False
+            monitor.get_broken_envs.return_value = set()
+            rejected = {"layout": 3}
+            error = ValueError("bad observation")
+            env.run_eval.side_effect = error
+            self.assertEqual(run_layout(env, monitor, dest, rejected, verified=True), "lift")
+            env.record_batch_failure.assert_called_once_with(error)
+            env.reset.side_effect = error
+            self.assertIsNone(run_layout(env, monitor, dest, rejected, verified=True))
+            env.reset.side_effect = None
+            env.record_batch_failure.reset_mock()
+            with self.assertRaises(ValueError):
+                run_layout(env, monitor, dest, rejected, verified=False)
+            monitor.is_fatal.return_value = True
+            with self.assertRaises(ValueError):
+                run_layout(env, monitor, dest, rejected, verified=True)
+            monitor.is_fatal.return_value = False
+            for error in (Fatal(), StoreError(), OSError(), ConnectionError()):
+                env.run_eval.side_effect = error
+                with self.subTest(error=type(error)), self.assertRaises(type(error)):
+                    run_layout(env, monitor, dest, rejected, verified=True)
+            self.assertFalse((dest / "candidate-rejected.json").exists())
+            env.run_eval.side_effect = ValueError("unstable body")
+            monitor.get_broken_envs.return_value = {0}
+            with self.assertRaises(ValueError):
+                run_layout(env, monitor, dest, rejected, verified=True)
+            self.assertEqual(read(dest, "candidate-rejected.json"), {"layout": 3, "reason": "unstable body"})
+            env.record_batch_failure.assert_not_called()
 
     def test_robodojo_rejection_must_match_layout_and_worker_stage(self):
         args = argparse.Namespace(task="demo", seed=1, layout=0)
@@ -543,6 +683,9 @@ class ProtocolTests(unittest.TestCase):
                 for i in range(25):
                     scene = work / f"layout-{i:03}/native/official"
                     scene.mkdir(parents=True)
+                    if not success and i == 0:
+                        rows.append({"layout": i, "success": False, "score": 0., "error": "reset failed"})
+                        continue
                     for cam in dojo.CAMERAS:
                         os.link(fixture, scene / f"episode_0000000_{cam}_{tag}.mp4")
                     rows.append({"layout": i, "success": success, "score": 1. if success else .5})
@@ -550,6 +693,8 @@ class ProtocolTests(unittest.TestCase):
                 write_json(dest / "group.json", {"native": rows, "videos": "videos"})
             doc = dojo.summarize(plan, root)["leaderboard"]
             table = (root / doc).read_text().split("## pi05-isaac (arx_x5)")[-1]
-            self.assertRegex(table, re.compile(r"<nobr>stack_bowls</nobr>\s*\|\s*50(?:\.0+)?\s*\|\s*75(?:\.0+)?\s*\|"))
-            self.assertEqual(len(list((root / "leaderboard").rglob("*.mp4"))), 150)
+            self.assertRegex(table, re.compile(r"<nobr>stack_bowls</nobr>\s*\|\s*50(?:\.0+)?\s*\|\s*74(?:\.0+)?\s*\|"))
+            self.assertEqual(len(list((root / "leaderboard").rglob("*.mp4"))), 147)
+            official = root / "leaderboard/stack_bowls_random/pi05-isaac/arx_x5/0_pi05/run"
+            self.assertEqual(read(official, "_result.json")["details"]["0"]["error"], "reset failed")
             self.assertEqual(dojo.summarize(plan, root)["leaderboard"], doc)

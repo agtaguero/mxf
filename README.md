@@ -95,9 +95,11 @@ RoboCasa 也支持 `--task-set all` 选择锁定注册表中有官方时限的 3
 
 当前 MotrixSim 在 `fold_clothes`、`fold_clothes_random`、`pour_by_language`、`pour_liquid_into_cup` 和 `pour_liquid_into_cup_random` 上缺少粒子与夹爪或容器接触后向相机及奖励函数提供实时状态的适配。锁定的 GPU SDK 对布料、平面和可动夹指方块的组合只生成 `vbd_triangle_plane` 接触响应，现有 MPM 适配使用固定共旋弹性材料。这 5 个变体合计每侧 450 回合。双引擎评测会记录缺口并继续其余独立任务，最终报告未完成并返回非零。[粒子适配与验证](mxf/benchmarks/robodojo/deformable.py)
 
-每次评测写入 `plan.json`，完成的任务组写入 `group.json`。RoboDojo 默认仍会运行上述 5 个变体的 Isaac 回合，将成绩写入 `partial.json`，续跑时可复用。全部所选组完成后，`summary.json` 给出各引擎的分母和成绩。RoboDojo 还在 `leaderboard/` 保存每回合三路相机视频、上游格式的 `_result.json` 和 `_summary.md`。原榜单只填入达到相应配额的成绩。使用 `--keep-details` 可额外保留成功组的中间场景、日志和轨迹。
+每次评测写入 `plan.json`，完成的任务组写入 `group.json`。RoboDojo 默认仍会运行上述 5 个变体的 Isaac 回合，将成绩写入 `partial.json`，续跑时可复用。全部所选组完成后，`summary.json` 给出各引擎的分母和成绩。RoboDojo 在 `leaderboard/` 保存三路相机视频、上游格式的 `_result.json` 和 `_summary.md`。Isaac 在已分配布局上遇到普通回合异常时，按上游规则记录错误和零分并继续队列，这类失败回合可能没有视频。原榜单只填入达到相应配额的成绩。使用 `--keep-details` 可额外保留成功组的中间场景、日志和轨迹。
 
-中断后，在相同命令和输出目录后加 `--resume` 可复用相同协议版本的已完成组。RoboTwin 的目标侧只从冻结清单继续。若原生采样进程本身中断，会恢复已落盘的专家判定和随机状态，重新建立规划器后处理剩余候选。RoboCasa 会恢复上一组保存的策略和采样随机状态，目标侧中断时复用本组已完成的原生厨房序列。LIBERO、RoboTwin 和 RoboDojo 支持 `--keep-going` 继续运行独立组，未完成项记入 `progress.json`，进程返回非零。
+中断后，在相同命令和输出目录后加 `--resume` 可复用相同协议版本的已完成组。LIBERO 会逐对核验原始回合的任务、初态、场景和终止条件，再重算每个任务的成功率。RoboCasa 协议 v3 将原生水龙头的可见性和水柱半径同步到下一帧策略观测。v2 活动需要使用新输出目录重新评测。v3 续跑时会恢复上一组的随机状态，目标侧中断时复用本组已完成的原生厨房序列。
+
+RoboTwin 原生清单冻结前发生中断时，续跑会从组起始随机状态重跑该组，在同一个任务实例中重建 cuRobo 规划历史。连续五次在首个动作完成前出错时，续跑保留前四次剔除记录，从第五个候选出错前的随机状态重试。旧版未冻结组缺少组起始状态时会重新采样整组。清单冻结后，目标侧可直接从清单继续。LIBERO、RoboTwin 和 RoboDojo 支持 `--keep-going` 继续运行独立组，未完成项记入 `progress.json`，进程返回非零。
 
 ## 目录
 

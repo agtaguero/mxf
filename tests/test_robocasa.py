@@ -10,6 +10,33 @@ from PIL import Image
 
 
 class RoboCasaRegressions(unittest.TestCase):
+    def test_sink_water_uses_native_radius_and_hides_each_inactive_visual(self):
+        from types import SimpleNamespace
+        from mxf.benchmarks.robocasa.water import SinkWater
+
+        for initial_radius in (.01, .0075):
+            with self.subTest(initial_radius=initial_radius):
+                tree = ET.fromstring(f'<body><geom group="1"/><body name="spout"><site type="cylinder" '
+                                     f'name="sink_water" size="{initial_radius} .12" pos="0 0 -.1" '
+                                     f'rgba=".2 .5 1 .5"/></body></body>')
+                water = SinkWater()
+                water.bind(tree, ["sink_handle_joint", "unrelated_joint"], coffee_group=7)
+                visible = {}
+                renderer = SimpleNamespace(opt=SimpleNamespace(set_group_vis=visible.__setitem__))
+                geoms = {int(g.get("group")): g for g in tree.find("body").findall("geom")}
+                self.assertEqual(len(geoms), 3)
+                self.assertFalse({0, 1, 7} & geoms.keys())
+                self.assertEqual(water.state["sink_water"], {"alpha": .5, "radius": initial_radius})
+                self.assertEqual(tree.find(".//site").get("rgba").split()[-1], "0")
+                for geom in geoms.values():
+                    self.assertEqual([geom.get(k) for k in ("contype", "conaffinity", "mass", "pos")],
+                                     ["0", "0", "0", "0 0 -.1"])
+                for alpha, radius in ((0, .01), (.5, .0075), (.5, .01), (0, .01)):
+                    water.state["sink_water"] = {"alpha": alpha, "radius": radius}
+                    water.show(renderer)
+                    sizes = [float(geoms[g].get("size").split()[0]) for g, on in visible.items() if on]
+                    np.testing.assert_allclose(sizes, [radius] if alpha else [])
+
     def test_pair_checks_policy_input_instruction_and_horizon(self):
         from types import SimpleNamespace
         from unittest.mock import patch

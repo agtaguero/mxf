@@ -2,7 +2,35 @@
 
 from argparse import Namespace
 from . import run
+from .comparison import summarize_task
+from mxf.runtime.policy_protocol import is_sha256
 from mxf.runtime.runner import read
+
+
+def task_summaries(group, result):
+    tasks, episodes = group["tasks"], group["episodes"]
+    metadata = result["tasks"]
+    if [row["task"] for row in metadata] != tasks:
+        raise ValueError("LIBERO task list differs from the evaluation plan")
+    summaries = []
+    for i, task in enumerate(tasks):
+        cases = []
+        for engine in ("native", "motrixsim"):
+            rows = result[engine][i * episodes:(i + 1) * episodes]
+            for index, row in enumerate(rows):
+                if (type(row["task"]) is not int or type(row["state"]) is not int
+                        or (row["task"], row["state"]) != (task, index)):
+                    raise ValueError(f"Unexpected LIBERO {engine} task or initial state at slot {index}")
+                if not all(is_sha256(row.get(k)) for k in ("initial_state_sha256", "fixtures_sha256",
+                           "reset_state_sha256", "scene_sha256", "scene_assets_sha256")):
+                    raise ValueError(f"Missing LIBERO case identity for task {task} state {index}")
+            cases.append(dict(enumerate(rows)))
+        summary = summarize_task(task, *cases, episodes, group["horizon"], metadata[i]["prompt"],
+                                 openpi_protocol=True)
+        if summary["valid_pairs"] != episodes:
+            raise ValueError(f"Incomplete LIBERO episode for task {task}")
+        summaries.append(summary)
+    return summaries
 
 
 def evaluate_group(group, work, args):

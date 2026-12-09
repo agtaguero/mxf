@@ -11,6 +11,44 @@ from mxf.resources import file_digest
 from .verified_binding import binding
 
 
+def run_layout(env, monitor, output, rejected, *, verified):
+    from src.eval_client.physx_warning_monitor import PhysXBrokenError, PhysXFatalError
+    from src.vlm_rubric.result_store import ResultStoreError
+    from utils.cluttered_generator import UnStableError
+
+    instruction = None
+    if monitor is not None:
+        monitor.reset()
+    try:
+        env.reset(seed=env.env_seeds)
+        instruction = str(env.obs_manager.instruction[0])
+        env.run_eval()
+    except UnStableError as error:
+        write_json(output / "candidate-rejected.json", {**rejected, "reason": str(error)})
+        raise
+    except PhysXBrokenError as error:
+        if 0 in error.broken_envs:
+            write_json(output / "candidate-rejected.json", {**rejected, "reason": str(error)})
+        raise
+    except (PhysXFatalError, ResultStoreError):
+        raise
+    except Exception as error:
+        if not verified or (monitor is not None and monitor.is_fatal()):
+            raise
+        if monitor is not None and 0 in env.current_env_seed_map and 0 in monitor.get_broken_envs():
+            write_json(output / "candidate-rejected.json", {**rejected, "reason": str(error)})
+            raise
+        if isinstance(error, (OSError, ImportError)) or any(
+                cls.__module__.startswith("websockets") and cls.__name__ == "WebSocketException"
+                for cls in type(error).__mro__):
+            raise
+        env.record_batch_failure(error)
+        if 0 not in env.current_env_seed_map:
+            write_json(output / "candidate-rejected.json", {**rejected, "reason": str(error)})
+            raise
+    return instruction
+
+
 def evaluate(args):
     from .rigid import launch_isaac
     from mxf.runtime.memory import ensure_budget
@@ -24,7 +62,7 @@ def evaluate(args):
     os.chdir(source)
     import yaml
     from task.RoboDojo import task_registry
-    from src.eval_client.physx_warning_monitor import PhysXBrokenError, get_monitor
+    from src.eval_client.physx_warning_monitor import get_monitor
 
     task_config = task_registry.task_config_path(str(source / "task/RoboDojo/config"), args.task)
     # The released evaluator monitors articulated layouts from before Kit starts.
@@ -71,24 +109,10 @@ def evaluate(args):
         selected = Path(env.seed_manager.seed_info[args.layout]["scene_layout"])
         if file_digest(selected) != case["sha256"]:
             raise ValueError("Isaac selected a different official layout")
-        from utils.cluttered_generator import UnStableError
-
         rejected = {"task": args.task, "seed": args.seed, "layout": args.layout, "layout_sha256": case["sha256"]}
         env.env_seeds = [args.layout]
-        try:
-            if monitor is not None:
-                monitor.reset()
-            with planner_paths(source):
-                env.reset(seed=env.env_seeds)
-                instruction = str(env.obs_manager.instruction[0])
-                env.run_eval()
-        except UnStableError as error:
-            write_json(args.output / "candidate-rejected.json", {**rejected, "reason": str(error)})
-            raise
-        except PhysXBrokenError as error:
-            if 0 in error.broken_envs:
-                write_json(args.output / "candidate-rejected.json", {**rejected, "reason": str(error)})
-            raise
+        with planner_paths(source):
+            instruction = run_layout(env, monitor, args.output, rejected, verified=args.verified_protocol)
         details = list(env.eval_result["details"].values())
         if not details and (args.layout in env.unstable_seeds or 0 in env.unstable_envs):
             write_json(args.output / "candidate-rejected.json", {**rejected, "reason": "native stability callback"})
@@ -106,6 +130,7 @@ def evaluate(args):
             "policy_identity": args.identity,
             "success": bool(row["success"]),
             "episode_score": float(row["score"]),
+            **({"error": row["error"]} if "error" in row else {}),
             "scorer": "RoboDojo.RewardManager",
         }
         write_json(args.output / "result.json", report)

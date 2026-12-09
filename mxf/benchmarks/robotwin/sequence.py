@@ -14,10 +14,16 @@ def sample(work):
     group = read(work, "sampling-plan.json")
     source = ROOT / "upstream/robotwin"
     native._activate(source)
-    env = native._native_class(source, group["task"])()
+    task_type = native._native_class(source, group["task"])
+    env = None
 
-    def run_stage(argv):
-        task.run(task.parse_args(list(map(str, argv))), native_env=env)
+    def run_stage(argv, *, pre_action_retry=None):
+        nonlocal env
+        if env is None:
+            env = task_type()
+        args = task.parse_args(list(map(str, argv)))
+        args.pre_action_retry = pre_action_retry
+        task.run(args, native_env=env)
 
     result = admit_native(group, work, run_stage)
     validate_admissions(group, result, native_only=True)

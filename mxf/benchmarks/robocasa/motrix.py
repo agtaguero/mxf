@@ -20,6 +20,7 @@ from mxf.benchmarks.robocasa.collision_surfaces import preserve_convex_surfaces
 from mxf.benchmarks.robocasa.reset import check_restored, original_reset, reset_digest
 from mxf.benchmarks.robocasa.tasks import DRAWER_TASKS, TASKS, MotrixTask
 from mxf.benchmarks.robocasa.visual_meshes import bind_visual_shapes, preserve_wrist_visibility
+from mxf.benchmarks.robocasa.water import SinkWater
 
 
 def calibrate_cameras(world, clip):
@@ -127,7 +128,7 @@ def apply_native_inertials(tree, source):
 
 
 def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True, coffee_sites=(), materials=None,
-                        collision_parts=None):
+                        collision_parts=None, water=None):
     tree = ET.parse(folder / "scene.xml")
     verify_bundle_assets(tree, folder)
     bind_visual_shapes(tree, folder)
@@ -135,7 +136,8 @@ def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True
     parts = preserve_convex_surfaces(tree, folder)
     if collision_parts is not None:
         collision_parts.update(parts)
-    springs = json.loads((folder / "scene.json").read_text()).get("negative_springs", {})
+    config = json.loads((folder / "scene.json").read_text())
+    springs = config.get("negative_springs", {})
     if springs:
         actuators = tree.find("actuator")
         if actuators is None:
@@ -150,6 +152,8 @@ def import_drawer_scene(folder, ambient_scale=1.0, *, clip=None, calibrated=True
                           ctrllimited="false", forcelimited="false")
     apply_native_inertials(tree, json.loads((folder / "inertials.json").read_text()))
     liquid_group = coffee_liquid_group(tree) if coffee_sites else None
+    if water is not None:
+        water.bind(tree, config["joints"], liquid_group)
     for site in tree.iter("site"):
         rgba = site.get("rgba", "").split()
         if site.get("name") in coffee_sites:
@@ -266,10 +270,11 @@ class MotrixDrawer:
             raise ValueError("The native MJCF differs from the recorded OpenDrawer reset")
         reference = original_reset(folder, c, native_python or runtime_python(ROOT, "robocasa"))
         self.materials, self.collision_parts = {}, {}
+        self.water = SinkWater()
         self.model = model = import_drawer_scene(
             folder, ambient_scale, clip=c.get("camera_clip_m"), calibrated=calibrated,
             coffee_sites=c.get("coffee", {}).get("liquid_sites", ()), materials=self.materials,
-            collision_parts=self.collision_parts,
+            collision_parts=self.collision_parts, water=self.water,
         )
         owners = {part: name for name, parts in self.collision_parts.items() for part in parts}
         self.contact_names = tuple(owners.get(name, name) for name in model.geom_names)
@@ -354,6 +359,7 @@ class MotrixDrawer:
                 ),
             )
             self.renderer.opt.set_group_vis(0, False)
+            self.water.visible.clear()
             self.cameras = {
                 n: self.renderer.get_camera(cameras[n.removeprefix("video.")].index) for n in CAMERAS
             }
@@ -427,6 +433,7 @@ class MotrixDrawer:
         if self.mujoco_cameras is not None:
             obs.update(self.mujoco_cameras.capture())
         elif self.renderer is not None:
+            self.water.show(self.renderer)
             if self.liquid_group is not None:
                 self.renderer.opt.set_group_vis(self.liquid_group, self.task.turned_on)
             self.renderer.sync(self.data, wait=True)

@@ -6,6 +6,7 @@ import numpy as np
 BOUNDARY = 'libero-raw256-suite.v1'
 RGB_FIELDS = ('agentview_image', 'robot0_eye_in_hand_image')
 STATE_FIELDS = {'robot0_eef_pos': 3, 'robot0_eef_quat': 4, 'robot0_gripper_qpos': 2}
+STATE_DTYPES = (np.float32, np.float64)
 
 
 def observation_input(observation):
@@ -18,7 +19,7 @@ def observation_input(observation):
         result[name] = np.ascontiguousarray(value)
     for name, size in STATE_FIELDS.items():
         value = np.asarray(observation[name])
-        if value.shape != (size,) or value.dtype not in (np.float32, np.float64) or not np.isfinite(value).all():
+        if value.shape != (size,) or value.dtype not in STATE_DTYPES or not np.isfinite(value).all():
             raise ValueError('Invalid native LIBERO state: ' + name)
         result[name] = np.ascontiguousarray(value)
     return result

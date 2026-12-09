@@ -24,6 +24,7 @@ class MujocoCameraProcess:
                 idx = env.model.get_joint(name).dof_pos_index
                 indices.extend(range(idx, idx + len(saved["qpos"])))
         self.indices = np.asarray(indices)
+        self.water_sites = sorted(env.water.state)
         with log.open("x") as stderr:
             self.process = subprocess.Popen(
                 [str(python), "-B", "-m", __name__, str(folder.resolve())],
@@ -36,6 +37,9 @@ class MujocoCameraProcess:
         process = self.process
         try:
             process.stdin.write(self.env.data.dof_pos[self.indices].astype("<f8").tobytes())
+            water = self.env.water.state
+            process.stdin.write(np.asarray([(water[n]["alpha"], water[n]["radius"]) for n in self.water_sites],
+                                           dtype="<f8").tobytes())
             process.stdin.flush()
         except BrokenPipeError as error:
             raise RuntimeError("The MuJoCo rendering process exited") from error
@@ -62,6 +66,7 @@ class MujocoCameraProcess:
 def serve(folder):
     import mujoco
     from mxf.benchmarks.robocasa.io import CAMERAS
+    from mxf.benchmarks.robocasa.water import water_site_names
 
     scene = json.loads((folder / "scene.json").read_text())
     model = mujoco.MjModel.from_xml_path(str((folder / "scene.xml").resolve()))
@@ -75,9 +80,15 @@ def serve(folder):
 
     option = mujoco.MjvOption()
     option.geomgroup[0] = 0
+    names = water_site_names(scene["joints"])
+    water_ids = [model.site(n).id for n in sorted(names.intersection(model.site(i).name for i in range(model.nsite)))]
     with mujoco.Renderer(model, height=256, width=256) as renderer:
-        while payload := sys.stdin.buffer.read(8 * model.nq):
-            data.qpos[indices] = np.frombuffer(payload, dtype="<f8")
+        while payload := sys.stdin.buffer.read(8 * (model.nq + 2 * len(water_ids))):
+            values = np.frombuffer(payload, dtype="<f8")
+            data.qpos[indices] = values[:model.nq]
+            for idx, (alpha, radius) in zip(water_ids, values[model.nq:].reshape(-1, 2), strict=True):
+                model.site_rgba[idx, 3] = alpha
+                model.site_size[idx, 0] = radius
             mujoco.mj_kinematics(model, data)
             mujoco.mj_camlight(model, data)
             for name in CAMERAS:

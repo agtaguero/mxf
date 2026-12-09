@@ -135,7 +135,7 @@ def plan(args):
         full = len(groups) == 3 * len(registry)
 
     evaluator, script = EVALUATORS[name]
-    return {"version": {"libero": 2, "robocasa": 2, "robotwin": 3, "robodojo": 1}[name],
+    return {"version": {"libero": 2, "robocasa": 3, "robotwin": 3, "robodojo": 1}[name],
             "benchmark": name, "native_engine": ENGINES[name], "target_engine": "motrixsim",
             "engines": selected_engines(args),
             "source_revision": source_revision(name), "evaluator": f"upstream/{evaluator}/{script}",
@@ -223,8 +223,9 @@ def group_summary(group, result, engines):
     if len(available) != len(engines):
         kinds = ", ".join(group["missing_motrixsim_particle_feedback"])
         summary["unavailable"] = {"motrixsim": f"Missing live {kinds} contact, camera and reward feedback"}
-    if "tasks" in result:
-        summary["tasks"] = result["tasks"]
+    if "suite" in group:
+        from .benchmarks.libero.protocol import task_summaries
+        summary["tasks"] = task_summaries(group, result)
     return summary
 
 
@@ -236,7 +237,11 @@ def run_group(driver, group, dest, args, carry, engines):
         result = read(dest, path.name)
         if result.get("predecessor_sha256") != predecessor:
             raise ValueError(f"Different preceding policy stream for {group['key']}")
-        return result, group_summary(group, result, engines)
+        summary = group_summary(group, result, engines)
+        if "tasks" in summary and summary["tasks"] != result["tasks"]:
+            result["tasks"] = summary["tasks"]
+            write_json(path, result)
+        return result, summary
     if args.benchmark == "robotwin":
         # Its native expert is the authority for both engines, including across restarts.
         work = dest / "candidates"
@@ -250,6 +255,8 @@ def run_group(driver, group, dest, args, carry, engines):
     params = {"carry": carry} if args.benchmark == "robocasa" else {}
     result = {"group": group, "predecessor_sha256": predecessor, **driver.evaluate_group(group, work, args, **params)}
     summary = group_summary(group, result, engines)
+    if "tasks" in summary:
+        result["tasks"] = summary["tasks"]
     write_json(path, result)
     if not args.keep_details:
         shutil.rmtree(work)

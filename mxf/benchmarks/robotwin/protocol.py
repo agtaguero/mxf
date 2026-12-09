@@ -2,6 +2,9 @@
 
 from argparse import Namespace
 from collections import defaultdict
+from pathlib import Path
+import random
+import tempfile
 
 from mxf.protocol import check_policy_stream, check_rng_transition, rates
 from mxf.records import write_json
@@ -82,12 +85,80 @@ def policy_result(episode, engine, case, previous, horizon):
     return compact, after
 
 
+def retry_file(work, failures):
+    return work / f"pre-action-retry-{failures[-1]['seed']}.json"
+
+
+def pre_action_retries(group, work):
+    # Older attempts (and interruptions just after the fifth marker) only have
+    # per-candidate decisions. Recover the cutoff before moving their folders.
+    by_slot = defaultdict(list)
+    for path in work.glob("seed-*/native/candidate-rejected.json"):
+        marker = read(path.parent, path.name)
+        if marker.get("upstream_stage") == "before_first_action":
+            by_slot[marker["ordinal"]].append({**marker, "stage": "native"})
+    for failures in by_slot.values():
+        if len(failures) == 5:
+            failures.sort(key=lambda r: r["seed"])
+            path = retry_file(work, failures)
+            if not path.exists():
+                for marker in failures:
+                    # Legacy policy markers lack the reset RNG. The preceding
+                    # expert recorded it immediately before handing off to policy.
+                    expert = work / f"seed-{marker['seed']}" / "expert/result.json"
+                    if "python_rng_at_reset" not in marker and expert.is_file():
+                        previous = read(expert.parent)
+                        if "sampler_python_rng" in previous:
+                            marker["python_rng_at_reset"] = previous["sampler_python_rng"]
+                write_json(path, {"group": group, "failures": failures})
+
+    decisions = {}
+    for path in work.glob("pre-action-retry-*.json"):
+        checkpoint = read(work, path.name)
+        failures = checkpoint["failures"]
+        if (checkpoint["group"] != group or len(failures) != 5
+                or any(r["upstream_stage"] != "before_first_action" or r["ordinal"] != failures[0]["ordinal"]
+                       or (r["task"], r["configuration"]) != (group["task"], group["configuration"]) for r in failures)
+                or [r["seed"] for r in failures] != sorted({r["seed"] for r in failures})
+                or path != retry_file(work, failures)):
+            raise ValueError("Invalid RoboTwin pre-action retry checkpoint")
+        for i, marker in enumerate(failures):
+            decisions[marker["seed"]] = (marker, i < len(failures) - 1)
+    return decisions
+
+
+def start_native_sampling(group, work):
+    start = work / "sampler-start.json"
+    if start.is_file():
+        saved = read(work, start.name)
+        if saved["group"] != group:
+            raise ValueError("RoboTwin sampler checkpoint belongs to a different group")
+        version, internal, gaussian = saved["python_rng"]
+        random.setstate((version, tuple(internal), gaussian))
+    else:
+        write_json(start, {"group": group, "python_rng": random.getstate()})
+    # The task instance carries cuRobo state across candidates. Replay the whole
+    # unfinished sequence in one instance, including policy draws and rejected seeds.
+    partial = list(work.glob("seed-*"))
+    path = work / "native-policy-state.json"
+    if path.exists():
+        partial.append(path)
+    if partial:
+        archive = Path(tempfile.mkdtemp(prefix="interrupted-native-", dir=work))
+        for item in partial:
+            item.rename(archive / item.name)
+
+
 def admit_native(group, work, native_worker):
+    if (work / "native-sequence.json").is_file():
+        raise ValueError("The RoboTwin native sequence is already frozen")
+    decisions = pre_action_retries(group, work)
+    start_native_sampling(group, work)
+    path = work / "native-policy-state.json"
     result = {"native": [], "rejected": [], "accepted_seeds": []}
     state = None
-    path = work / "native-policy-state.json"
     seed = group["first_seed"]
-    consecutive_errors = 0
+    failures = []
     while len(result["native"]) < group["episodes"]:
         if seed >= 2**32:
             raise ValueError("RoboTwin exhausted its uint32 seed space")
@@ -95,6 +166,11 @@ def admit_native(group, work, native_worker):
         episode = work / f"seed-{seed}"
         episode.mkdir(exist_ok=True)
         options = Namespace(mode="policy", task=group["task"], configuration=group["configuration"], seed=seed)
+        retry = decisions.get(seed)
+        if retry is not None and retry[0]["ordinal"] == slot:
+            before = retry[0]["policy_stream"]["before"]
+            if before == state or (state is None and before["forward_count"] == 0):
+                options.pre_action_retry = retry
         seed += 1
         try:
             pair = execute(options, episode, ordered_slot=slot, native_worker=native_worker,
@@ -111,13 +187,16 @@ def admit_native(group, work, native_worker):
             continue
         except NativeCandidateRejected as error:
             marker = error.decision
-            result["rejected"].append({k: v for k, v in marker.items() if k != "sampler_python_rng"})
+            result["rejected"].append({k: v for k, v in marker.items()
+                                       if k not in ("sampler_python_rng", "python_rng_at_reset")})
             if marker["upstream_stage"] == "before_first_action":
-                state = rejected_policy_state(marker, state)
-                write_json(path, state)
-                consecutive_errors += 1
-                if consecutive_errors >= 5:
+                after = rejected_policy_state(marker, state)
+                failures.append(marker)
+                if len(failures) == 5:
+                    write_json(retry_file(work, failures), {"group": group, "failures": failures})
                     raise RuntimeError("5 consecutive native RoboTwin rollout errors before the first action")
+                state = after
+                write_json(path, state)
             continue
         case = pair["case"]
         if (case["task"], case["configuration"], case["seed"], case["ordinal"], case["policy_horizon"]) != (
@@ -126,7 +205,7 @@ def admit_native(group, work, native_worker):
         row, state = policy_result(episode, "native", case, state, group["horizon"])
         write_json(path, state)
         result["native"].append(row)
-        consecutive_errors = 0
+        failures.clear()
         result["accepted_seeds"].append(options.seed)
     return result
 

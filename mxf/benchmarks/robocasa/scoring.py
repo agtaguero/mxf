@@ -3,6 +3,7 @@
 import argparse
 from contextlib import contextmanager
 from mxf.benchmarks.robocasa.reset import native_protocol, native_reset, reset_digest, verify_native_case, verify_protocol
+from mxf.benchmarks.robocasa.water import water_site_names
 from mxf.records import write_json
 import json
 from pathlib import Path
@@ -83,6 +84,8 @@ def source_rules(wrapper, scene):
     # integer ID belongs to the original model bound above by its XML digest.
     geom_ids.update({i: i for i in range(model.ngeom) if sim.model.geom_id2name(i) is None})
     names = list(scene["joints"])
+    water_ids = {name: sim.model.site_name2id(name)
+                 for name in water_site_names(names).intersection(sim.model.site_names)}
     pos_ids, vel_ids = [], []
     for name in names:
         joint = model.joint(name)
@@ -113,7 +116,9 @@ def source_rules(wrapper, scene):
                 start = model.joint(name).qposadr[0]
                 if not np.array_equal(value, before[start:start + len(value)]):
                     changed[name] = value.tolist()
-        return {"success": success, "done": bool(done), "fixture_joints": changed}
+        water = {name: {"alpha": float(model.site_rgba[i, 3]), "radius": float(model.site_size[i, 0])}
+                 for name, i in water_ids.items()}
+        return {"success": success, "done": bool(done), "fixture_joints": changed, "sink_water": water}
 
     original_data, original_forward = sim.data, sim.forward
     sim.data, sim.forward = measured, forward
@@ -175,6 +180,9 @@ class MeasuredKitchenScore:
             joint.set_dof_pos(env.data, np.asarray(values))
         if result["fixture_joints"]:
             env.model.forward_kinematic(env.data)
+        if result["sink_water"].keys() != env.water.state.keys():
+            raise ValueError("Native and MotrixSim sink water sites differ")
+        env.water.state.update(result["sink_water"])
         self.steps += 1
         self.fixture_writes += len(result["fixture_joints"])
         self.last = {"original_success": result["success"], "contact_pairs": len(pairs),

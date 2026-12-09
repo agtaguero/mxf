@@ -66,7 +66,13 @@ def evaluate_queue(group, work, engine, identity, queue):
                     options.task, options.seed, layout, case["sha256"], identity, "RoboDojo.RewardManager"):
                 raise ValueError("Wrong layout, policy or scoring rule in RoboDojo result")
             actions = row["policy_actions" if engine == "native" else "policy_action_count"]
-            if type(actions) is not int or not 0 < actions <= row["native_horizon"] or forwards != (actions + 49) // 50:
+            failed = engine == "native" and "error" in row
+            if failed and (not isinstance(row["error"], str) or not row["error"]
+                           or row["success"] is not False or row["episode_score"] != 0):
+                raise ValueError("Invalid upstream RoboDojo batch failure")
+            minimum_actions = 0 if failed else 1
+            if (type(actions) is not int or not minimum_actions <= actions <= row["native_horizon"]
+                    or not (actions + 49) // 50 <= forwards <= (actions + 49 + int(failed)) // 50):
                 raise ValueError("Incomplete RoboDojo rollout or wrong number of checkpoint forwards")
             if engine == "motrixsim" and (row["end_reason"] not in ("success", "task_failure", "horizon")
                     or (row["end_reason"] == "success") != row["success"]
@@ -74,7 +80,8 @@ def evaluate_queue(group, work, engine, identity, queue):
                     or row["rgb_renderer"] != "motrixsim" or row["mode"] != "independent_policy"):
                 raise ValueError("Invalid MotrixSim termination or observations")
             rows.append({**{k: row[k] for k in CASE_FIELDS}, "actions": actions, **policy_trace,
-                         "success": row["success"], "score": row["episode_score"]})
+                         "success": row["success"], "score": row["episode_score"],
+                         **({"error": row["error"]} if failed else {})})
             if len(rows) == group["episodes"]:
                 break
     if len(rows) != group["episodes"]:
@@ -102,8 +109,14 @@ def evaluate_group(group, work, args):
         collect_videos(work, videos / engine, engine, result[engine])
     if len(engines) == 2:
         target = {r["layout"]: r for r in result["motrixsim"]}
-        result["paired_layouts"] = [paired(row, target[row["layout"]], CASE_FIELDS, scored=True)
-                                    for row in result["native"] if row["layout"] in target]
+        result["paired_layouts"] = []
+        for row in result["native"]:
+            if row["layout"] in target:
+                fields = CASE_FIELDS
+                if "error" in row and row["instruction"] is None:
+                    # A reset failure counts before the native policy receives a prompt.
+                    fields = tuple(k for k in fields if k != "instruction")
+                result["paired_layouts"].append(paired(row, target[row["layout"]], fields, scored=True))
     result["videos"] = f"videos-{work.name}"
     videos.rename(work.parent / result["videos"])
     return result
@@ -117,6 +130,8 @@ def collect_videos(work, dest, engine, episodes):
         for camera in CAMERAS:
             source = (output / "official" / f"episode_0000000_{camera}_{tag}.mp4" if engine == "native"
                       else output / f"{camera}.mp4")
+            if engine == "native" and "error" in row and not source.exists():
+                continue  # Upstream record_batch_failure commits the score without videos.
             if source.stat().st_size == 0:
                 raise ValueError(f"Empty RoboDojo camera video: {source}")
             os.link(source, dest / f"episode_{slot:07}_{camera}_{tag}.mp4")
@@ -138,6 +153,8 @@ def summarize(manifest, folder):
                 for camera in CAMERAS:
                     video = videos / f"episode_{i:07}_{camera}_{tag}.mp4"
                     target = dest / video.name
+                    if engine == "native" and "error" in row and not video.exists():
+                        continue
                     if not target.exists():
                         os.link(video, target)
                     elif not video.samefile(target):
@@ -146,7 +163,8 @@ def summarize(manifest, folder):
             write_json(dest / "_result.json", {
                 "eval_time": metrics["episodes"], "success_rate": metrics["success_rate"],
                 "score": 100 * metrics["mean_score"],
-                "details": {str(i): {"layout_id": r["layout"], "success": r["success"], "score": r["score"]}
+                "details": {str(i): {"layout_id": r["layout"], "success": r["success"], "score": r["score"],
+                                     **({"error": r["error"]} if "error" in r else {})}
                             for i, r in enumerate(result[engine])},
             })
     script = ROOT / "upstream/robodojo/scripts/internal/summarize_result.py"

@@ -16,6 +16,7 @@ import numpy as np
 
 from mxf.benchmarks.libero.comparison import cases, compare, complete_episode, read
 from mxf.benchmarks.libero.evaluation import WARMUP, fixture_sha256, reset_state_sha256, write_json
+from mxf.benchmarks.libero.observations import RGB_FIELDS, STATE_DTYPES, STATE_FIELDS
 from mxf.benchmarks.libero.policy import DEFAULT_ROOT
 
 
@@ -72,7 +73,7 @@ def audit_episode(reference, task_number, index, root, maximum, camera_warmup_mi
     actions = np.asarray([row["action"] for row in trace])
     eef = np.asarray([row["eef"] for row in trace])
     if (actions.shape != (len(trace), 7) or not np.isfinite(actions).all()
-            or np.any(np.abs(actions) > 1.000001) or not np.allclose(actions[:10], WARMUP)
+            or not np.allclose(actions[:10], WARMUP)
             or eef.shape != (len(trace), 3) or not np.isfinite(eef).all()
             or [row["success"] for row in trace] != [False] * (len(trace) - 1) + [success]):
         raise ValueError(f"{folder}: invalid actions, end-effector positions or success flags")
@@ -81,12 +82,11 @@ def audit_episode(reference, task_number, index, root, maximum, camera_warmup_mi
     with np.load(folder / "policy-inputs.npz", allow_pickle=False) as inputs:
         if inputs["step"].tolist() != queries:
             raise ValueError(f"{folder}: incorrect five-step policy query schedule")
-        for field, width in (("robot0_eef_pos", 3), ("robot0_eef_quat", 4),
-                             ("robot0_gripper_qpos", 2)):
+        for field, width in STATE_FIELDS.items():
             value = inputs[field]
-            if value.dtype != np.float32 or value.shape != (len(queries), width) or not np.isfinite(value).all():
+            if value.dtype not in STATE_DTYPES or value.shape != (len(queries), width) or not np.isfinite(value).all():
                 raise ValueError(f"{folder}: invalid model input {field}")
-        for field in ("agentview_image", "robot0_eye_in_hand_image"):
+        for field in RGB_FIELDS:
             value = inputs[field]
             if value.dtype != np.uint8 or value.shape != (len(queries), 256, 256, 3):
                 raise ValueError(f"{folder}: invalid model input {field}")

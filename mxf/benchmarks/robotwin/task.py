@@ -45,6 +45,11 @@ def sampler_state(args):
     return {"sampler_python_rng": random.getstate()} if getattr(args, "native_session", False) else {}
 
 
+def restore_python_rng(state):
+    version, internal, gaussian = state
+    random.setstate((version, tuple(internal), gaussian))
+
+
 @contextmanager
 def capture_task_bodies(env):
     """Identify the task's own collision bodies before upstream adds random clutter."""
@@ -246,6 +251,19 @@ def policy_rollout(episode, args):
         env.get_obs = episode.motrix_observation
     binding = json.loads(args.binding.read_text())
     identity = binding_identity(binding)
+    retry = getattr(args, "pre_action_retry", None)
+    if retry is not None:
+        marker, replay = retry
+        if ((marker["task"], marker["configuration"], marker["ordinal"], marker["seed"], marker["policy_identity"])
+                != (args.task, args.configuration, args.ordered_slot, args.seed, identity)
+                or marker["upstream_stage"] != "before_first_action"):
+            raise ValueError("Pre-action checkpoint differs from the native RoboTwin policy case")
+        if replay:
+            # Setup has run on the live task instance. No policy action completed
+            # in this earlier attempt. Carry its recorded draws to the retry seed.
+            restore_python_rng(marker["sampler_python_rng"])
+            write_json(args.output / "candidate-rejected.json", marker)
+            raise RuntimeError(marker["reason"])
     command = [
         str(ROOT / binding["python"]), "-B", "-m", "mxf.benchmarks.robotwin.policy",
         "worker", "--binding", str(args.binding),
@@ -257,6 +275,8 @@ def policy_rollout(episode, args):
         if args.prior_policy_state:
             policy.restore_state(json.loads(args.prior_policy_state.read_bytes()))
         before = policy.export_state() if args.ordered_slot is not None else None
+        if retry is not None and before != marker["policy_stream"]["before"]:
+            raise ValueError("RoboTwin retry did not restore the pre-failure policy RNG")
         policy.prepare_case(task_name=args.task, seed=args.seed, instruction=instruction, action_type="joint")
         policy.reset()
         initial_forwards = policy.forward_count
@@ -295,6 +315,8 @@ def policy_rollout(episode, args):
                                 "ordinal": args.ordered_slot, "upstream_stage": "before_first_action",
                                 "reason": failure, "policy_identity": identity,
                                 **sampler_state(args),
+                                **({"python_rng_at_reset": args.python_rng_at_reset}
+                                   if getattr(args, "python_rng_at_reset", None) is not None else {}),
                                 "policy_stream": {"before": before, "after": policy.export_state()},
                                 "policy_forwards": policy.forward_count - initial_forwards,
                             })
@@ -354,9 +376,12 @@ def run_episode(args, files, *, native_env=None):
             if ((source_reset["task"], source_reset["configuration"], source_reset["ordinal"], source_reset["seed"]) !=
                     (args.task, args.configuration, args.ordered_slot, args.seed) or source_reset["physics_backend"] != "sapien"):
                 raise ValueError("RoboTwin reset RNG belongs to a different native policy case")
-            version, internal, gaussian = source_reset["python_rng_at_reset"]
-            random.setstate((version, tuple(internal), gaussian))
+            restore_python_rng(source_reset["python_rng_at_reset"])
+        retry = getattr(args, "pre_action_retry", None)
+        if retry is not None and "python_rng_at_reset" in retry[0]:
+            restore_python_rng(retry[0]["python_rng_at_reset"])
         reset_rng = random.getstate() if args.native_session and args.binding else None
+        args.python_rng_at_reset = reset_rng
         try:
             expert = not args.preview and args.binding is None and args.replay is None
             with (capture_task_bodies(env) if expert else nullcontext(None)) as task_bodies:

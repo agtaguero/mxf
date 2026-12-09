@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from mxf.benchmarks.libero.assets import SceneDefinition, place_fixtures
 from mxf.benchmarks.libero.comparison import compare
-from mxf.benchmarks.libero.diagnostics.audit import report_text
+from mxf.benchmarks.libero.diagnostics.audit import audit_episode, report_text
 from mxf.benchmarks.libero.diagnostics.reference_evidence import verify
 from mxf.benchmarks.libero.diagnostics.stove_burner_audit import scene_signature
 from mxf.benchmarks.libero.evaluation import episode_process, fixture_sha256, reset_state_sha256, run_motrix, write_json
@@ -47,6 +47,32 @@ def recorded_run(folder, engine):
 
 
 class LiberoRegressions(unittest.TestCase):
+    def test_trace_audit_accepts_native_state_precision_and_unclipped_actions(self):
+        from mxf.benchmarks.libero.evaluation import rollout
+        from mxf.benchmarks.libero.observations import RGB_FIELDS, STATE_FIELDS
+
+        obs = {k: np.zeros((256, 256, 3), np.uint8) for k in RGB_FIELDS}
+        obs.update({k: np.ones(width, dtype=np.float64) for k, width in STATE_FIELDS.items()})
+        obs["robot0_gripper_qpos"] = obs["robot0_gripper_qpos"].astype(np.float32)
+        env = SimpleNamespace(step=lambda action: (obs, 0., False, {}))
+        policy = SimpleNamespace(call=lambda *args: [0, 0, 0, 0, 0, 0, 1.2])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = root / "task-00/state-00"
+            case.mkdir(parents=True)
+            result = rollout(env, policy, obs, 1, case, video=True)
+            ids = {"initial_state_sha256": "a" * 64, "fixtures_sha256": fixture_sha256({}),
+                   "reset_state_sha256": reset_state_sha256({}, None)}
+            write_json(case / "initial-state.json", {**ids, "fixtures": {}, "joints": {}})
+            write_json(case / "result.json", {**result, **ids})
+            self.assertEqual(audit_episode(root, 0, 0, root, 1, None)["frames"], 1)
+            with np.load(case / "policy-inputs.npz") as inputs:
+                invalid = dict(inputs)
+            invalid["robot0_eef_pos"] = invalid["robot0_eef_pos"].astype(np.int64)
+            np.savez(case / "policy-inputs.npz", **invalid)
+            with self.assertRaisesRegex(ValueError, "invalid model input"):
+                audit_episode(root, 0, 0, root, 1, None)
+
     def test_scene_identity_covers_referenced_assets_and_freezes_imported_bytes(self):
         from mxf.benchmarks.libero.assets import prepare_scene
         with tempfile.TemporaryDirectory() as tmp:

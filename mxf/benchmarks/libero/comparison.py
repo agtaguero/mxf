@@ -30,6 +30,55 @@ def complete_episode(result, horizon, *, openpi_protocol=False):
     return result.get("termination") == "horizon" and steps == horizon
 
 
+def summarize_task(task, reference_cases, motrix_cases, episodes, horizon, prompt, *, openpi_protocol=False):
+    outcomes = {"both_success": 0, "mujoco_only": 0, "motrixsim_only": 0, "neither": 0}
+    examples = {}
+    errors = []
+    unverified_resets = []
+    unverified_scenes = []
+    for index in sorted(reference_cases.keys() & motrix_cases.keys()):
+        left, right = reference_cases[index], motrix_cases[index]
+        if left["initial_state_sha256"] != right["initial_state_sha256"]:
+            raise ValueError(f"Initial state differs for task {task} case {index}")
+        if not left.get("fixtures_sha256") or left["fixtures_sha256"] != right.get("fixtures_sha256"):
+            raise ValueError(f"Fixture layout differs for task {task} case {index}")
+        if not left.get("reset_state_sha256") or not right.get("reset_state_sha256"):
+            # Older runs did not record which joint and controller state was loaded.
+            errors.append(index)
+            unverified_resets.append(index)
+            continue
+        if left["reset_state_sha256"] != right["reset_state_sha256"]:
+            raise ValueError(f"Joint or controller reset state differs for task {task} case {index}")
+        if any(not item.get(key) for item in (left, right) for key in ("scene_sha256", "scene_assets_sha256")):
+            errors.append(index)
+            unverified_scenes.append(index)
+            continue
+        if any(left[key] != right[key] for key in ("scene_sha256", "scene_assets_sha256")):
+            raise ValueError(f"Scene or scoring definition differs for task {task} case {index}")
+        if not all(complete_episode(item, horizon, openpi_protocol=openpi_protocol)
+                   for item in (left, right)):
+            errors.append(index)
+            continue
+        names = {(True, True): "both_success", (True, False): "mujoco_only",
+                 (False, True): "motrixsim_only", (False, False): "neither"}
+        name = names[left["success"], right["success"]]
+        outcomes[name] += 1
+        examples.setdefault(name, index)
+    valid_pairs = sum(outcomes.values())
+    return {
+        "task": task, "expected_pairs": episodes, "valid_pairs": valid_pairs,
+        "prompt": prompt,
+        "reference_completed": len(reference_cases), "motrixsim_completed": len(motrix_cases),
+        "mujoco_success_rate": (outcomes["both_success"] + outcomes["mujoco_only"]) / valid_pairs
+        if valid_pairs == episodes else None,
+        "motrixsim_success_rate": (outcomes["both_success"] + outcomes["motrixsim_only"]) / valid_pairs
+        if valid_pairs == episodes else None,
+        "replay_examples": examples, "error_cases": errors, **outcomes,
+        **({"unverified_reset_cases": unverified_resets} if unverified_resets else {}),
+        **({"unverified_scene_cases": unverified_scenes} if unverified_scenes else {}),
+    }
+
+
 def compare(reference, motrix, *, relative_to=None):
     a, b = (read(path / "run.json") for path in (reference, motrix))
     if (a["engine"] != "mujoco" or b["engine"] != "motrixsim"
@@ -49,52 +98,9 @@ def compare(reference, motrix, *, relative_to=None):
     for task in a["tasks"]:
         reference_cases = dict(cases(reference, task, a["episodes"]))
         motrix_cases = dict(cases(motrix, task, a["episodes"]))
-        outcomes = {"both_success": 0, "mujoco_only": 0, "motrixsim_only": 0, "neither": 0}
-        examples = {}
-        errors = []
-        unverified_resets = []
-        unverified_scenes = []
-        for index in sorted(reference_cases.keys() & motrix_cases.keys()):
-            left, right = reference_cases[index], motrix_cases[index]
-            if left["initial_state_sha256"] != right["initial_state_sha256"]:
-                raise ValueError(f"Initial state differs for task {task} case {index}")
-            if not left.get("fixtures_sha256") or left["fixtures_sha256"] != right.get("fixtures_sha256"):
-                raise ValueError(f"Fixture layout differs for task {task} case {index}")
-            if not left.get("reset_state_sha256") or not right.get("reset_state_sha256"):
-                # Older runs did not record which joint and controller state was loaded.
-                errors.append(index)
-                unverified_resets.append(index)
-                continue
-            if left["reset_state_sha256"] != right["reset_state_sha256"]:
-                raise ValueError(f"Joint or controller reset state differs for task {task} case {index}")
-            if any(not item.get(key) for item in (left, right) for key in ("scene_sha256", "scene_assets_sha256")):
-                errors.append(index)
-                unverified_scenes.append(index)
-                continue
-            if any(left[key] != right[key] for key in ("scene_sha256", "scene_assets_sha256")):
-                raise ValueError(f"Scene or scoring definition differs for task {task} case {index}")
-            if not all(complete_episode(item, a["max_steps"], openpi_protocol=a.get("openpi_protocol", False))
-                       for item in (left, right)):
-                errors.append(index)
-                continue
-            names = {(True, True): "both_success", (True, False): "mujoco_only",
-                     (False, True): "motrixsim_only", (False, False): "neither"}
-            name = names[left["success"], right["success"]]
-            outcomes[name] += 1
-            examples.setdefault(name, index)
-        valid_pairs = sum(outcomes.values())
-        tasks.append({
-            "task": task, "expected_pairs": a["episodes"], "valid_pairs": valid_pairs,
-            "prompt": reference_policy["instructions"][str(task)],
-            "reference_completed": len(reference_cases), "motrixsim_completed": len(motrix_cases),
-            "mujoco_success_rate": (outcomes["both_success"] + outcomes["mujoco_only"]) / valid_pairs
-            if valid_pairs == a["episodes"] else None,
-            "motrixsim_success_rate": (outcomes["both_success"] + outcomes["motrixsim_only"]) / valid_pairs
-            if valid_pairs == a["episodes"] else None,
-            "replay_examples": examples, "error_cases": errors, **outcomes,
-            **({"unverified_reset_cases": unverified_resets} if unverified_resets else {}),
-            **({"unverified_scene_cases": unverified_scenes} if unverified_scenes else {}),
-        })
+        tasks.append(summarize_task(task, reference_cases, motrix_cases, a["episodes"], a["max_steps"],
+                                    reference_policy["instructions"][str(task)],
+                                    openpi_protocol=a.get("openpi_protocol", False)))
 
     report = {
         "suite": a["suite"], "mujoco_version": a.get("engine_version"),
